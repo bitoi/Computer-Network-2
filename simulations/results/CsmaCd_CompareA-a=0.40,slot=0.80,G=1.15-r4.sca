@@ -1,0 +1,1942 @@
+version 3
+run CsmaCd_CompareA-334-20261230-00:17:25-21072
+attr configname CsmaCd_CompareA
+attr datetime 20261230-00:17:25
+attr datetimef 20261230-001725
+attr experiment CsmaCd_CompareA
+attr inifile simulations/omnetpp.ini
+attr iterationvars "$a=0.40, $slot=0.80, $G=1.15"
+attr iterationvarsd a=0.40/slot=0.80/G=1.15
+attr iterationvarsf a=0.40,slot=0.80,G=1.15-
+attr measurement "$a=0.40, $slot=0.80, $G=1.15"
+attr network csmacd_aloha.CsmaCdNetwork
+attr processid 21072
+attr repetition 4
+attr replication #4
+attr resultdir results
+attr runnumber 334
+attr seedset 334
+itervar G 1.15
+itervar a 0.40
+itervar slot 0.80
+config description "CSMA/CD Linear Bus comparison across normalized propagation delay a (N=80, FIFO=10, BEB)"
+config network csmacd_aloha.CsmaCdNetwork
+config *.numHosts 80
+config *.frameDuration 1ms
+config *.useLinearBus true
+config *.busLength "0.40 * 200000m"
+config *.propDelay "0.40 * 1ms"
+config *.jamDuration 0.0032ms
+config *.host[*].useBackoff true
+config *.host[*].ifgDuration 0.0096ms
+config *.host[*].slotTime 0.80ms
+config *.host[*].maxRetries 16
+config *.host[*].maxBackoffExp 10
+config *.targetG 1.15
+config warmup-period 1.0s
+config sim-time-limit 6.0s
+config repeat 5
+config cmdenv-express-mode true
+config cmdenv-status-frequency 10s
+config cmdenv-autoflush false
+config **.vector-recording false
+config *.host[*].queueCapacity 10
+config output-scalar-file results/CsmaCd_CompareA-a=0.40,slot=0.80,G=1.15-r4.sca
+
+par CsmaCdNetwork.host[0].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[0].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[1].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[1].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[2].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[2].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[3].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[3].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[4].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[4].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[5].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[5].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[6].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[6].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[7].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[7].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[8].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[8].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[9].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[9].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[10].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[10].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[11].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[11].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[12].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[12].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[13].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[13].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[14].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[14].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[15].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[15].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[16].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[16].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[17].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[17].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[18].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[18].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[19].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[19].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[20].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[20].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[21].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[21].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[22].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[22].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[23].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[23].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[24].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[24].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[25].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[25].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[26].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[26].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[27].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[27].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[28].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[28].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[29].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[29].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[30].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[30].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[31].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[31].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[32].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[32].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[33].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[33].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[34].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[34].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[35].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[35].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[36].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[36].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[37].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[37].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[38].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[38].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[39].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[39].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[40].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[40].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[41].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[41].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[42].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[42].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[43].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[43].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[44].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[44].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[45].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[45].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[46].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[46].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[47].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[47].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[48].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[48].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[49].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[49].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[50].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[50].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[51].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[51].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[52].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[52].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[53].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[53].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[54].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[54].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[55].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[55].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[56].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[56].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[57].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[57].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[58].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[58].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[59].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[59].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[60].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[60].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[61].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[61].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[62].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[62].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[63].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[63].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[64].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[64].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[65].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[65].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[66].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[66].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[67].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[67].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[68].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[68].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[69].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[69].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[70].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[70].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[71].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[71].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[72].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[72].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[73].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[73].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[74].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[74].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[75].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[75].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[76].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[76].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[77].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[77].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[78].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[78].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.host[79].port$o.channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus.port$o[79].channel typename "\"ned.IdealChannel\""
+par CsmaCdNetwork.bus typename "\"csmacd_aloha.SharedChannel\""
+par CsmaCdNetwork.bus propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.bus frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.bus targetG 1.15
+par CsmaCdNetwork.bus broadcastSignals true
+par CsmaCdNetwork.bus sendAck false
+par CsmaCdNetwork.bus useLinearBus true
+par CsmaCdNetwork.bus busLength 80000m
+attr unit m
+par CsmaCdNetwork.bus propagationSpeed 2e+08
+par CsmaCdNetwork.bus enableTrace false
+par CsmaCdNetwork.bus traceFile "\"\""
+par CsmaCdNetwork.bus traceEndTime 0.04s
+attr unit s
+par CsmaCdNetwork.bus protocolName "\"CSMA/CD\""
+scalar CsmaCdNetwork.bus targetG 1.15
+scalar CsmaCdNetwork.bus numHosts 80
+scalar CsmaCdNetwork.bus measuredG 2.351
+scalar CsmaCdNetwork.bus throughputS 0.6216
+scalar CsmaCdNetwork.bus collisionRate 0.735516801361123
+scalar CsmaCdNetwork.bus totalAttempts 11755
+scalar CsmaCdNetwork.bus totalSuccess 3108
+scalar CsmaCdNetwork.bus totalCollisions 8646
+scalar CsmaCdNetwork.bus totalGeneratedFrames 5555
+scalar CsmaCdNetwork.bus totalMeasuredSuccess 2692
+scalar CsmaCdNetwork.bus totalRetransmissions 8628
+scalar CsmaCdNetwork.bus totalDroppedFrames 2424
+scalar CsmaCdNetwork.bus totalQueueDrops 2420
+scalar CsmaCdNetwork.bus totalMaxRetryDrops 4
+scalar CsmaCdNetwork.bus meanSuccessDelayMs 438.4779159985111
+scalar CsmaCdNetwork.bus packetLossRate 0.473807662236122
+scalar CsmaCdNetwork.bus queueDropRate 0.4730258014073495
+scalar CsmaCdNetwork.bus maxRetryDropRate 0.0007818608287724785
+scalar CsmaCdNetwork.bus measureDuration 5
+scalar CsmaCdNetwork.bus propDelaySec 0.00039999999999999996
+scalar CsmaCdNetwork.bus frameDurationSec 0.001
+scalar CsmaCdNetwork.bus normalizedA 0.39999999999999997
+scalar CsmaCdNetwork.bus useLinearBus 1
+scalar CsmaCdNetwork.bus busLengthMeters 80000
+scalar CsmaCdNetwork.bus maxPropDelaySec 0.00039999999999999996
+scalar CsmaCdNetwork.bus meanPropDelaySec 0.00013670886075949366
+scalar CsmaCdNetwork.bus normalizedAMean 0.13670886075949365
+par CsmaCdNetwork.host[0] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[0] numHosts 80
+par CsmaCdNetwork.host[0] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[0] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[0] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[0] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[0] targetG 1.15
+par CsmaCdNetwork.host[0] useBackoff true
+par CsmaCdNetwork.host[0] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[0] maxRetries 16
+par CsmaCdNetwork.host[0] maxBackoffExp 10
+par CsmaCdNetwork.host[0] queueCapacity 10
+scalar CsmaCdNetwork.host[0] collisionsDetected 56
+scalar CsmaCdNetwork.host[0] retransmissions 55
+scalar CsmaCdNetwork.host[0] droppedFrames 1
+scalar CsmaCdNetwork.host[0] queueDrops 65
+par CsmaCdNetwork.host[1] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[1] numHosts 80
+par CsmaCdNetwork.host[1] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[1] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[1] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[1] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[1] targetG 1.15
+par CsmaCdNetwork.host[1] useBackoff true
+par CsmaCdNetwork.host[1] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[1] maxRetries 16
+par CsmaCdNetwork.host[1] maxBackoffExp 10
+par CsmaCdNetwork.host[1] queueCapacity 10
+scalar CsmaCdNetwork.host[1] collisionsDetected 188
+scalar CsmaCdNetwork.host[1] retransmissions 188
+scalar CsmaCdNetwork.host[1] droppedFrames 0
+scalar CsmaCdNetwork.host[1] queueDrops 29
+par CsmaCdNetwork.host[2] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[2] numHosts 80
+par CsmaCdNetwork.host[2] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[2] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[2] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[2] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[2] targetG 1.15
+par CsmaCdNetwork.host[2] useBackoff true
+par CsmaCdNetwork.host[2] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[2] maxRetries 16
+par CsmaCdNetwork.host[2] maxBackoffExp 10
+par CsmaCdNetwork.host[2] queueCapacity 10
+scalar CsmaCdNetwork.host[2] collisionsDetected 77
+scalar CsmaCdNetwork.host[2] retransmissions 77
+scalar CsmaCdNetwork.host[2] droppedFrames 0
+scalar CsmaCdNetwork.host[2] queueDrops 49
+par CsmaCdNetwork.host[3] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[3] numHosts 80
+par CsmaCdNetwork.host[3] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[3] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[3] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[3] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[3] targetG 1.15
+par CsmaCdNetwork.host[3] useBackoff true
+par CsmaCdNetwork.host[3] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[3] maxRetries 16
+par CsmaCdNetwork.host[3] maxBackoffExp 10
+par CsmaCdNetwork.host[3] queueCapacity 10
+scalar CsmaCdNetwork.host[3] collisionsDetected 77
+scalar CsmaCdNetwork.host[3] retransmissions 76
+scalar CsmaCdNetwork.host[3] droppedFrames 1
+scalar CsmaCdNetwork.host[3] queueDrops 50
+par CsmaCdNetwork.host[4] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[4] numHosts 80
+par CsmaCdNetwork.host[4] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[4] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[4] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[4] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[4] targetG 1.15
+par CsmaCdNetwork.host[4] useBackoff true
+par CsmaCdNetwork.host[4] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[4] maxRetries 16
+par CsmaCdNetwork.host[4] maxBackoffExp 10
+par CsmaCdNetwork.host[4] queueCapacity 10
+scalar CsmaCdNetwork.host[4] collisionsDetected 158
+scalar CsmaCdNetwork.host[4] retransmissions 158
+scalar CsmaCdNetwork.host[4] droppedFrames 0
+scalar CsmaCdNetwork.host[4] queueDrops 53
+par CsmaCdNetwork.host[5] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[5] numHosts 80
+par CsmaCdNetwork.host[5] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[5] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[5] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[5] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[5] targetG 1.15
+par CsmaCdNetwork.host[5] useBackoff true
+par CsmaCdNetwork.host[5] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[5] maxRetries 16
+par CsmaCdNetwork.host[5] maxBackoffExp 10
+par CsmaCdNetwork.host[5] queueCapacity 10
+scalar CsmaCdNetwork.host[5] collisionsDetected 103
+scalar CsmaCdNetwork.host[5] retransmissions 103
+scalar CsmaCdNetwork.host[5] droppedFrames 0
+scalar CsmaCdNetwork.host[5] queueDrops 59
+par CsmaCdNetwork.host[6] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[6] numHosts 80
+par CsmaCdNetwork.host[6] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[6] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[6] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[6] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[6] targetG 1.15
+par CsmaCdNetwork.host[6] useBackoff true
+par CsmaCdNetwork.host[6] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[6] maxRetries 16
+par CsmaCdNetwork.host[6] maxBackoffExp 10
+par CsmaCdNetwork.host[6] queueCapacity 10
+scalar CsmaCdNetwork.host[6] collisionsDetected 193
+scalar CsmaCdNetwork.host[6] retransmissions 193
+scalar CsmaCdNetwork.host[6] droppedFrames 0
+scalar CsmaCdNetwork.host[6] queueDrops 17
+par CsmaCdNetwork.host[7] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[7] numHosts 80
+par CsmaCdNetwork.host[7] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[7] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[7] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[7] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[7] targetG 1.15
+par CsmaCdNetwork.host[7] useBackoff true
+par CsmaCdNetwork.host[7] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[7] maxRetries 16
+par CsmaCdNetwork.host[7] maxBackoffExp 10
+par CsmaCdNetwork.host[7] queueCapacity 10
+scalar CsmaCdNetwork.host[7] collisionsDetected 147
+scalar CsmaCdNetwork.host[7] retransmissions 147
+scalar CsmaCdNetwork.host[7] droppedFrames 0
+scalar CsmaCdNetwork.host[7] queueDrops 33
+par CsmaCdNetwork.host[8] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[8] numHosts 80
+par CsmaCdNetwork.host[8] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[8] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[8] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[8] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[8] targetG 1.15
+par CsmaCdNetwork.host[8] useBackoff true
+par CsmaCdNetwork.host[8] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[8] maxRetries 16
+par CsmaCdNetwork.host[8] maxBackoffExp 10
+par CsmaCdNetwork.host[8] queueCapacity 10
+scalar CsmaCdNetwork.host[8] collisionsDetected 145
+scalar CsmaCdNetwork.host[8] retransmissions 145
+scalar CsmaCdNetwork.host[8] droppedFrames 0
+scalar CsmaCdNetwork.host[8] queueDrops 32
+par CsmaCdNetwork.host[9] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[9] numHosts 80
+par CsmaCdNetwork.host[9] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[9] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[9] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[9] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[9] targetG 1.15
+par CsmaCdNetwork.host[9] useBackoff true
+par CsmaCdNetwork.host[9] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[9] maxRetries 16
+par CsmaCdNetwork.host[9] maxBackoffExp 10
+par CsmaCdNetwork.host[9] queueCapacity 10
+scalar CsmaCdNetwork.host[9] collisionsDetected 117
+scalar CsmaCdNetwork.host[9] retransmissions 117
+scalar CsmaCdNetwork.host[9] droppedFrames 0
+scalar CsmaCdNetwork.host[9] queueDrops 18
+par CsmaCdNetwork.host[10] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[10] numHosts 80
+par CsmaCdNetwork.host[10] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[10] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[10] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[10] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[10] targetG 1.15
+par CsmaCdNetwork.host[10] useBackoff true
+par CsmaCdNetwork.host[10] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[10] maxRetries 16
+par CsmaCdNetwork.host[10] maxBackoffExp 10
+par CsmaCdNetwork.host[10] queueCapacity 10
+scalar CsmaCdNetwork.host[10] collisionsDetected 130
+scalar CsmaCdNetwork.host[10] retransmissions 130
+scalar CsmaCdNetwork.host[10] droppedFrames 0
+scalar CsmaCdNetwork.host[10] queueDrops 49
+par CsmaCdNetwork.host[11] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[11] numHosts 80
+par CsmaCdNetwork.host[11] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[11] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[11] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[11] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[11] targetG 1.15
+par CsmaCdNetwork.host[11] useBackoff true
+par CsmaCdNetwork.host[11] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[11] maxRetries 16
+par CsmaCdNetwork.host[11] maxBackoffExp 10
+par CsmaCdNetwork.host[11] queueCapacity 10
+scalar CsmaCdNetwork.host[11] collisionsDetected 86
+scalar CsmaCdNetwork.host[11] retransmissions 86
+scalar CsmaCdNetwork.host[11] droppedFrames 0
+scalar CsmaCdNetwork.host[11] queueDrops 32
+par CsmaCdNetwork.host[12] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[12] numHosts 80
+par CsmaCdNetwork.host[12] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[12] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[12] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[12] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[12] targetG 1.15
+par CsmaCdNetwork.host[12] useBackoff true
+par CsmaCdNetwork.host[12] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[12] maxRetries 16
+par CsmaCdNetwork.host[12] maxBackoffExp 10
+par CsmaCdNetwork.host[12] queueCapacity 10
+scalar CsmaCdNetwork.host[12] collisionsDetected 100
+scalar CsmaCdNetwork.host[12] retransmissions 100
+scalar CsmaCdNetwork.host[12] droppedFrames 0
+scalar CsmaCdNetwork.host[12] queueDrops 40
+par CsmaCdNetwork.host[13] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[13] numHosts 80
+par CsmaCdNetwork.host[13] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[13] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[13] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[13] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[13] targetG 1.15
+par CsmaCdNetwork.host[13] useBackoff true
+par CsmaCdNetwork.host[13] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[13] maxRetries 16
+par CsmaCdNetwork.host[13] maxBackoffExp 10
+par CsmaCdNetwork.host[13] queueCapacity 10
+scalar CsmaCdNetwork.host[13] collisionsDetected 196
+scalar CsmaCdNetwork.host[13] retransmissions 196
+scalar CsmaCdNetwork.host[13] droppedFrames 0
+scalar CsmaCdNetwork.host[13] queueDrops 31
+par CsmaCdNetwork.host[14] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[14] numHosts 80
+par CsmaCdNetwork.host[14] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[14] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[14] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[14] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[14] targetG 1.15
+par CsmaCdNetwork.host[14] useBackoff true
+par CsmaCdNetwork.host[14] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[14] maxRetries 16
+par CsmaCdNetwork.host[14] maxBackoffExp 10
+par CsmaCdNetwork.host[14] queueCapacity 10
+scalar CsmaCdNetwork.host[14] collisionsDetected 173
+scalar CsmaCdNetwork.host[14] retransmissions 173
+scalar CsmaCdNetwork.host[14] droppedFrames 0
+scalar CsmaCdNetwork.host[14] queueDrops 13
+par CsmaCdNetwork.host[15] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[15] numHosts 80
+par CsmaCdNetwork.host[15] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[15] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[15] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[15] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[15] targetG 1.15
+par CsmaCdNetwork.host[15] useBackoff true
+par CsmaCdNetwork.host[15] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[15] maxRetries 16
+par CsmaCdNetwork.host[15] maxBackoffExp 10
+par CsmaCdNetwork.host[15] queueCapacity 10
+scalar CsmaCdNetwork.host[15] collisionsDetected 78
+scalar CsmaCdNetwork.host[15] retransmissions 77
+scalar CsmaCdNetwork.host[15] droppedFrames 1
+scalar CsmaCdNetwork.host[15] queueDrops 49
+par CsmaCdNetwork.host[16] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[16] numHosts 80
+par CsmaCdNetwork.host[16] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[16] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[16] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[16] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[16] targetG 1.15
+par CsmaCdNetwork.host[16] useBackoff true
+par CsmaCdNetwork.host[16] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[16] maxRetries 16
+par CsmaCdNetwork.host[16] maxBackoffExp 10
+par CsmaCdNetwork.host[16] queueCapacity 10
+scalar CsmaCdNetwork.host[16] collisionsDetected 71
+scalar CsmaCdNetwork.host[16] retransmissions 70
+scalar CsmaCdNetwork.host[16] droppedFrames 1
+scalar CsmaCdNetwork.host[16] queueDrops 63
+par CsmaCdNetwork.host[17] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[17] numHosts 80
+par CsmaCdNetwork.host[17] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[17] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[17] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[17] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[17] targetG 1.15
+par CsmaCdNetwork.host[17] useBackoff true
+par CsmaCdNetwork.host[17] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[17] maxRetries 16
+par CsmaCdNetwork.host[17] maxBackoffExp 10
+par CsmaCdNetwork.host[17] queueCapacity 10
+scalar CsmaCdNetwork.host[17] collisionsDetected 111
+scalar CsmaCdNetwork.host[17] retransmissions 111
+scalar CsmaCdNetwork.host[17] droppedFrames 0
+scalar CsmaCdNetwork.host[17] queueDrops 63
+par CsmaCdNetwork.host[18] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[18] numHosts 80
+par CsmaCdNetwork.host[18] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[18] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[18] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[18] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[18] targetG 1.15
+par CsmaCdNetwork.host[18] useBackoff true
+par CsmaCdNetwork.host[18] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[18] maxRetries 16
+par CsmaCdNetwork.host[18] maxBackoffExp 10
+par CsmaCdNetwork.host[18] queueCapacity 10
+scalar CsmaCdNetwork.host[18] collisionsDetected 150
+scalar CsmaCdNetwork.host[18] retransmissions 150
+scalar CsmaCdNetwork.host[18] droppedFrames 0
+scalar CsmaCdNetwork.host[18] queueDrops 32
+par CsmaCdNetwork.host[19] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[19] numHosts 80
+par CsmaCdNetwork.host[19] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[19] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[19] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[19] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[19] targetG 1.15
+par CsmaCdNetwork.host[19] useBackoff true
+par CsmaCdNetwork.host[19] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[19] maxRetries 16
+par CsmaCdNetwork.host[19] maxBackoffExp 10
+par CsmaCdNetwork.host[19] queueCapacity 10
+scalar CsmaCdNetwork.host[19] collisionsDetected 231
+scalar CsmaCdNetwork.host[19] retransmissions 231
+scalar CsmaCdNetwork.host[19] droppedFrames 0
+scalar CsmaCdNetwork.host[19] queueDrops 18
+par CsmaCdNetwork.host[20] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[20] numHosts 80
+par CsmaCdNetwork.host[20] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[20] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[20] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[20] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[20] targetG 1.15
+par CsmaCdNetwork.host[20] useBackoff true
+par CsmaCdNetwork.host[20] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[20] maxRetries 16
+par CsmaCdNetwork.host[20] maxBackoffExp 10
+par CsmaCdNetwork.host[20] queueCapacity 10
+scalar CsmaCdNetwork.host[20] collisionsDetected 171
+scalar CsmaCdNetwork.host[20] retransmissions 171
+scalar CsmaCdNetwork.host[20] droppedFrames 0
+scalar CsmaCdNetwork.host[20] queueDrops 22
+par CsmaCdNetwork.host[21] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[21] numHosts 80
+par CsmaCdNetwork.host[21] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[21] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[21] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[21] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[21] targetG 1.15
+par CsmaCdNetwork.host[21] useBackoff true
+par CsmaCdNetwork.host[21] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[21] maxRetries 16
+par CsmaCdNetwork.host[21] maxBackoffExp 10
+par CsmaCdNetwork.host[21] queueCapacity 10
+scalar CsmaCdNetwork.host[21] collisionsDetected 163
+scalar CsmaCdNetwork.host[21] retransmissions 163
+scalar CsmaCdNetwork.host[21] droppedFrames 0
+scalar CsmaCdNetwork.host[21] queueDrops 10
+par CsmaCdNetwork.host[22] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[22] numHosts 80
+par CsmaCdNetwork.host[22] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[22] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[22] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[22] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[22] targetG 1.15
+par CsmaCdNetwork.host[22] useBackoff true
+par CsmaCdNetwork.host[22] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[22] maxRetries 16
+par CsmaCdNetwork.host[22] maxBackoffExp 10
+par CsmaCdNetwork.host[22] queueCapacity 10
+scalar CsmaCdNetwork.host[22] collisionsDetected 117
+scalar CsmaCdNetwork.host[22] retransmissions 117
+scalar CsmaCdNetwork.host[22] droppedFrames 0
+scalar CsmaCdNetwork.host[22] queueDrops 18
+par CsmaCdNetwork.host[23] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[23] numHosts 80
+par CsmaCdNetwork.host[23] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[23] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[23] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[23] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[23] targetG 1.15
+par CsmaCdNetwork.host[23] useBackoff true
+par CsmaCdNetwork.host[23] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[23] maxRetries 16
+par CsmaCdNetwork.host[23] maxBackoffExp 10
+par CsmaCdNetwork.host[23] queueCapacity 10
+scalar CsmaCdNetwork.host[23] collisionsDetected 148
+scalar CsmaCdNetwork.host[23] retransmissions 148
+scalar CsmaCdNetwork.host[23] droppedFrames 0
+scalar CsmaCdNetwork.host[23] queueDrops 0
+par CsmaCdNetwork.host[24] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[24] numHosts 80
+par CsmaCdNetwork.host[24] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[24] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[24] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[24] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[24] targetG 1.15
+par CsmaCdNetwork.host[24] useBackoff true
+par CsmaCdNetwork.host[24] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[24] maxRetries 16
+par CsmaCdNetwork.host[24] maxBackoffExp 10
+par CsmaCdNetwork.host[24] queueCapacity 10
+scalar CsmaCdNetwork.host[24] collisionsDetected 186
+scalar CsmaCdNetwork.host[24] retransmissions 186
+scalar CsmaCdNetwork.host[24] droppedFrames 0
+scalar CsmaCdNetwork.host[24] queueDrops 15
+par CsmaCdNetwork.host[25] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[25] numHosts 80
+par CsmaCdNetwork.host[25] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[25] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[25] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[25] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[25] targetG 1.15
+par CsmaCdNetwork.host[25] useBackoff true
+par CsmaCdNetwork.host[25] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[25] maxRetries 16
+par CsmaCdNetwork.host[25] maxBackoffExp 10
+par CsmaCdNetwork.host[25] queueCapacity 10
+scalar CsmaCdNetwork.host[25] collisionsDetected 162
+scalar CsmaCdNetwork.host[25] retransmissions 162
+scalar CsmaCdNetwork.host[25] droppedFrames 0
+scalar CsmaCdNetwork.host[25] queueDrops 0
+par CsmaCdNetwork.host[26] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[26] numHosts 80
+par CsmaCdNetwork.host[26] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[26] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[26] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[26] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[26] targetG 1.15
+par CsmaCdNetwork.host[26] useBackoff true
+par CsmaCdNetwork.host[26] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[26] maxRetries 16
+par CsmaCdNetwork.host[26] maxBackoffExp 10
+par CsmaCdNetwork.host[26] queueCapacity 10
+scalar CsmaCdNetwork.host[26] collisionsDetected 133
+scalar CsmaCdNetwork.host[26] retransmissions 133
+scalar CsmaCdNetwork.host[26] droppedFrames 0
+scalar CsmaCdNetwork.host[26] queueDrops 13
+par CsmaCdNetwork.host[27] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[27] numHosts 80
+par CsmaCdNetwork.host[27] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[27] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[27] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[27] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[27] targetG 1.15
+par CsmaCdNetwork.host[27] useBackoff true
+par CsmaCdNetwork.host[27] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[27] maxRetries 16
+par CsmaCdNetwork.host[27] maxBackoffExp 10
+par CsmaCdNetwork.host[27] queueCapacity 10
+scalar CsmaCdNetwork.host[27] collisionsDetected 202
+scalar CsmaCdNetwork.host[27] retransmissions 202
+scalar CsmaCdNetwork.host[27] droppedFrames 0
+scalar CsmaCdNetwork.host[27] queueDrops 9
+par CsmaCdNetwork.host[28] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[28] numHosts 80
+par CsmaCdNetwork.host[28] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[28] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[28] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[28] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[28] targetG 1.15
+par CsmaCdNetwork.host[28] useBackoff true
+par CsmaCdNetwork.host[28] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[28] maxRetries 16
+par CsmaCdNetwork.host[28] maxBackoffExp 10
+par CsmaCdNetwork.host[28] queueCapacity 10
+scalar CsmaCdNetwork.host[28] collisionsDetected 190
+scalar CsmaCdNetwork.host[28] retransmissions 190
+scalar CsmaCdNetwork.host[28] droppedFrames 0
+scalar CsmaCdNetwork.host[28] queueDrops 5
+par CsmaCdNetwork.host[29] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[29] numHosts 80
+par CsmaCdNetwork.host[29] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[29] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[29] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[29] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[29] targetG 1.15
+par CsmaCdNetwork.host[29] useBackoff true
+par CsmaCdNetwork.host[29] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[29] maxRetries 16
+par CsmaCdNetwork.host[29] maxBackoffExp 10
+par CsmaCdNetwork.host[29] queueCapacity 10
+scalar CsmaCdNetwork.host[29] collisionsDetected 176
+scalar CsmaCdNetwork.host[29] retransmissions 176
+scalar CsmaCdNetwork.host[29] droppedFrames 0
+scalar CsmaCdNetwork.host[29] queueDrops 23
+par CsmaCdNetwork.host[30] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[30] numHosts 80
+par CsmaCdNetwork.host[30] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[30] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[30] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[30] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[30] targetG 1.15
+par CsmaCdNetwork.host[30] useBackoff true
+par CsmaCdNetwork.host[30] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[30] maxRetries 16
+par CsmaCdNetwork.host[30] maxBackoffExp 10
+par CsmaCdNetwork.host[30] queueCapacity 10
+scalar CsmaCdNetwork.host[30] collisionsDetected 180
+scalar CsmaCdNetwork.host[30] retransmissions 180
+scalar CsmaCdNetwork.host[30] droppedFrames 0
+scalar CsmaCdNetwork.host[30] queueDrops 0
+par CsmaCdNetwork.host[31] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[31] numHosts 80
+par CsmaCdNetwork.host[31] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[31] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[31] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[31] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[31] targetG 1.15
+par CsmaCdNetwork.host[31] useBackoff true
+par CsmaCdNetwork.host[31] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[31] maxRetries 16
+par CsmaCdNetwork.host[31] maxBackoffExp 10
+par CsmaCdNetwork.host[31] queueCapacity 10
+scalar CsmaCdNetwork.host[31] collisionsDetected 165
+scalar CsmaCdNetwork.host[31] retransmissions 165
+scalar CsmaCdNetwork.host[31] droppedFrames 0
+scalar CsmaCdNetwork.host[31] queueDrops 10
+par CsmaCdNetwork.host[32] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[32] numHosts 80
+par CsmaCdNetwork.host[32] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[32] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[32] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[32] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[32] targetG 1.15
+par CsmaCdNetwork.host[32] useBackoff true
+par CsmaCdNetwork.host[32] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[32] maxRetries 16
+par CsmaCdNetwork.host[32] maxBackoffExp 10
+par CsmaCdNetwork.host[32] queueCapacity 10
+scalar CsmaCdNetwork.host[32] collisionsDetected 161
+scalar CsmaCdNetwork.host[32] retransmissions 161
+scalar CsmaCdNetwork.host[32] droppedFrames 0
+scalar CsmaCdNetwork.host[32] queueDrops 0
+par CsmaCdNetwork.host[33] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[33] numHosts 80
+par CsmaCdNetwork.host[33] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[33] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[33] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[33] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[33] targetG 1.15
+par CsmaCdNetwork.host[33] useBackoff true
+par CsmaCdNetwork.host[33] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[33] maxRetries 16
+par CsmaCdNetwork.host[33] maxBackoffExp 10
+par CsmaCdNetwork.host[33] queueCapacity 10
+scalar CsmaCdNetwork.host[33] collisionsDetected 94
+scalar CsmaCdNetwork.host[33] retransmissions 93
+scalar CsmaCdNetwork.host[33] droppedFrames 1
+scalar CsmaCdNetwork.host[33] queueDrops 55
+par CsmaCdNetwork.host[34] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[34] numHosts 80
+par CsmaCdNetwork.host[34] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[34] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[34] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[34] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[34] targetG 1.15
+par CsmaCdNetwork.host[34] useBackoff true
+par CsmaCdNetwork.host[34] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[34] maxRetries 16
+par CsmaCdNetwork.host[34] maxBackoffExp 10
+par CsmaCdNetwork.host[34] queueCapacity 10
+scalar CsmaCdNetwork.host[34] collisionsDetected 211
+scalar CsmaCdNetwork.host[34] retransmissions 211
+scalar CsmaCdNetwork.host[34] droppedFrames 0
+scalar CsmaCdNetwork.host[34] queueDrops 2
+par CsmaCdNetwork.host[35] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[35] numHosts 80
+par CsmaCdNetwork.host[35] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[35] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[35] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[35] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[35] targetG 1.15
+par CsmaCdNetwork.host[35] useBackoff true
+par CsmaCdNetwork.host[35] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[35] maxRetries 16
+par CsmaCdNetwork.host[35] maxBackoffExp 10
+par CsmaCdNetwork.host[35] queueCapacity 10
+scalar CsmaCdNetwork.host[35] collisionsDetected 185
+scalar CsmaCdNetwork.host[35] retransmissions 185
+scalar CsmaCdNetwork.host[35] droppedFrames 0
+scalar CsmaCdNetwork.host[35] queueDrops 9
+par CsmaCdNetwork.host[36] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[36] numHosts 80
+par CsmaCdNetwork.host[36] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[36] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[36] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[36] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[36] targetG 1.15
+par CsmaCdNetwork.host[36] useBackoff true
+par CsmaCdNetwork.host[36] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[36] maxRetries 16
+par CsmaCdNetwork.host[36] maxBackoffExp 10
+par CsmaCdNetwork.host[36] queueCapacity 10
+scalar CsmaCdNetwork.host[36] collisionsDetected 110
+scalar CsmaCdNetwork.host[36] retransmissions 110
+scalar CsmaCdNetwork.host[36] droppedFrames 0
+scalar CsmaCdNetwork.host[36] queueDrops 54
+par CsmaCdNetwork.host[37] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[37] numHosts 80
+par CsmaCdNetwork.host[37] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[37] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[37] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[37] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[37] targetG 1.15
+par CsmaCdNetwork.host[37] useBackoff true
+par CsmaCdNetwork.host[37] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[37] maxRetries 16
+par CsmaCdNetwork.host[37] maxBackoffExp 10
+par CsmaCdNetwork.host[37] queueCapacity 10
+scalar CsmaCdNetwork.host[37] collisionsDetected 138
+scalar CsmaCdNetwork.host[37] retransmissions 138
+scalar CsmaCdNetwork.host[37] droppedFrames 0
+scalar CsmaCdNetwork.host[37] queueDrops 5
+par CsmaCdNetwork.host[38] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[38] numHosts 80
+par CsmaCdNetwork.host[38] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[38] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[38] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[38] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[38] targetG 1.15
+par CsmaCdNetwork.host[38] useBackoff true
+par CsmaCdNetwork.host[38] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[38] maxRetries 16
+par CsmaCdNetwork.host[38] maxBackoffExp 10
+par CsmaCdNetwork.host[38] queueCapacity 10
+scalar CsmaCdNetwork.host[38] collisionsDetected 119
+scalar CsmaCdNetwork.host[38] retransmissions 119
+scalar CsmaCdNetwork.host[38] droppedFrames 0
+scalar CsmaCdNetwork.host[38] queueDrops 29
+par CsmaCdNetwork.host[39] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[39] numHosts 80
+par CsmaCdNetwork.host[39] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[39] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[39] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[39] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[39] targetG 1.15
+par CsmaCdNetwork.host[39] useBackoff true
+par CsmaCdNetwork.host[39] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[39] maxRetries 16
+par CsmaCdNetwork.host[39] maxBackoffExp 10
+par CsmaCdNetwork.host[39] queueCapacity 10
+scalar CsmaCdNetwork.host[39] collisionsDetected 115
+scalar CsmaCdNetwork.host[39] retransmissions 114
+scalar CsmaCdNetwork.host[39] droppedFrames 1
+scalar CsmaCdNetwork.host[39] queueDrops 38
+par CsmaCdNetwork.host[40] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[40] numHosts 80
+par CsmaCdNetwork.host[40] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[40] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[40] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[40] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[40] targetG 1.15
+par CsmaCdNetwork.host[40] useBackoff true
+par CsmaCdNetwork.host[40] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[40] maxRetries 16
+par CsmaCdNetwork.host[40] maxBackoffExp 10
+par CsmaCdNetwork.host[40] queueCapacity 10
+scalar CsmaCdNetwork.host[40] collisionsDetected 124
+scalar CsmaCdNetwork.host[40] retransmissions 124
+scalar CsmaCdNetwork.host[40] droppedFrames 0
+scalar CsmaCdNetwork.host[40] queueDrops 27
+par CsmaCdNetwork.host[41] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[41] numHosts 80
+par CsmaCdNetwork.host[41] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[41] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[41] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[41] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[41] targetG 1.15
+par CsmaCdNetwork.host[41] useBackoff true
+par CsmaCdNetwork.host[41] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[41] maxRetries 16
+par CsmaCdNetwork.host[41] maxBackoffExp 10
+par CsmaCdNetwork.host[41] queueCapacity 10
+scalar CsmaCdNetwork.host[41] collisionsDetected 124
+scalar CsmaCdNetwork.host[41] retransmissions 124
+scalar CsmaCdNetwork.host[41] droppedFrames 0
+scalar CsmaCdNetwork.host[41] queueDrops 0
+par CsmaCdNetwork.host[42] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[42] numHosts 80
+par CsmaCdNetwork.host[42] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[42] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[42] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[42] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[42] targetG 1.15
+par CsmaCdNetwork.host[42] useBackoff true
+par CsmaCdNetwork.host[42] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[42] maxRetries 16
+par CsmaCdNetwork.host[42] maxBackoffExp 10
+par CsmaCdNetwork.host[42] queueCapacity 10
+scalar CsmaCdNetwork.host[42] collisionsDetected 158
+scalar CsmaCdNetwork.host[42] retransmissions 158
+scalar CsmaCdNetwork.host[42] droppedFrames 0
+scalar CsmaCdNetwork.host[42] queueDrops 5
+par CsmaCdNetwork.host[43] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[43] numHosts 80
+par CsmaCdNetwork.host[43] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[43] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[43] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[43] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[43] targetG 1.15
+par CsmaCdNetwork.host[43] useBackoff true
+par CsmaCdNetwork.host[43] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[43] maxRetries 16
+par CsmaCdNetwork.host[43] maxBackoffExp 10
+par CsmaCdNetwork.host[43] queueCapacity 10
+scalar CsmaCdNetwork.host[43] collisionsDetected 147
+scalar CsmaCdNetwork.host[43] retransmissions 147
+scalar CsmaCdNetwork.host[43] droppedFrames 0
+scalar CsmaCdNetwork.host[43] queueDrops 0
+par CsmaCdNetwork.host[44] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[44] numHosts 80
+par CsmaCdNetwork.host[44] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[44] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[44] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[44] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[44] targetG 1.15
+par CsmaCdNetwork.host[44] useBackoff true
+par CsmaCdNetwork.host[44] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[44] maxRetries 16
+par CsmaCdNetwork.host[44] maxBackoffExp 10
+par CsmaCdNetwork.host[44] queueCapacity 10
+scalar CsmaCdNetwork.host[44] collisionsDetected 100
+scalar CsmaCdNetwork.host[44] retransmissions 100
+scalar CsmaCdNetwork.host[44] droppedFrames 0
+scalar CsmaCdNetwork.host[44] queueDrops 17
+par CsmaCdNetwork.host[45] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[45] numHosts 80
+par CsmaCdNetwork.host[45] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[45] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[45] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[45] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[45] targetG 1.15
+par CsmaCdNetwork.host[45] useBackoff true
+par CsmaCdNetwork.host[45] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[45] maxRetries 16
+par CsmaCdNetwork.host[45] maxBackoffExp 10
+par CsmaCdNetwork.host[45] queueCapacity 10
+scalar CsmaCdNetwork.host[45] collisionsDetected 101
+scalar CsmaCdNetwork.host[45] retransmissions 101
+scalar CsmaCdNetwork.host[45] droppedFrames 0
+scalar CsmaCdNetwork.host[45] queueDrops 41
+par CsmaCdNetwork.host[46] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[46] numHosts 80
+par CsmaCdNetwork.host[46] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[46] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[46] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[46] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[46] targetG 1.15
+par CsmaCdNetwork.host[46] useBackoff true
+par CsmaCdNetwork.host[46] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[46] maxRetries 16
+par CsmaCdNetwork.host[46] maxBackoffExp 10
+par CsmaCdNetwork.host[46] queueCapacity 10
+scalar CsmaCdNetwork.host[46] collisionsDetected 166
+scalar CsmaCdNetwork.host[46] retransmissions 166
+scalar CsmaCdNetwork.host[46] droppedFrames 0
+scalar CsmaCdNetwork.host[46] queueDrops 5
+par CsmaCdNetwork.host[47] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[47] numHosts 80
+par CsmaCdNetwork.host[47] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[47] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[47] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[47] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[47] targetG 1.15
+par CsmaCdNetwork.host[47] useBackoff true
+par CsmaCdNetwork.host[47] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[47] maxRetries 16
+par CsmaCdNetwork.host[47] maxBackoffExp 10
+par CsmaCdNetwork.host[47] queueCapacity 10
+scalar CsmaCdNetwork.host[47] collisionsDetected 141
+scalar CsmaCdNetwork.host[47] retransmissions 141
+scalar CsmaCdNetwork.host[47] droppedFrames 0
+scalar CsmaCdNetwork.host[47] queueDrops 21
+par CsmaCdNetwork.host[48] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[48] numHosts 80
+par CsmaCdNetwork.host[48] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[48] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[48] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[48] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[48] targetG 1.15
+par CsmaCdNetwork.host[48] useBackoff true
+par CsmaCdNetwork.host[48] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[48] maxRetries 16
+par CsmaCdNetwork.host[48] maxBackoffExp 10
+par CsmaCdNetwork.host[48] queueCapacity 10
+scalar CsmaCdNetwork.host[48] collisionsDetected 197
+scalar CsmaCdNetwork.host[48] retransmissions 197
+scalar CsmaCdNetwork.host[48] droppedFrames 0
+scalar CsmaCdNetwork.host[48] queueDrops 16
+par CsmaCdNetwork.host[49] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[49] numHosts 80
+par CsmaCdNetwork.host[49] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[49] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[49] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[49] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[49] targetG 1.15
+par CsmaCdNetwork.host[49] useBackoff true
+par CsmaCdNetwork.host[49] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[49] maxRetries 16
+par CsmaCdNetwork.host[49] maxBackoffExp 10
+par CsmaCdNetwork.host[49] queueCapacity 10
+scalar CsmaCdNetwork.host[49] collisionsDetected 167
+scalar CsmaCdNetwork.host[49] retransmissions 167
+scalar CsmaCdNetwork.host[49] droppedFrames 0
+scalar CsmaCdNetwork.host[49] queueDrops 26
+par CsmaCdNetwork.host[50] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[50] numHosts 80
+par CsmaCdNetwork.host[50] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[50] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[50] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[50] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[50] targetG 1.15
+par CsmaCdNetwork.host[50] useBackoff true
+par CsmaCdNetwork.host[50] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[50] maxRetries 16
+par CsmaCdNetwork.host[50] maxBackoffExp 10
+par CsmaCdNetwork.host[50] queueCapacity 10
+scalar CsmaCdNetwork.host[50] collisionsDetected 123
+scalar CsmaCdNetwork.host[50] retransmissions 122
+scalar CsmaCdNetwork.host[50] droppedFrames 1
+scalar CsmaCdNetwork.host[50] queueDrops 28
+par CsmaCdNetwork.host[51] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[51] numHosts 80
+par CsmaCdNetwork.host[51] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[51] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[51] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[51] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[51] targetG 1.15
+par CsmaCdNetwork.host[51] useBackoff true
+par CsmaCdNetwork.host[51] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[51] maxRetries 16
+par CsmaCdNetwork.host[51] maxBackoffExp 10
+par CsmaCdNetwork.host[51] queueCapacity 10
+scalar CsmaCdNetwork.host[51] collisionsDetected 150
+scalar CsmaCdNetwork.host[51] retransmissions 150
+scalar CsmaCdNetwork.host[51] droppedFrames 0
+scalar CsmaCdNetwork.host[51] queueDrops 5
+par CsmaCdNetwork.host[52] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[52] numHosts 80
+par CsmaCdNetwork.host[52] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[52] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[52] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[52] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[52] targetG 1.15
+par CsmaCdNetwork.host[52] useBackoff true
+par CsmaCdNetwork.host[52] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[52] maxRetries 16
+par CsmaCdNetwork.host[52] maxBackoffExp 10
+par CsmaCdNetwork.host[52] queueCapacity 10
+scalar CsmaCdNetwork.host[52] collisionsDetected 104
+scalar CsmaCdNetwork.host[52] retransmissions 103
+scalar CsmaCdNetwork.host[52] droppedFrames 1
+scalar CsmaCdNetwork.host[52] queueDrops 49
+par CsmaCdNetwork.host[53] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[53] numHosts 80
+par CsmaCdNetwork.host[53] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[53] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[53] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[53] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[53] targetG 1.15
+par CsmaCdNetwork.host[53] useBackoff true
+par CsmaCdNetwork.host[53] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[53] maxRetries 16
+par CsmaCdNetwork.host[53] maxBackoffExp 10
+par CsmaCdNetwork.host[53] queueCapacity 10
+scalar CsmaCdNetwork.host[53] collisionsDetected 33
+scalar CsmaCdNetwork.host[53] retransmissions 33
+scalar CsmaCdNetwork.host[53] droppedFrames 0
+scalar CsmaCdNetwork.host[53] queueDrops 83
+par CsmaCdNetwork.host[54] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[54] numHosts 80
+par CsmaCdNetwork.host[54] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[54] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[54] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[54] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[54] targetG 1.15
+par CsmaCdNetwork.host[54] useBackoff true
+par CsmaCdNetwork.host[54] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[54] maxRetries 16
+par CsmaCdNetwork.host[54] maxBackoffExp 10
+par CsmaCdNetwork.host[54] queueCapacity 10
+scalar CsmaCdNetwork.host[54] collisionsDetected 148
+scalar CsmaCdNetwork.host[54] retransmissions 148
+scalar CsmaCdNetwork.host[54] droppedFrames 0
+scalar CsmaCdNetwork.host[54] queueDrops 21
+par CsmaCdNetwork.host[55] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[55] numHosts 80
+par CsmaCdNetwork.host[55] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[55] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[55] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[55] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[55] targetG 1.15
+par CsmaCdNetwork.host[55] useBackoff true
+par CsmaCdNetwork.host[55] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[55] maxRetries 16
+par CsmaCdNetwork.host[55] maxBackoffExp 10
+par CsmaCdNetwork.host[55] queueCapacity 10
+scalar CsmaCdNetwork.host[55] collisionsDetected 125
+scalar CsmaCdNetwork.host[55] retransmissions 125
+scalar CsmaCdNetwork.host[55] droppedFrames 0
+scalar CsmaCdNetwork.host[55] queueDrops 57
+par CsmaCdNetwork.host[56] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[56] numHosts 80
+par CsmaCdNetwork.host[56] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[56] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[56] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[56] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[56] targetG 1.15
+par CsmaCdNetwork.host[56] useBackoff true
+par CsmaCdNetwork.host[56] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[56] maxRetries 16
+par CsmaCdNetwork.host[56] maxBackoffExp 10
+par CsmaCdNetwork.host[56] queueCapacity 10
+scalar CsmaCdNetwork.host[56] collisionsDetected 186
+scalar CsmaCdNetwork.host[56] retransmissions 186
+scalar CsmaCdNetwork.host[56] droppedFrames 0
+scalar CsmaCdNetwork.host[56] queueDrops 29
+par CsmaCdNetwork.host[57] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[57] numHosts 80
+par CsmaCdNetwork.host[57] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[57] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[57] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[57] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[57] targetG 1.15
+par CsmaCdNetwork.host[57] useBackoff true
+par CsmaCdNetwork.host[57] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[57] maxRetries 16
+par CsmaCdNetwork.host[57] maxBackoffExp 10
+par CsmaCdNetwork.host[57] queueCapacity 10
+scalar CsmaCdNetwork.host[57] collisionsDetected 133
+scalar CsmaCdNetwork.host[57] retransmissions 133
+scalar CsmaCdNetwork.host[57] droppedFrames 0
+scalar CsmaCdNetwork.host[57] queueDrops 17
+par CsmaCdNetwork.host[58] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[58] numHosts 80
+par CsmaCdNetwork.host[58] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[58] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[58] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[58] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[58] targetG 1.15
+par CsmaCdNetwork.host[58] useBackoff true
+par CsmaCdNetwork.host[58] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[58] maxRetries 16
+par CsmaCdNetwork.host[58] maxBackoffExp 10
+par CsmaCdNetwork.host[58] queueCapacity 10
+scalar CsmaCdNetwork.host[58] collisionsDetected 213
+scalar CsmaCdNetwork.host[58] retransmissions 213
+scalar CsmaCdNetwork.host[58] droppedFrames 0
+scalar CsmaCdNetwork.host[58] queueDrops 21
+par CsmaCdNetwork.host[59] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[59] numHosts 80
+par CsmaCdNetwork.host[59] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[59] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[59] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[59] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[59] targetG 1.15
+par CsmaCdNetwork.host[59] useBackoff true
+par CsmaCdNetwork.host[59] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[59] maxRetries 16
+par CsmaCdNetwork.host[59] maxBackoffExp 10
+par CsmaCdNetwork.host[59] queueCapacity 10
+scalar CsmaCdNetwork.host[59] collisionsDetected 62
+scalar CsmaCdNetwork.host[59] retransmissions 62
+scalar CsmaCdNetwork.host[59] droppedFrames 0
+scalar CsmaCdNetwork.host[59] queueDrops 44
+par CsmaCdNetwork.host[60] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[60] numHosts 80
+par CsmaCdNetwork.host[60] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[60] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[60] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[60] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[60] targetG 1.15
+par CsmaCdNetwork.host[60] useBackoff true
+par CsmaCdNetwork.host[60] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[60] maxRetries 16
+par CsmaCdNetwork.host[60] maxBackoffExp 10
+par CsmaCdNetwork.host[60] queueCapacity 10
+scalar CsmaCdNetwork.host[60] collisionsDetected 112
+scalar CsmaCdNetwork.host[60] retransmissions 112
+scalar CsmaCdNetwork.host[60] droppedFrames 0
+scalar CsmaCdNetwork.host[60] queueDrops 40
+par CsmaCdNetwork.host[61] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[61] numHosts 80
+par CsmaCdNetwork.host[61] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[61] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[61] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[61] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[61] targetG 1.15
+par CsmaCdNetwork.host[61] useBackoff true
+par CsmaCdNetwork.host[61] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[61] maxRetries 16
+par CsmaCdNetwork.host[61] maxBackoffExp 10
+par CsmaCdNetwork.host[61] queueCapacity 10
+scalar CsmaCdNetwork.host[61] collisionsDetected 141
+scalar CsmaCdNetwork.host[61] retransmissions 141
+scalar CsmaCdNetwork.host[61] droppedFrames 0
+scalar CsmaCdNetwork.host[61] queueDrops 37
+par CsmaCdNetwork.host[62] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[62] numHosts 80
+par CsmaCdNetwork.host[62] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[62] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[62] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[62] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[62] targetG 1.15
+par CsmaCdNetwork.host[62] useBackoff true
+par CsmaCdNetwork.host[62] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[62] maxRetries 16
+par CsmaCdNetwork.host[62] maxBackoffExp 10
+par CsmaCdNetwork.host[62] queueCapacity 10
+scalar CsmaCdNetwork.host[62] collisionsDetected 72
+scalar CsmaCdNetwork.host[62] retransmissions 71
+scalar CsmaCdNetwork.host[62] droppedFrames 1
+scalar CsmaCdNetwork.host[62] queueDrops 53
+par CsmaCdNetwork.host[63] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[63] numHosts 80
+par CsmaCdNetwork.host[63] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[63] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[63] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[63] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[63] targetG 1.15
+par CsmaCdNetwork.host[63] useBackoff true
+par CsmaCdNetwork.host[63] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[63] maxRetries 16
+par CsmaCdNetwork.host[63] maxBackoffExp 10
+par CsmaCdNetwork.host[63] queueCapacity 10
+scalar CsmaCdNetwork.host[63] collisionsDetected 175
+scalar CsmaCdNetwork.host[63] retransmissions 175
+scalar CsmaCdNetwork.host[63] droppedFrames 0
+scalar CsmaCdNetwork.host[63] queueDrops 20
+par CsmaCdNetwork.host[64] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[64] numHosts 80
+par CsmaCdNetwork.host[64] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[64] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[64] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[64] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[64] targetG 1.15
+par CsmaCdNetwork.host[64] useBackoff true
+par CsmaCdNetwork.host[64] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[64] maxRetries 16
+par CsmaCdNetwork.host[64] maxBackoffExp 10
+par CsmaCdNetwork.host[64] queueCapacity 10
+scalar CsmaCdNetwork.host[64] collisionsDetected 94
+scalar CsmaCdNetwork.host[64] retransmissions 94
+scalar CsmaCdNetwork.host[64] droppedFrames 0
+scalar CsmaCdNetwork.host[64] queueDrops 59
+par CsmaCdNetwork.host[65] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[65] numHosts 80
+par CsmaCdNetwork.host[65] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[65] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[65] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[65] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[65] targetG 1.15
+par CsmaCdNetwork.host[65] useBackoff true
+par CsmaCdNetwork.host[65] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[65] maxRetries 16
+par CsmaCdNetwork.host[65] maxBackoffExp 10
+par CsmaCdNetwork.host[65] queueCapacity 10
+scalar CsmaCdNetwork.host[65] collisionsDetected 156
+scalar CsmaCdNetwork.host[65] retransmissions 156
+scalar CsmaCdNetwork.host[65] droppedFrames 0
+scalar CsmaCdNetwork.host[65] queueDrops 23
+par CsmaCdNetwork.host[66] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[66] numHosts 80
+par CsmaCdNetwork.host[66] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[66] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[66] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[66] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[66] targetG 1.15
+par CsmaCdNetwork.host[66] useBackoff true
+par CsmaCdNetwork.host[66] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[66] maxRetries 16
+par CsmaCdNetwork.host[66] maxBackoffExp 10
+par CsmaCdNetwork.host[66] queueCapacity 10
+scalar CsmaCdNetwork.host[66] collisionsDetected 126
+scalar CsmaCdNetwork.host[66] retransmissions 125
+scalar CsmaCdNetwork.host[66] droppedFrames 1
+scalar CsmaCdNetwork.host[66] queueDrops 35
+par CsmaCdNetwork.host[67] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[67] numHosts 80
+par CsmaCdNetwork.host[67] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[67] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[67] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[67] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[67] targetG 1.15
+par CsmaCdNetwork.host[67] useBackoff true
+par CsmaCdNetwork.host[67] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[67] maxRetries 16
+par CsmaCdNetwork.host[67] maxBackoffExp 10
+par CsmaCdNetwork.host[67] queueCapacity 10
+scalar CsmaCdNetwork.host[67] collisionsDetected 123
+scalar CsmaCdNetwork.host[67] retransmissions 122
+scalar CsmaCdNetwork.host[67] droppedFrames 1
+scalar CsmaCdNetwork.host[67] queueDrops 43
+par CsmaCdNetwork.host[68] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[68] numHosts 80
+par CsmaCdNetwork.host[68] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[68] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[68] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[68] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[68] targetG 1.15
+par CsmaCdNetwork.host[68] useBackoff true
+par CsmaCdNetwork.host[68] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[68] maxRetries 16
+par CsmaCdNetwork.host[68] maxBackoffExp 10
+par CsmaCdNetwork.host[68] queueCapacity 10
+scalar CsmaCdNetwork.host[68] collisionsDetected 219
+scalar CsmaCdNetwork.host[68] retransmissions 219
+scalar CsmaCdNetwork.host[68] droppedFrames 0
+scalar CsmaCdNetwork.host[68] queueDrops 10
+par CsmaCdNetwork.host[69] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[69] numHosts 80
+par CsmaCdNetwork.host[69] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[69] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[69] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[69] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[69] targetG 1.15
+par CsmaCdNetwork.host[69] useBackoff true
+par CsmaCdNetwork.host[69] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[69] maxRetries 16
+par CsmaCdNetwork.host[69] maxBackoffExp 10
+par CsmaCdNetwork.host[69] queueCapacity 10
+scalar CsmaCdNetwork.host[69] collisionsDetected 51
+scalar CsmaCdNetwork.host[69] retransmissions 50
+scalar CsmaCdNetwork.host[69] droppedFrames 1
+scalar CsmaCdNetwork.host[69] queueDrops 72
+par CsmaCdNetwork.host[70] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[70] numHosts 80
+par CsmaCdNetwork.host[70] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[70] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[70] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[70] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[70] targetG 1.15
+par CsmaCdNetwork.host[70] useBackoff true
+par CsmaCdNetwork.host[70] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[70] maxRetries 16
+par CsmaCdNetwork.host[70] maxBackoffExp 10
+par CsmaCdNetwork.host[70] queueCapacity 10
+scalar CsmaCdNetwork.host[70] collisionsDetected 101
+scalar CsmaCdNetwork.host[70] retransmissions 100
+scalar CsmaCdNetwork.host[70] droppedFrames 1
+scalar CsmaCdNetwork.host[70] queueDrops 35
+par CsmaCdNetwork.host[71] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[71] numHosts 80
+par CsmaCdNetwork.host[71] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[71] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[71] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[71] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[71] targetG 1.15
+par CsmaCdNetwork.host[71] useBackoff true
+par CsmaCdNetwork.host[71] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[71] maxRetries 16
+par CsmaCdNetwork.host[71] maxBackoffExp 10
+par CsmaCdNetwork.host[71] queueCapacity 10
+scalar CsmaCdNetwork.host[71] collisionsDetected 112
+scalar CsmaCdNetwork.host[71] retransmissions 112
+scalar CsmaCdNetwork.host[71] droppedFrames 0
+scalar CsmaCdNetwork.host[71] queueDrops 52
+par CsmaCdNetwork.host[72] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[72] numHosts 80
+par CsmaCdNetwork.host[72] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[72] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[72] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[72] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[72] targetG 1.15
+par CsmaCdNetwork.host[72] useBackoff true
+par CsmaCdNetwork.host[72] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[72] maxRetries 16
+par CsmaCdNetwork.host[72] maxBackoffExp 10
+par CsmaCdNetwork.host[72] queueCapacity 10
+scalar CsmaCdNetwork.host[72] collisionsDetected 50
+scalar CsmaCdNetwork.host[72] retransmissions 49
+scalar CsmaCdNetwork.host[72] droppedFrames 1
+scalar CsmaCdNetwork.host[72] queueDrops 66
+par CsmaCdNetwork.host[73] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[73] numHosts 80
+par CsmaCdNetwork.host[73] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[73] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[73] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[73] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[73] targetG 1.15
+par CsmaCdNetwork.host[73] useBackoff true
+par CsmaCdNetwork.host[73] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[73] maxRetries 16
+par CsmaCdNetwork.host[73] maxBackoffExp 10
+par CsmaCdNetwork.host[73] queueCapacity 10
+scalar CsmaCdNetwork.host[73] collisionsDetected 114
+scalar CsmaCdNetwork.host[73] retransmissions 114
+scalar CsmaCdNetwork.host[73] droppedFrames 0
+scalar CsmaCdNetwork.host[73] queueDrops 47
+par CsmaCdNetwork.host[74] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[74] numHosts 80
+par CsmaCdNetwork.host[74] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[74] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[74] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[74] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[74] targetG 1.15
+par CsmaCdNetwork.host[74] useBackoff true
+par CsmaCdNetwork.host[74] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[74] maxRetries 16
+par CsmaCdNetwork.host[74] maxBackoffExp 10
+par CsmaCdNetwork.host[74] queueCapacity 10
+scalar CsmaCdNetwork.host[74] collisionsDetected 197
+scalar CsmaCdNetwork.host[74] retransmissions 197
+scalar CsmaCdNetwork.host[74] droppedFrames 0
+scalar CsmaCdNetwork.host[74] queueDrops 25
+par CsmaCdNetwork.host[75] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[75] numHosts 80
+par CsmaCdNetwork.host[75] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[75] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[75] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[75] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[75] targetG 1.15
+par CsmaCdNetwork.host[75] useBackoff true
+par CsmaCdNetwork.host[75] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[75] maxRetries 16
+par CsmaCdNetwork.host[75] maxBackoffExp 10
+par CsmaCdNetwork.host[75] queueCapacity 10
+scalar CsmaCdNetwork.host[75] collisionsDetected 197
+scalar CsmaCdNetwork.host[75] retransmissions 196
+scalar CsmaCdNetwork.host[75] droppedFrames 1
+scalar CsmaCdNetwork.host[75] queueDrops 28
+par CsmaCdNetwork.host[76] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[76] numHosts 80
+par CsmaCdNetwork.host[76] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[76] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[76] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[76] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[76] targetG 1.15
+par CsmaCdNetwork.host[76] useBackoff true
+par CsmaCdNetwork.host[76] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[76] maxRetries 16
+par CsmaCdNetwork.host[76] maxBackoffExp 10
+par CsmaCdNetwork.host[76] queueCapacity 10
+scalar CsmaCdNetwork.host[76] collisionsDetected 141
+scalar CsmaCdNetwork.host[76] retransmissions 141
+scalar CsmaCdNetwork.host[76] droppedFrames 0
+scalar CsmaCdNetwork.host[76] queueDrops 48
+par CsmaCdNetwork.host[77] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[77] numHosts 80
+par CsmaCdNetwork.host[77] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[77] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[77] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[77] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[77] targetG 1.15
+par CsmaCdNetwork.host[77] useBackoff true
+par CsmaCdNetwork.host[77] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[77] maxRetries 16
+par CsmaCdNetwork.host[77] maxBackoffExp 10
+par CsmaCdNetwork.host[77] queueCapacity 10
+scalar CsmaCdNetwork.host[77] collisionsDetected 78
+scalar CsmaCdNetwork.host[77] retransmissions 76
+scalar CsmaCdNetwork.host[77] droppedFrames 2
+scalar CsmaCdNetwork.host[77] queueDrops 67
+par CsmaCdNetwork.host[78] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[78] numHosts 80
+par CsmaCdNetwork.host[78] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[78] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[78] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[78] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[78] targetG 1.15
+par CsmaCdNetwork.host[78] useBackoff true
+par CsmaCdNetwork.host[78] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[78] maxRetries 16
+par CsmaCdNetwork.host[78] maxBackoffExp 10
+par CsmaCdNetwork.host[78] queueCapacity 10
+scalar CsmaCdNetwork.host[78] collisionsDetected 63
+scalar CsmaCdNetwork.host[78] retransmissions 63
+scalar CsmaCdNetwork.host[78] droppedFrames 0
+scalar CsmaCdNetwork.host[78] queueDrops 65
+par CsmaCdNetwork.host[79] typename "\"csmacd_aloha.CsmaCdHost\""
+par CsmaCdNetwork.host[79] numHosts 80
+par CsmaCdNetwork.host[79] frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork.host[79] jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork.host[79] propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork.host[79] ifgDuration 9.6e-06s
+attr unit s
+par CsmaCdNetwork.host[79] targetG 1.15
+par CsmaCdNetwork.host[79] useBackoff true
+par CsmaCdNetwork.host[79] slotTime 8e-04s
+attr unit s
+par CsmaCdNetwork.host[79] maxRetries 16
+par CsmaCdNetwork.host[79] maxBackoffExp 10
+par CsmaCdNetwork.host[79] queueCapacity 10
+scalar CsmaCdNetwork.host[79] collisionsDetected 93
+scalar CsmaCdNetwork.host[79] retransmissions 92
+scalar CsmaCdNetwork.host[79] droppedFrames 1
+scalar CsmaCdNetwork.host[79] queueDrops 63
+par CsmaCdNetwork typename "\"csmacd_aloha.CsmaCdNetwork\""
+par CsmaCdNetwork numHosts 80
+par CsmaCdNetwork frameDuration 0.001s
+attr unit s
+par CsmaCdNetwork propDelay 4e-04s
+attr unit s
+par CsmaCdNetwork jamDuration 3.2000000000000003e-06s
+attr unit s
+par CsmaCdNetwork useLinearBus true
+par CsmaCdNetwork busLength 80000m
+attr unit m
+par CsmaCdNetwork targetG 1.15
+

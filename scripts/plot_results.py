@@ -18,6 +18,7 @@ import numpy as np
 RESULTS_DIR = os.path.join("simulations", "results")
 FIGURES_DIR = "figures"
 N_LIST = [5, 10, 20, 40, 80]
+A_LIST = [0.01, 0.05, 0.15, 0.25, 0.40]
 
 
 def parse_sca_file(path):
@@ -54,7 +55,7 @@ def parse_sca_file(path):
 
 
 def aggregate_runs(sca_files):
-    """Group scalar runs by (config, numHosts, targetG) and compute mean/std."""
+    """Group scalar runs by (config, numHosts, normalizedA, targetG) and compute mean/std."""
     grouped = defaultdict(list)
     for path in sca_files:
         parsed = parse_sca_file(path)
@@ -62,14 +63,16 @@ def aggregate_runs(sca_files):
             continue
         cfg, sc = parsed
         nh = int(round(sc.get("numHosts", 0)))
+        a_val = round(sc.get("normalizedA", 0.0), 4)
         tg = round(sc.get("targetG", 0.0), 4)
-        grouped[(cfg, nh, tg)].append(sc)
+        grouped[(cfg, nh, a_val, tg)].append(sc)
 
     rows = []
-    for (cfg, nh, tg), items in sorted(grouped.items()):
+    for (cfg, nh, a_val, tg), items in sorted(grouped.items()):
         mg = np.array([x["measuredG"] for x in items], dtype=float)
         ts = np.array([x["throughputS"] for x in items], dtype=float)
         cr = np.array([x["collisionRate"] for x in items], dtype=float)
+        ddof = 1 if len(items) > 1 else 0
         delays = [x["meanSuccessDelayMs"] for x in items if "meanSuccessDelayMs" in x and x["meanSuccessDelayMs"] > 0]
         retrans = [x["totalRetransmissions"] for x in items if "totalRetransmissions" in x]
         losses = [x["packetLossRate"] for x in items if "packetLossRate" in x]
@@ -80,11 +83,12 @@ def aggregate_runs(sca_files):
         rows.append({
             "config": cfg,
             "numHosts": nh,
+            "normalizedA": a_val,
             "targetG": tg,
             "measuredG_mean": float(mg.mean()),
-            "measuredG_std": float(mg.std()),
+            "measuredG_std": float(mg.std(ddof=ddof)),
             "throughputS_mean": float(ts.mean()),
-            "throughputS_std": float(ts.std()),
+            "throughputS_std": float(ts.std(ddof=ddof)),
             "collisionRate_mean": float(cr.mean()),
             "meanSuccessDelayMs_mean": float(np.mean(delays)) if delays else float("nan"),
             "totalRetransmissions_mean": float(np.mean(retrans)) if retrans else float("nan"),
@@ -202,9 +206,18 @@ def filter_curve(rows, config, num_hosts=None):
     return pts
 
 
+def filter_curve_by_a(rows, config, a_val):
+    pts = [
+        r for r in rows
+        if r["config"] == config and abs(r["normalizedA"] - a_val) < 1e-4
+    ]
+    pts.sort(key=lambda r: r["targetG"])
+    return pts
+
+
 def write_summary_csv(rows, out_path):
     fieldnames = [
-        "config", "numHosts", "targetG",
+        "config", "numHosts", "normalizedA", "targetG",
         "measuredG_mean", "measuredG_std",
         "throughputS_mean", "throughputS_std",
         "collisionRate_mean",
@@ -221,6 +234,44 @@ def write_summary_csv(rows, out_path):
         w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
         w.writerows(rows)
+
+
+def plot_compare_A_vs_targetG(csma_a, out_path):
+    """Single-axes S vs. targetG chart comparing CSMA/CD across normalized propagation delay a."""
+    fig, ax = plt.subplots(figsize=(8.6, 5.6), dpi=300)
+    colors = {0.01: "#e67e22", 0.05: "#2ca02c", 0.15: "#1f77b4", 0.25: "#9467bd", 0.40: "#d62728"}
+    markers = {0.01: "D", 0.05: "s", 0.15: "o", 0.25: "^", 0.40: "v"}
+
+    max_s = 0.85
+    for a in A_LIST:
+        pts = sort_by_targetG(csma_a.get(a, []))
+        if not pts:
+            continue
+        gx = np.array([p["targetG"] for p in pts])
+        sy = np.array([p["throughputS_mean"] for p in pts])
+        max_s = max(max_s, float(sy.max()))
+        label = f"a = {a:.2f} (τ_max = {int(round(a * 1000))} µs, L = {int(round(a * 200))} km)"
+        ax.plot(
+            gx, sy,
+            f"-{markers[a]}", color=colors[a], linewidth=2.0, markersize=4.9,
+            label=label,
+        )
+
+    ax.set_xlabel("Tải gói mới G (targetG)", fontsize=11)
+    ax.set_ylabel("S (throughput per frame time)", fontsize=11)
+    ax.set_title(
+        "CSMA/CD Linear Bus — Thông lượng S theo tải gói mới G khi thay đổi a\n(N = 80, FIFO = 10, JAM = 3.2 µs, IFG = 9.6 µs, BEB)",
+        fontsize=10.4, fontweight="bold",
+    )
+    ax.set_xlim(0, 2.0)
+    ax.set_xticks(np.arange(0.0, 2.01, 0.25))
+    ax.set_ylim(-0.02, max(0.96, max_s + 0.10))
+    ax.grid(True, linestyle="--", alpha=0.35)
+    ax.legend(loc="lower right", frameon=True, fontsize=8.8)
+
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
 
 
 def plot_unified_3protocols(pure_pts, slotted_pts, csma_pts, title, out_path, xlim=(0, 6.6), ylim=(0, 0.86), legend_loc="upper right"):
@@ -545,8 +596,14 @@ def main():
     tg_fig = os.path.join(FIGURES_DIR, "throughput_S_vs_targetG.png")
     cmpn_fig = os.path.join(FIGURES_DIR, "throughput_compare_N.png")
     cmpn_tg_fig = os.path.join(FIGURES_DIR, "throughput_compare_N_vs_targetG.png")
+    cmpa_tg_fig = os.path.join(FIGURES_DIR, "throughput_compare_A_vs_targetG.png")
     n10_fig = os.path.join(FIGURES_DIR, "throughput_10nodes.png")
     n10_tg_fig = os.path.join(FIGURES_DIR, "throughput_10nodes_vs_targetG.png")
+
+    csma_a = {a: filter_curve_by_a(rows, "CsmaCd_CompareA", a) for a in A_LIST}
+    has_compare_a = any(csma_a.values())
+    if has_compare_a:
+        plot_compare_A_vs_targetG(csma_a, cmpa_tg_fig)
 
     max_s_main = max(p["throughputS_mean"] for p in pure_main + slotted_main + csma_main)
     plot_unified_3protocols(
@@ -584,6 +641,8 @@ def main():
     print(f"Saved: {tg_fig}")
     print(f"Saved: {cmpn_fig}")
     print(f"Saved: {cmpn_tg_fig}")
+    if has_compare_a:
+        print(f"Saved: {cmpa_tg_fig}")
     if os.path.exists(n10_fig):
         print(f"Saved: {n10_fig}")
     if os.path.exists(n10_tg_fig):
@@ -628,8 +687,31 @@ def main():
     for n in N_LIST:
         print(f"  {n:3d} | {fmt_peak(pure_n[n]):>14} | {fmt_peak(slotted_n[n]):>14} | {fmt_peak(csma_n[n]):>14}")
 
+    if has_compare_a:
+        print("\n=== CSMA/CD Propagation-Delay Ratio (a) Comparison Summary (N = 80, FIFO = 10, BEB) ===")
+        probe_gs = [0.55, 0.95, 1.40, 2.00]
+        header = f"  {'a':>5} | {'tau_max':>8} | {'L (km)':>6} | " + " | ".join(f"S(G={g:.2f})" for g in probe_gs)
+        print(header)
+        print("  " + "-" * (len(header) - 2))
+        for a in A_LIST:
+            pts_map = {round(p["targetG"], 2): p["throughputS_mean"] for p in csma_a.get(a, [])}
+            vals = " | ".join(f"{pts_map.get(g, float('nan')):9.4f}" for g in probe_gs)
+            print(f"  {a:5.2f} | {int(round(a*1000)):5d} µs | {int(round(a*200)):6d} | {vals}")
+
     # Validation checks
     errors = []
+    if has_compare_a and all(csma_a.get(a) for a in A_LIST):
+        s_at_2 = [
+            {round(p["targetG"], 2): p["throughputS_mean"] for p in csma_a[a]}.get(2.00)
+            for a in A_LIST
+        ]
+        if all(v is not None for v in s_at_2):
+            for i in range(len(A_LIST) - 1):
+                if not (s_at_2[i] > s_at_2[i + 1]):
+                    errors.append(
+                        f"CompareA ranking failed at G=2.00: S(a={A_LIST[i]:.2f})={s_at_2[i]:.4f} "
+                        f"<= S(a={A_LIST[i + 1]:.2f})={s_at_2[i + 1]:.4f}"
+                    )
     for n in N_LIST:
         if not (pure_n[n] and slotted_n[n] and csma_n[n]):
             errors.append(f"Missing data for N={n}")
