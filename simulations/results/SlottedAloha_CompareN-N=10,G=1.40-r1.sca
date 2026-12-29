@@ -1,0 +1,276 @@
+version 3
+run SlottedAloha_CompareN-451-20261229-23:19:09-6232
+attr configname SlottedAloha_CompareN
+attr datetime 20261229-23:19:09
+attr datetimef 20261229-231909
+attr experiment SlottedAloha_CompareN
+attr inifile simulations/omnetpp.ini
+attr iterationvars "$N=10, $G=1.40"
+attr iterationvarsd N=10/G=1.40
+attr iterationvarsf N=10,G=1.40-
+attr measurement "$N=10, $G=1.40"
+attr network csmacd_aloha.SlottedAlohaNetwork
+attr processid 6232
+attr repetition 1
+attr replication #1
+attr resultdir results
+attr runnumber 451
+attr seedset 451
+itervar G 1.40
+itervar N 10
+config description "Slotted ALOHA multi-N comparison (N=5,10,20,40, slotDuration=1.02ms, ACK timeout + BEB)"
+config network csmacd_aloha.SlottedAlohaNetwork
+config *.numHosts 10
+config *.frameDuration 1ms
+config *.slotDuration 1.02ms
+config *.propDelay 0.005ms
+config *.bus.sendAck true
+config *.host[*].useBackoff true
+config *.host[*].ackTimeout 0.015ms
+config *.host[*].maxRetries 15
+config *.host[*].maxBackoffExp 4
+config *.targetG 1.40
+config warmup-period 1.0s
+config sim-time-limit 6.0s
+config repeat 15
+config cmdenv-express-mode true
+config cmdenv-status-frequency 10s
+config cmdenv-autoflush false
+config **.vector-recording false
+config *.host[*].queueCapacity 10
+config output-scalar-file results/SlottedAloha_CompareN-N=10,G=1.40-r1.sca
+
+par SlottedAlohaNetwork.host[0].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[0].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.host[1].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[1].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.host[2].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[2].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.host[3].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[3].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.host[4].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[4].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.host[5].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[5].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.host[6].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[6].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.host[7].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[7].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.host[8].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[8].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.host[9].port$o.channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus.port$o[9].channel typename "\"ned.IdealChannel\""
+par SlottedAlohaNetwork.bus typename "\"csmacd_aloha.SharedChannel\""
+par SlottedAlohaNetwork.bus propDelay 5e-06s
+attr unit s
+par SlottedAlohaNetwork.bus frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.bus targetG 1.4
+par SlottedAlohaNetwork.bus broadcastSignals false
+par SlottedAlohaNetwork.bus sendAck true
+par SlottedAlohaNetwork.bus useLinearBus false
+par SlottedAlohaNetwork.bus busLength 30000m
+attr unit m
+par SlottedAlohaNetwork.bus propagationSpeed 2e+08
+par SlottedAlohaNetwork.bus enableTrace false
+par SlottedAlohaNetwork.bus traceFile "\"\""
+par SlottedAlohaNetwork.bus traceEndTime 0.04s
+attr unit s
+par SlottedAlohaNetwork.bus protocolName "\"Slotted ALOHA\""
+scalar SlottedAlohaNetwork.bus targetG 1.4
+scalar SlottedAlohaNetwork.bus numHosts 10
+scalar SlottedAlohaNetwork.bus measuredG 1.862
+scalar SlottedAlohaNetwork.bus throughputS 0.294
+scalar SlottedAlohaNetwork.bus collisionRate 0.841890440386681
+scalar SlottedAlohaNetwork.bus totalAttempts 9310
+scalar SlottedAlohaNetwork.bus totalSuccess 1470
+scalar SlottedAlohaNetwork.bus totalCollisions 7838
+scalar SlottedAlohaNetwork.bus totalGeneratedFrames 6965
+scalar SlottedAlohaNetwork.bus totalMeasuredSuccess 1375
+scalar SlottedAlohaNetwork.bus totalRetransmissions 7706
+scalar SlottedAlohaNetwork.bus totalDroppedFrames 5484
+scalar SlottedAlohaNetwork.bus totalQueueDrops 5363
+scalar SlottedAlohaNetwork.bus totalMaxRetryDrops 121
+scalar SlottedAlohaNetwork.bus meanSuccessDelayMs 318.00721511398115
+scalar SlottedAlohaNetwork.bus packetLossRate 0.7995334596880012
+scalar SlottedAlohaNetwork.bus queueDropRate 0.7818924041405453
+scalar SlottedAlohaNetwork.bus maxRetryDropRate 0.017641055547455896
+scalar SlottedAlohaNetwork.bus measureDuration 5
+scalar SlottedAlohaNetwork.bus propDelaySec 4.9999999999999996e-06
+scalar SlottedAlohaNetwork.bus frameDurationSec 0.001
+scalar SlottedAlohaNetwork.bus normalizedA 0.004999999999999999
+scalar SlottedAlohaNetwork.bus useLinearBus 0
+scalar SlottedAlohaNetwork.bus busLengthMeters 30000
+scalar SlottedAlohaNetwork.bus maxPropDelaySec 4.9999999999999996e-06
+scalar SlottedAlohaNetwork.bus meanPropDelaySec 4.9999999999999996e-06
+scalar SlottedAlohaNetwork.bus normalizedAMean 0.004999999999999999
+par SlottedAlohaNetwork.host[0] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[0] numHosts 10
+par SlottedAlohaNetwork.host[0] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[0] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[0] targetG 1.4
+par SlottedAlohaNetwork.host[0] useBackoff true
+par SlottedAlohaNetwork.host[0] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[0] maxRetries 15
+par SlottedAlohaNetwork.host[0] maxBackoffExp 4
+par SlottedAlohaNetwork.host[0] queueCapacity 10
+scalar SlottedAlohaNetwork.host[0] retransmissions 932
+scalar SlottedAlohaNetwork.host[0] droppedFrames 15
+scalar SlottedAlohaNetwork.host[0] queueDrops 649
+par SlottedAlohaNetwork.host[1] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[1] numHosts 10
+par SlottedAlohaNetwork.host[1] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[1] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[1] targetG 1.4
+par SlottedAlohaNetwork.host[1] useBackoff true
+par SlottedAlohaNetwork.host[1] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[1] maxRetries 15
+par SlottedAlohaNetwork.host[1] maxBackoffExp 4
+par SlottedAlohaNetwork.host[1] queueCapacity 10
+scalar SlottedAlohaNetwork.host[1] retransmissions 868
+scalar SlottedAlohaNetwork.host[1] droppedFrames 20
+scalar SlottedAlohaNetwork.host[1] queueDrops 670
+par SlottedAlohaNetwork.host[2] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[2] numHosts 10
+par SlottedAlohaNetwork.host[2] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[2] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[2] targetG 1.4
+par SlottedAlohaNetwork.host[2] useBackoff true
+par SlottedAlohaNetwork.host[2] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[2] maxRetries 15
+par SlottedAlohaNetwork.host[2] maxBackoffExp 4
+par SlottedAlohaNetwork.host[2] queueCapacity 10
+scalar SlottedAlohaNetwork.host[2] retransmissions 923
+scalar SlottedAlohaNetwork.host[2] droppedFrames 9
+scalar SlottedAlohaNetwork.host[2] queueDrops 657
+par SlottedAlohaNetwork.host[3] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[3] numHosts 10
+par SlottedAlohaNetwork.host[3] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[3] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[3] targetG 1.4
+par SlottedAlohaNetwork.host[3] useBackoff true
+par SlottedAlohaNetwork.host[3] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[3] maxRetries 15
+par SlottedAlohaNetwork.host[3] maxBackoffExp 4
+par SlottedAlohaNetwork.host[3] queueCapacity 10
+scalar SlottedAlohaNetwork.host[3] retransmissions 929
+scalar SlottedAlohaNetwork.host[3] droppedFrames 13
+scalar SlottedAlohaNetwork.host[3] queueDrops 648
+par SlottedAlohaNetwork.host[4] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[4] numHosts 10
+par SlottedAlohaNetwork.host[4] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[4] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[4] targetG 1.4
+par SlottedAlohaNetwork.host[4] useBackoff true
+par SlottedAlohaNetwork.host[4] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[4] maxRetries 15
+par SlottedAlohaNetwork.host[4] maxBackoffExp 4
+par SlottedAlohaNetwork.host[4] queueCapacity 10
+scalar SlottedAlohaNetwork.host[4] retransmissions 940
+scalar SlottedAlohaNetwork.host[4] droppedFrames 16
+scalar SlottedAlohaNetwork.host[4] queueDrops 619
+par SlottedAlohaNetwork.host[5] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[5] numHosts 10
+par SlottedAlohaNetwork.host[5] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[5] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[5] targetG 1.4
+par SlottedAlohaNetwork.host[5] useBackoff true
+par SlottedAlohaNetwork.host[5] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[5] maxRetries 15
+par SlottedAlohaNetwork.host[5] maxBackoffExp 4
+par SlottedAlohaNetwork.host[5] queueCapacity 10
+scalar SlottedAlohaNetwork.host[5] retransmissions 915
+scalar SlottedAlohaNetwork.host[5] droppedFrames 14
+scalar SlottedAlohaNetwork.host[5] queueDrops 597
+par SlottedAlohaNetwork.host[6] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[6] numHosts 10
+par SlottedAlohaNetwork.host[6] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[6] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[6] targetG 1.4
+par SlottedAlohaNetwork.host[6] useBackoff true
+par SlottedAlohaNetwork.host[6] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[6] maxRetries 15
+par SlottedAlohaNetwork.host[6] maxBackoffExp 4
+par SlottedAlohaNetwork.host[6] queueCapacity 10
+scalar SlottedAlohaNetwork.host[6] retransmissions 948
+scalar SlottedAlohaNetwork.host[6] droppedFrames 20
+scalar SlottedAlohaNetwork.host[6] queueDrops 639
+par SlottedAlohaNetwork.host[7] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[7] numHosts 10
+par SlottedAlohaNetwork.host[7] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[7] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[7] targetG 1.4
+par SlottedAlohaNetwork.host[7] useBackoff true
+par SlottedAlohaNetwork.host[7] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[7] maxRetries 15
+par SlottedAlohaNetwork.host[7] maxBackoffExp 4
+par SlottedAlohaNetwork.host[7] queueCapacity 10
+scalar SlottedAlohaNetwork.host[7] retransmissions 931
+scalar SlottedAlohaNetwork.host[7] droppedFrames 16
+scalar SlottedAlohaNetwork.host[7] queueDrops 618
+par SlottedAlohaNetwork.host[8] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[8] numHosts 10
+par SlottedAlohaNetwork.host[8] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[8] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[8] targetG 1.4
+par SlottedAlohaNetwork.host[8] useBackoff true
+par SlottedAlohaNetwork.host[8] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[8] maxRetries 15
+par SlottedAlohaNetwork.host[8] maxBackoffExp 4
+par SlottedAlohaNetwork.host[8] queueCapacity 10
+scalar SlottedAlohaNetwork.host[8] retransmissions 937
+scalar SlottedAlohaNetwork.host[8] droppedFrames 21
+scalar SlottedAlohaNetwork.host[8] queueDrops 662
+par SlottedAlohaNetwork.host[9] typename "\"csmacd_aloha.AlohaHost\""
+par SlottedAlohaNetwork.host[9] numHosts 10
+par SlottedAlohaNetwork.host[9] frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork.host[9] slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork.host[9] targetG 1.4
+par SlottedAlohaNetwork.host[9] useBackoff true
+par SlottedAlohaNetwork.host[9] ackTimeout 1.5e-05s
+attr unit s
+par SlottedAlohaNetwork.host[9] maxRetries 15
+par SlottedAlohaNetwork.host[9] maxBackoffExp 4
+par SlottedAlohaNetwork.host[9] queueCapacity 10
+scalar SlottedAlohaNetwork.host[9] retransmissions 939
+scalar SlottedAlohaNetwork.host[9] droppedFrames 17
+scalar SlottedAlohaNetwork.host[9] queueDrops 594
+par SlottedAlohaNetwork typename "\"csmacd_aloha.SlottedAlohaNetwork\""
+par SlottedAlohaNetwork numHosts 10
+par SlottedAlohaNetwork frameDuration 0.001s
+attr unit s
+par SlottedAlohaNetwork slotDuration 0.00102s
+attr unit s
+par SlottedAlohaNetwork propDelay 5e-06s
+attr unit s
+par SlottedAlohaNetwork targetG 1.4
+

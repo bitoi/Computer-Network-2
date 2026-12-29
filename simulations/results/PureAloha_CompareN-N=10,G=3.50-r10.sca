@@ -1,0 +1,276 @@
+version 3
+run PureAloha_CompareN-490-20261229-23:19:09-20572
+attr configname PureAloha_CompareN
+attr datetime 20261229-23:19:09
+attr datetimef 20261229-231909
+attr experiment PureAloha_CompareN
+attr inifile simulations/omnetpp.ini
+attr iterationvars "$N=10, $G=3.50"
+attr iterationvarsd N=10/G=3.50
+attr iterationvarsf N=10,G=3.50-
+attr measurement "$N=10, $G=3.50"
+attr network csmacd_aloha.PureAlohaNetwork
+attr processid 20572
+attr repetition 10
+attr replication #10
+attr resultdir results
+attr runnumber 490
+attr seedset 490
+itervar G 3.50
+itervar N 10
+config description "Pure ALOHA multi-N comparison (N=5,10,20,40, ACK timeout + BEB)"
+config network csmacd_aloha.PureAlohaNetwork
+config *.numHosts 10
+config *.frameDuration 1ms
+config *.propDelay 0.005ms
+config *.bus.sendAck true
+config *.host[*].useBackoff true
+config *.host[*].ackTimeout 0.015ms
+config *.host[*].maxRetries 15
+config *.host[*].maxBackoffExp 4
+config *.targetG 3.50
+config warmup-period 1.0s
+config sim-time-limit 6.0s
+config repeat 15
+config cmdenv-express-mode true
+config cmdenv-status-frequency 10s
+config cmdenv-autoflush false
+config **.vector-recording false
+config *.host[*].queueCapacity 10
+config output-scalar-file results/PureAloha_CompareN-N=10,G=3.50-r10.sca
+
+par PureAlohaNetwork.host[0].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[0].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.host[1].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[1].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.host[2].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[2].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.host[3].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[3].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.host[4].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[4].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.host[5].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[5].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.host[6].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[6].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.host[7].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[7].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.host[8].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[8].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.host[9].port$o.channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus.port$o[9].channel typename "\"ned.IdealChannel\""
+par PureAlohaNetwork.bus typename "\"csmacd_aloha.SharedChannel\""
+par PureAlohaNetwork.bus propDelay 5e-06s
+attr unit s
+par PureAlohaNetwork.bus frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.bus targetG 3.5
+par PureAlohaNetwork.bus broadcastSignals false
+par PureAlohaNetwork.bus sendAck true
+par PureAlohaNetwork.bus useLinearBus false
+par PureAlohaNetwork.bus busLength 30000m
+attr unit m
+par PureAlohaNetwork.bus propagationSpeed 2e+08
+par PureAlohaNetwork.bus enableTrace false
+par PureAlohaNetwork.bus traceFile "\"\""
+par PureAlohaNetwork.bus traceEndTime 0.04s
+attr unit s
+par PureAlohaNetwork.bus protocolName "\"Pure ALOHA\""
+scalar PureAlohaNetwork.bus targetG 3.5
+scalar PureAlohaNetwork.bus numHosts 10
+scalar PureAlohaNetwork.bus measuredG 1.5526
+scalar PureAlohaNetwork.bus throughputS 0.0888
+scalar PureAlohaNetwork.bus collisionRate 0.9425479840267937
+scalar PureAlohaNetwork.bus totalAttempts 7763
+scalar PureAlohaNetwork.bus totalSuccess 444
+scalar PureAlohaNetwork.bus totalCollisions 7317
+scalar PureAlohaNetwork.bus totalGeneratedFrames 17598
+scalar PureAlohaNetwork.bus totalMeasuredSuccess 381
+scalar PureAlohaNetwork.bus totalRetransmissions 7002
+scalar PureAlohaNetwork.bus totalDroppedFrames 17107
+scalar PureAlohaNetwork.bus totalQueueDrops 16838
+scalar PureAlohaNetwork.bus totalMaxRetryDrops 269
+scalar PureAlohaNetwork.bus meanSuccessDelayMs 664.5779981242332
+scalar PureAlohaNetwork.bus packetLossRate 0.9782136322049405
+scalar PureAlohaNetwork.bus queueDropRate 0.9628316559926807
+scalar PureAlohaNetwork.bus maxRetryDropRate 0.015381976212259835
+scalar PureAlohaNetwork.bus measureDuration 5
+scalar PureAlohaNetwork.bus propDelaySec 4.9999999999999996e-06
+scalar PureAlohaNetwork.bus frameDurationSec 0.001
+scalar PureAlohaNetwork.bus normalizedA 0.004999999999999999
+scalar PureAlohaNetwork.bus useLinearBus 0
+scalar PureAlohaNetwork.bus busLengthMeters 30000
+scalar PureAlohaNetwork.bus maxPropDelaySec 4.9999999999999996e-06
+scalar PureAlohaNetwork.bus meanPropDelaySec 4.9999999999999996e-06
+scalar PureAlohaNetwork.bus normalizedAMean 0.004999999999999999
+par PureAlohaNetwork.host[0] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[0] numHosts 10
+par PureAlohaNetwork.host[0] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[0] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[0] targetG 3.5
+par PureAlohaNetwork.host[0] useBackoff true
+par PureAlohaNetwork.host[0] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[0] maxRetries 15
+par PureAlohaNetwork.host[0] maxBackoffExp 4
+par PureAlohaNetwork.host[0] queueCapacity 10
+scalar PureAlohaNetwork.host[0] retransmissions 869
+scalar PureAlohaNetwork.host[0] droppedFrames 37
+scalar PureAlohaNetwork.host[0] queueDrops 2004
+par PureAlohaNetwork.host[1] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[1] numHosts 10
+par PureAlohaNetwork.host[1] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[1] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[1] targetG 3.5
+par PureAlohaNetwork.host[1] useBackoff true
+par PureAlohaNetwork.host[1] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[1] maxRetries 15
+par PureAlohaNetwork.host[1] maxBackoffExp 4
+par PureAlohaNetwork.host[1] queueCapacity 10
+scalar PureAlohaNetwork.host[1] retransmissions 863
+scalar PureAlohaNetwork.host[1] droppedFrames 33
+scalar PureAlohaNetwork.host[1] queueDrops 2024
+par PureAlohaNetwork.host[2] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[2] numHosts 10
+par PureAlohaNetwork.host[2] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[2] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[2] targetG 3.5
+par PureAlohaNetwork.host[2] useBackoff true
+par PureAlohaNetwork.host[2] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[2] maxRetries 15
+par PureAlohaNetwork.host[2] maxBackoffExp 4
+par PureAlohaNetwork.host[2] queueCapacity 10
+scalar PureAlohaNetwork.host[2] retransmissions 853
+scalar PureAlohaNetwork.host[2] droppedFrames 41
+scalar PureAlohaNetwork.host[2] queueDrops 1914
+par PureAlohaNetwork.host[3] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[3] numHosts 10
+par PureAlohaNetwork.host[3] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[3] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[3] targetG 3.5
+par PureAlohaNetwork.host[3] useBackoff true
+par PureAlohaNetwork.host[3] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[3] maxRetries 15
+par PureAlohaNetwork.host[3] maxBackoffExp 4
+par PureAlohaNetwork.host[3] queueCapacity 10
+scalar PureAlohaNetwork.host[3] retransmissions 839
+scalar PureAlohaNetwork.host[3] droppedFrames 38
+scalar PureAlohaNetwork.host[3] queueDrops 2132
+par PureAlohaNetwork.host[4] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[4] numHosts 10
+par PureAlohaNetwork.host[4] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[4] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[4] targetG 3.5
+par PureAlohaNetwork.host[4] useBackoff true
+par PureAlohaNetwork.host[4] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[4] maxRetries 15
+par PureAlohaNetwork.host[4] maxBackoffExp 4
+par PureAlohaNetwork.host[4] queueCapacity 10
+scalar PureAlohaNetwork.host[4] retransmissions 836
+scalar PureAlohaNetwork.host[4] droppedFrames 37
+scalar PureAlohaNetwork.host[4] queueDrops 2030
+par PureAlohaNetwork.host[5] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[5] numHosts 10
+par PureAlohaNetwork.host[5] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[5] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[5] targetG 3.5
+par PureAlohaNetwork.host[5] useBackoff true
+par PureAlohaNetwork.host[5] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[5] maxRetries 15
+par PureAlohaNetwork.host[5] maxBackoffExp 4
+par PureAlohaNetwork.host[5] queueCapacity 10
+scalar PureAlohaNetwork.host[5] retransmissions 824
+scalar PureAlohaNetwork.host[5] droppedFrames 35
+scalar PureAlohaNetwork.host[5] queueDrops 1980
+par PureAlohaNetwork.host[6] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[6] numHosts 10
+par PureAlohaNetwork.host[6] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[6] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[6] targetG 3.5
+par PureAlohaNetwork.host[6] useBackoff true
+par PureAlohaNetwork.host[6] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[6] maxRetries 15
+par PureAlohaNetwork.host[6] maxBackoffExp 4
+par PureAlohaNetwork.host[6] queueCapacity 10
+scalar PureAlohaNetwork.host[6] retransmissions 870
+scalar PureAlohaNetwork.host[6] droppedFrames 40
+scalar PureAlohaNetwork.host[6] queueDrops 1990
+par PureAlohaNetwork.host[7] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[7] numHosts 10
+par PureAlohaNetwork.host[7] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[7] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[7] targetG 3.5
+par PureAlohaNetwork.host[7] useBackoff true
+par PureAlohaNetwork.host[7] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[7] maxRetries 15
+par PureAlohaNetwork.host[7] maxBackoffExp 4
+par PureAlohaNetwork.host[7] queueCapacity 10
+scalar PureAlohaNetwork.host[7] retransmissions 834
+scalar PureAlohaNetwork.host[7] droppedFrames 42
+scalar PureAlohaNetwork.host[7] queueDrops 2109
+par PureAlohaNetwork.host[8] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[8] numHosts 10
+par PureAlohaNetwork.host[8] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[8] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[8] targetG 3.5
+par PureAlohaNetwork.host[8] useBackoff true
+par PureAlohaNetwork.host[8] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[8] maxRetries 15
+par PureAlohaNetwork.host[8] maxBackoffExp 4
+par PureAlohaNetwork.host[8] queueCapacity 10
+scalar PureAlohaNetwork.host[8] retransmissions 839
+scalar PureAlohaNetwork.host[8] droppedFrames 38
+scalar PureAlohaNetwork.host[8] queueDrops 1988
+par PureAlohaNetwork.host[9] typename "\"csmacd_aloha.AlohaHost\""
+par PureAlohaNetwork.host[9] numHosts 10
+par PureAlohaNetwork.host[9] frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork.host[9] slotDuration 0s
+attr unit s
+par PureAlohaNetwork.host[9] targetG 3.5
+par PureAlohaNetwork.host[9] useBackoff true
+par PureAlohaNetwork.host[9] ackTimeout 1.5e-05s
+attr unit s
+par PureAlohaNetwork.host[9] maxRetries 15
+par PureAlohaNetwork.host[9] maxBackoffExp 4
+par PureAlohaNetwork.host[9] queueCapacity 10
+scalar PureAlohaNetwork.host[9] retransmissions 800
+scalar PureAlohaNetwork.host[9] droppedFrames 39
+scalar PureAlohaNetwork.host[9] queueDrops 1979
+par PureAlohaNetwork typename "\"csmacd_aloha.PureAlohaNetwork\""
+par PureAlohaNetwork numHosts 10
+par PureAlohaNetwork frameDuration 0.001s
+attr unit s
+par PureAlohaNetwork propDelay 5e-06s
+attr unit s
+par PureAlohaNetwork useLinearBus false
+par PureAlohaNetwork busLength 30000m
+attr unit m
+par PureAlohaNetwork targetG 3.5
+
