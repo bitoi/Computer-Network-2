@@ -1,0 +1,55 @@
+# =========================================
+# OMNeT++ simulation results & traces
+# =========================================
+simulations/results*/
+*.sca
+*.vec
+*.vci
+*.elog
+*.anf
+*_trace.csv
+
+# =========================================
+# OMNeT++ build artifacts & local IDE state
+# =========================================
+out/
+*.exe
+*.dll
+*.so
+*.o
+*.d
+src/*_m.cc
+src/*_m.h
+.qtenvrc
+.oppbuildspec
+.metadata/
+.cproject
+.project
+
+# =========================================
+# LaTeX intermediate build files
+# (keeps main.tex, assets/, code/, and final PDF/PPTX)
+# =========================================
+*.aux
+*.log
+*.lof
+*.lot
+*.out
+*.toc
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+doc/latex/main.pdf
+
+# =========================================
+# Local backups, Python cache & OS/Office junk
+# =========================================
+backup_*/
+doc/latex/backup_*/
+__pycache__/
+*.py[cod]
+.venv/
+~$*
+.DS_Store
+Thumbs.db

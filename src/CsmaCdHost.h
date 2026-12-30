@@ -23,6 +23,8 @@ class CsmaCdHost : public cSimpleModule
     };
 
     static long globalTxCounter;
+    // Arrivals use their own RNG stream so that all protocols see identical arrivals for the same N, G and seed
+    static constexpr int ARRIVAL_RNG = 1;
 
     int numHosts = 1;
     simtime_t frameDuration;
@@ -39,11 +41,13 @@ class CsmaCdHost : public cSimpleModule
 
     HostState state = IDLE;
     int activeRxCount = 0;
+    simtime_t idleSince = SIMTIME_ZERO; // when this station last saw the medium become idle
     long currentTxId = -1;
     simtime_t frameGenTime = SIMTIME_ZERO;
     int retryCount = 0;
 
     std::deque<simtime_t> txQueue;
+    int queueLen = 0;
     long collisionsDetected = 0;
     long retransmissions = 0;
     long droppedFrames = 0;
@@ -66,8 +70,10 @@ class CsmaCdHost : public cSimpleModule
     virtual void refreshDisplay() const override;
 
     void beginServingFrame(simtime_t genTime);
-    void finishCurrentFrame(bool applyIfg = false);
+    void finishCurrentFrame();
+    void tryTransmit();
     void startTransmission();
+    void abortWithJam();
 };
 
 } // namespace csmacd_aloha

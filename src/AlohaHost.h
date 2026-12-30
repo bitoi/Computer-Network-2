@@ -22,6 +22,8 @@ class AlohaHost : public cSimpleModule
     };
 
     static long globalTxCounter;
+    // Arrivals use their own RNG stream so that all protocols see identical arrivals for the same N, G and seed
+    static constexpr int ARRIVAL_RNG = 1;
 
     int numHosts = 1;
     simtime_t frameDuration;
@@ -32,15 +34,17 @@ class AlohaHost : public cSimpleModule
     bool useBackoff = true;
     simtime_t ackTimeout;
     int maxRetries = 15;
-    int maxBackoffExp = 4;
+    int maxBackoffExp = 10;
     int queueCapacity = 10;
 
     HostState state = IDLE;
     long currentTxId = -1;
     simtime_t frameGenTime = SIMTIME_ZERO;
+    simtime_t lastTxEndTime = SIMTIME_ZERO;
     int retryCount = 0;
 
     std::deque<simtime_t> txQueue;
+    int queueLen = 0;
     long retransmissions = 0;
     long droppedFrames = 0;
     long queueDrops = 0;

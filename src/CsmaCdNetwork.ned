@@ -5,10 +5,10 @@ network CsmaCdNetwork
     parameters:
         int numHosts = default(20);
         double frameDuration @unit(s) = default(1ms);
-        double propDelay @unit(s) = default(0.15ms);
-        double jamDuration @unit(s) = default(0.20ms);
-        bool useLinearBus = default(false);
-        double busLength @unit(m) = default(30000m);
+        double propDelay @unit(s) = default(0.005ms);
+        double jamDuration @unit(s) = default(0.0032ms);
+        bool useLinearBus = default(true);
+        double busLength @unit(m) = default(1000m);
         double targetG = default(1.0);
         @display("bgb=780,360");
 

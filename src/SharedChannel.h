@@ -21,7 +21,7 @@ class SharedChannel : public cSimpleModule
     bool broadcastSignals = false;
     bool sendAck = false;
     bool useLinearBus = false;
-    double busLength = 30000.0;
+    double busLength = 1000.0;
     double propagationSpeed = 2e8;
     simtime_t maxPropDelay;
     double meanPropDelaySec = 0.0;
@@ -33,6 +33,7 @@ class SharedChannel : public cSimpleModule
     long totalAttempts = 0;
     long totalSuccess = 0;
     long totalCollisions = 0;
+    std::vector<long> hostSuccess;
     long totalGeneratedFrames = 0;
     long totalMeasuredSuccess = 0;
     long totalRetransmissions = 0;

@@ -1,4 +1,4 @@
-# Build and run all Backoff-enabled Pure ALOHA, Slotted ALOHA & CSMA/CD simulations, then plot S vs G.
+# Build and run all Backoff-enabled Pure ALOHA, Slotted ALOHA & CSMA/CD simulations into simulations/results_beb10_4.
 $ErrorActionPreference = "Stop"
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
@@ -16,14 +16,14 @@ $ProjectMsys = "/$ProjectDrive$ProjectRest"
 
 $env:MSYSTEM = "CLANG64"
 
-Write-Host "=== [1/3] Generating Makefile and compiling csmacd_aloha.exe ===" -ForegroundColor Cyan
+Write-Host "=== [1/2] Generating Makefile and compiling csmacd_aloha.exe ===" -ForegroundColor Cyan
 $BuildScript = @"
 set -euo pipefail
 export OMNETPP_ROOT="$OmnetRootMsys"
 export PATH="`$OMNETPP_ROOT/bin:/clang64/bin:/usr/bin:`$PATH"
 export OMNETPP_CONFIGFILE="`$OMNETPP_ROOT/Makefile.inc"
 cd "$ProjectMsys"
-opp_makemake -f --deep -o csmacd_aloha -Isrc -X simulations -X scripts -X goal -X figures
+opp_makemake -f --deep -o csmacd_aloha -Isrc -X simulations -X scripts -X goal -X figures -X doc -X backup_truoc_dong_bo
 make -j4 MODE=release
 "@
 ($BuildScript -replace "`r", "") | & $BashExe -l -s
@@ -31,22 +31,20 @@ if ($LASTEXITCODE -ne 0) {
     throw "Build failed with exit code $LASTEXITCODE"
 }
 
-Write-Host "=== [2/3] Running OMNeT++ Cmdenv parameter sweeps (Backoff ON) ===" -ForegroundColor Cyan
-$ResultsDir = Join-Path $ProjectRoot "simulations\results"
-if (Test-Path $ResultsDir) {
-    Remove-Item -Path (Join-Path $ResultsDir "*") -Force -ErrorAction SilentlyContinue
+Write-Host "=== [2/2] Running OMNeT++ Cmdenv parameter sweeps (Backoff ON) ===" -ForegroundColor Cyan
+$ResultsDir = Join-Path $ProjectRoot "simulations\results_beb10_4"
+if (Test-Path (Join-Path $ResultsDir "*.sca")) {
+    # Never delete or mix with earlier results
+    throw "Results already exist in $ResultsDir. Move them elsewhere before running again."
 }
-else {
-    New-Item -ItemType Directory -Path $ResultsDir -Force | Out-Null
-}
+New-Item -ItemType Directory -Path $ResultsDir -Force | Out-Null
 
 $Configs = @(
-    "PureAloha_Main",
-    "SlottedAloha_Main",
-    "CsmaCd_Main",
-    "PureAloha_CompareN",
-    "SlottedAloha_CompareN",
-    "CsmaCd_CompareN"
+    "PureAloha_Main", "SlottedAloha_Main", "CsmaCd_Main",
+    "PureAloha_CompareN", "SlottedAloha_CompareN", "CsmaCd_CompareN",
+    "CsmaCd_CompareA", "CsmaCd_CompareBEB", "CsmaCd_TheoryRefA",
+    "CsmaCd_Stability",
+    "PureAloha_Demo", "SlottedAloha_Demo", "CsmaCd_Demo"
 )
 
 foreach ($cfg in $Configs) {
@@ -64,16 +62,4 @@ cd "$ProjectMsys"
     }
 }
 
-Write-Host "=== [3/3] Plotting 3-protocol S vs G figures and verifying results ===" -ForegroundColor Cyan
-Push-Location $ProjectRoot
-try {
-    python scripts/plot_results.py
-    if ($LASTEXITCODE -ne 0) {
-        throw "Plotting/verification script failed with exit code $LASTEXITCODE"
-    }
-}
-finally {
-    Pop-Location
-}
-
-Write-Host "=== Done! Figures saved under figures/ ===" -ForegroundColor Green
+Write-Host "=== Done! Results saved under simulations/results_beb10_4/ ===" -ForegroundColor Green

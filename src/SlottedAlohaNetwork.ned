@@ -7,6 +7,8 @@ network SlottedAlohaNetwork
         double frameDuration @unit(s) = default(1ms);
         double slotDuration @unit(s) = default(1.02ms);
         double propDelay @unit(s) = default(0.005ms);
+        bool useLinearBus = default(true);
+        double busLength @unit(m) = default(1000m);
         double targetG = default(0.3);
         @display("bgb=780,360");
 
@@ -17,6 +19,8 @@ network SlottedAlohaNetwork
             targetG = parent.targetG;
             broadcastSignals = false;
             sendAck = true;
+            useLinearBus = parent.useLinearBus;
+            busLength = parent.busLength;
             protocolName = "Slotted ALOHA";
             @display("p=380,250");
         }

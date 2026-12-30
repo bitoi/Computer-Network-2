@@ -9,7 +9,7 @@ simple SharedChannel
         bool broadcastSignals = default(false);
         bool sendAck = default(false);
         bool useLinearBus = default(false);
-        double busLength @unit(m) = default(30000m);
+        double busLength @unit(m) = default(1000m);
         double propagationSpeed = default(2e8);
         bool enableTrace = default(false);
         string traceFile = default("");

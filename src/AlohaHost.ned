@@ -10,7 +10,7 @@ simple AlohaHost
         bool useBackoff = default(true);
         double ackTimeout @unit(s) = default(0.015ms);
         int maxRetries = default(15);
-        int maxBackoffExp = default(4);
+        int maxBackoffExp = default(10);
         int queueCapacity = default(10);
         @display("i=device/pc_s");
 

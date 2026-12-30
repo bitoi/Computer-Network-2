@@ -1,0 +1,1718 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[a4paper, left=3cm, right=1.5cm, top=2.5cm, bottom=2cm, footskip=1.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[hidelinks,unicode]{hyperref}
+
+% Fonts matching original PDF
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+
+% Line spacing matching original PDF
+\linespread{1.03}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{1.5pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% Colors matching original PDF
+\definecolor{secblue}{HTML}{0000CC}
+\definecolor{codeblue}{HTML}{0000FF}
+\definecolor{codestr}{HTML}{383838}
+\definecolor{codecomm}{HTML}{616161}
+
+% Vietnamese names
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình}
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\lstlistingname}{Listing}
+
+% Page numbering style (footer right)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Section formatting matching original PDF (no titlesec needed)
+\makeatletter
+\renewcommand{\@seccntformat}[1]{%
+  \ifnum\pdf@strcmp{#1}{section}=0
+    \csname the#1\endcsname.\hspace{0.5em}%
+  \else
+    \csname the#1\endcsname\hspace{0.6em}%
+  \fi
+}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-12pt \@plus -2pt \@minus -2pt}%
+  {10pt \@plus 2pt}%
+  {\normalfont\fontsize{20.74}{25}\selectfont\bfseries\color{secblue}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {14pt \@plus 2pt \@minus 2pt}%
+  {6pt \@plus 2pt}%
+  {\normalfont\fontsize{17.28}{21}\selectfont\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {10pt \@plus 2pt \@minus 2pt}%
+  {5pt \@plus 2pt}%
+  {\normalfont\fontsize{14.4}{17.5}\selectfont\bfseries}}
+
+% Reset figure and table counters at section, subsection, subsubsection
+\@addtoreset{figure}{section}
+\@addtoreset{figure}{subsection}
+\@addtoreset{figure}{subsubsection}
+\@addtoreset{table}{section}
+\@addtoreset{table}{subsection}
+\@addtoreset{table}{subsubsection}
+\@addtoreset{lstlisting}{section}
+
+% Hierarchical numbering matching original PDF
+\renewcommand{\thefigure}{%
+  \ifnum\value{subsubsection}>0 \thesubsubsection.\arabic{figure}%
+  \else\ifnum\value{subsection}>0 \thesubsection.\arabic{figure}%
+  \else\ifnum\value{section}>0 \thesection.\arabic{figure}%
+  \else\arabic{figure}\fi\fi\fi}
+\renewcommand{\thetable}{%
+  \ifnum\value{subsubsection}>0 \thesubsubsection.\arabic{table}%
+  \else\ifnum\value{subsection}>0 \thesubsection.\arabic{table}%
+  \else\ifnum\value{section}>0 \thesection.\arabic{table}%
+  \else\arabic{table}\fi\fi\fi}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\@addtoreset{equation}{section}
+
+% Make List of Figures / Tables compact & blue headings
+\renewcommand{\tableofcontents}{%
+  \clearpage
+  \begingroup
+  \let\clearpage\relax
+  \vspace*{0pt}
+  {\normalfont\fontsize{20.74}{25}\selectfont\bfseries\color{secblue}\contentsname\par}
+  \vspace{6pt}
+  \linespread{0.86}\selectfont\fontsize{8.8}{10.0}\selectfont
+  \setlength{\parskip}{0pt}
+  \renewcommand*\l@section[2]{%
+    \ifnum \c@tocdepth >\z@
+      \addpenalty\@secpenalty
+      \addvspace{0.35em \@plus\p@}%
+      \setlength\@tempdima{1.5em}%
+      \begingroup
+        \parindent \z@ \rightskip \@pnumwidth
+        \parfillskip -\@pnumwidth
+        \leavevmode \bfseries
+        \advance\leftskip\@tempdima
+        \hskip -\leftskip
+        ##1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss ##2}\par
+      \endgroup
+    \fi}%
+  \@starttoc{toc}%
+  \endgroup
+}
+\renewcommand{\listoffigures}{%
+  \clearpage
+  \addcontentsline{toc}{section}{\listfigurename}%
+  {\normalfont\fontsize{20.74}{25}\selectfont\bfseries\color{secblue}\listfigurename\par}
+  \vspace{8pt}
+  \begingroup
+  \linespread{0.98}\selectfont\fontsize{10.5}{13.0}\selectfont
+  \setlength{\parskip}{0pt}
+  \renewcommand*\l@figure{\@dottedtocline{1}{0.5em}{3.6em}}%
+  \@starttoc{lof}%
+  \endgroup
+}
+\renewcommand{\listoftables}{%
+  \clearpage
+  \addcontentsline{toc}{section}{\listtablename}%
+  {\normalfont\fontsize{20.74}{25}\selectfont\bfseries\color{secblue}\listtablename\par}
+  \vspace{8pt}
+  \begingroup
+  \linespread{0.98}\selectfont\fontsize{10.5}{13.0}\selectfont
+  \setlength{\parskip}{0pt}
+  \renewcommand*\l@table{\@dottedtocline{1}{0.5em}{3.6em}}%
+  \@starttoc{lot}%
+  \endgroup
+}
+\makeatother
+
+% Fallback for pdf@strcmp in XeLaTeX without pdftexcmds
+\makeatletter
+\renewcommand{\@seccntformat}[1]{%
+  \expandafter\ifx\csname c@#1\endcsname\c@section
+    \csname the#1\endcsname.\hspace{0.55em}%
+  \else
+    \csname the#1\endcsname\hspace{0.6em}%
+  \fi
+}
+\makeatother
+
+% Captions matching original PDF
+\captionsetup{
+  font={small,it},
+  labelfont={small,it},
+  labelsep=colon,
+  justification=centering,
+  skip=6pt
+}
+\captionsetup[lstlisting]{
+  font={small,it},
+  labelfont={small,it},
+  labelsep=colon,
+  justification=centering,
+  position=top,
+  skip=4pt
+}
+
+% Table spacing
+\renewcommand{\arraystretch}{1.12}
+
+% Listings style matching original PDF (Courier New)
+\lstdefinestyle{reportcode}{
+  basicstyle=\ttfamily\fontsize{8.8}{10.2}\selectfont,
+  keywordstyle=\bfseries\color{codeblue},
+  stringstyle=\color{codestr},
+  commentstyle=\itshape\color{codecomm},
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=none,
+  aboveskip=6pt,
+  belowskip=8pt,
+  xleftmargin=0pt,
+  escapeinside={}{}
+}
+\lstdefinelanguage{NED}{
+  keywords={simple,network,parameters,gates,submodules,connections,for,input,output,double,int,string,bool,default},
+  morecomment=[l]{//},
+  morestring=[b]"
+}
+\lstdefinelanguage{OMNeTINI}{
+  morecomment=[l]{\#},
+  morestring=[b]"
+}
+\lstset{style=reportcode}
+\AtBeginDocument{\renewcommand{\thelstlisting}{\thesection.\arabic{lstlisting}}}
+
+% Unnumbered mini-heading matching original PDF bold run-in/section-lead
+\newcommand{\sublead}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\vspace{2pt}}
+
+% Custom column types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% TikZ: lưu đồ và giản đồ thời gian Chương 3
+\usetikzlibrary{shapes.geometric,arrows.meta}
+\definecolor{tlline}{HTML}{34495E}
+\definecolor{tlgray}{HTML}{F1F4F6}
+\definecolor{tlblue}{HTML}{D6E6FA}
+\definecolor{tlred}{HTML}{FAD4CC}
+\definecolor{tlgreen}{HTML}{D9F0DF}
+\definecolor{tlyellow}{HTML}{FFF0C2}
+\definecolor{tlpurple}{HTML}{DDD3F0}
+\tikzset{
+  flow/.style={font=\small, >=Stealth, every path/.style={line width=0.6pt}, every node/.style={align=center}},
+  fbox/.style={draw=tlline, fill=tlblue, rounded corners=1.5pt, inner sep=5pt},
+  fterm/.style={draw=tlline, fill=tlgray, rounded corners=8pt, inner sep=5pt},
+  fdec/.style={draw=tlline, fill=tlyellow, diamond, aspect=2.8, inner sep=1.5pt},
+  fok/.style={draw=tlline, fill=tlgreen, rounded corners=8pt, inner sep=5pt},
+  fbad/.style={draw=tlline, fill=tlred, rounded corners=8pt, inner sep=5pt},
+  tl/.style={font=\footnotesize, >=Stealth, line width=0.5pt}
+}
+\newcommand{\tlaxis}[4]{\draw[->,tlline] (#1,#3)--(#2,#3); \node[left,font=\footnotesize\bfseries] at (#1,#3+0.3) {#4};}
+\newcommand{\tlbox}[5]{\draw[draw=tlline,fill=#4] (#1,#3) rectangle node{#5} (#2,#3+0.6);}
+\newcommand{\tltop}[3]{\draw[tlline,densely dashed] (#1,#2+0.6)--(#1,#2+0.75) node[above,inner sep=1pt]{#3};}
+\newcommand{\tlbot}[3]{\draw[tlline,densely dashed] (#1,#2)--(#1,#2-0.15) node[below,inner sep=1.5pt]{#3};}
+\newcommand{\tlkey}[1]{\tikz[baseline=0.2ex]\draw[draw=tlline,fill=#1] (0,0) rectangle (0.32,0.22);}
+
+% Dấu phẩy thập phân trong công thức: 0,15 không bị tách thành "0, 15"
+\makeatletter
+\AtBeginDocument{\mathchardef\mathcomma\mathcode`\,\relax \mathcode`\,="8000 }
+{\catcode`\,=\active \gdef,{\futurelet\@let@token\smartcomma}}
+\def\smartcomma{\ifx\@let@token\@sptoken\else\expandafter\mathord\fi\mathcomma}
+\makeatother
+
+% Hyperref PDF metadata
+\hypersetup{
+  pdftitle={Mô phỏng CSMA/CD trên mạng Ethernet chia sẻ},
+  pdfauthor={Nhóm 7, ET4230},
+  pdfsubject={Phát hiện va chạm và Binary Exponential Backoff}
+}
+
+\emergencystretch=3em
+\begin{document}
+
+% ============================================================
+% COVER PAGE (exact double border matching original PDF)
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[line width=2pt]
+    ([xshift=20mm, yshift=-15mm]current page.north west)
+    rectangle
+    ([xshift=-15mm, yshift=15mm]current page.south east);
+  \draw[line width=1pt]
+    ([xshift=21.5mm, yshift=-16.5mm]current page.north west)
+    rectangle
+    ([xshift=-16.5mm, yshift=16.5mm]current page.south east);
+\end{tikzpicture}
+
+\begin{center}
+\vspace*{0.6cm}
+{\fontsize{13.9}{18}\selectfont\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI\par}
+\vspace{0.18cm}
+{\fontsize{13.9}{18}\selectfont\bfseries TRƯỜNG ĐIỆN - ĐIỆN TỬ\par}
+
+\vspace{0.55cm}
+\includegraphics[width=4.8cm]{assets/logo_hust.png}
+
+\vspace{0.5cm}
+{\fontsize{23.9}{29}\selectfont\bfseries BÁO CÁO BÀI TẬP LỚN\par}
+\vspace{0.18cm}
+{\fontsize{22.9}{28}\selectfont\bfseries MẠNG MÁY TÍNH (ET4230)\par}
+
+\vspace{0.35cm}
+{\fontsize{20.9}{25}\selectfont\bfseries ĐỀ TÀI 03: MÔ PHỎNG CSMA/CD\par}
+\vspace{0.18cm}
+{\fontsize{14.9}{19}\selectfont\bfseries Phát hiện va chạm và Binary Exponential Backoff\par}
+
+\vspace{0.5cm}
+{\fontsize{14.9}{19}\selectfont\bfseries Nhóm 7 – Mã lớp 173859\par}
+
+\vspace{0.35cm}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{|C{7.0cm}|C{4.0cm}|}
+\hline
+\textbf{Họ và tên} & \textbf{MSSV} \\ \hline
+Nguyễn Thái Hoàng Long & 20233508 \\ \hline
+Nguyễn Minh Quân & 20233596 \\ \hline
+Hoàng Anh Dũng & 20233344 \\ \hline
+Nguyễn Trung Kiên & 20233475 \\ \hline
+Bùi Đức Lâm & 20233486 \\ \hline
+\end{tabular}
+
+\vspace{0.9cm}
+{\fontsize{16.9}{21}\selectfont\bfseries GVHD: PGS.TS. Trần Quang Vinh\par}
+\vspace{0.25cm}
+{\fontsize{13.0}{17}\selectfont\bfseries Hà Nội, 20261\par}
+\end{center}
+\end{titlepage}
+
+% ============================================================
+% LỜI NÓI ĐẦU (page 1)
+% ============================================================
+\clearpage
+\setcounter{page}{1}
+\addcontentsline{toc}{section}{Lời nói đầu}
+\begin{center}
+\vspace*{0.2cm}
+{\fontsize{17.9}{22}\selectfont\bfseries LỜI NÓI ĐẦU\par}
+\end{center}
+\vspace{0.4cm}
+
+Trong các mạng cục bộ Ethernet chia sẻ bán song công, nhiều trạm cùng kết nối và chia sẻ chung một đường truyền vật lý. Khi hai hay nhiều trạm đồng thời phát khung dữ liệu, tín hiệu sẽ chồng lấn trên đường cáp và gây ra va chạm ở lớp liên kết dữ liệu, làm hỏng khung tin và suy giảm nghiêm trọng hiệu suất khai thác kênh truyền.
+
+Giao thức CSMA/CD (\textit{Carrier Sense Multiple Access with Collision Detection}) giải quyết bài toán truy nhập ngẫu nhiên này bằng cơ chế nghe kênh trước khi phát theo quy tắc 1-persistent, giám sát đường truyền trong lúc phát để phát hiện va chạm sớm, ngắt dữ liệu và phát tín hiệu JAM. Sau va chạm, mỗi trạm áp dụng thuật toán lùi mũ nhị phân BEB (\textit{Binary Exponential Backoff}) để giãn thời điểm truyền lại, hạn chế nguy cơ va chạm lặp lại liên tiếp.
+
+Trong khuôn khổ bài tập lớn học phần Mạng máy tính ET4230, nhóm thực hiện đề tài ``Mô phỏng giao thức CSMA/CD – Phát hiện va chạm và Binary Exponential Backoff bằng OMNeT++''. Đề tài tập trung tìm hiểu nguyên lý hoạt động của CSMA/CD, xây dựng mô hình mạng bus tuyến tính gồm mô-đun kênh \texttt{SharedChannel} và mô-đun trạm \texttt{CsmaCdHost}, đồng thời khảo sát ảnh hưởng của tải gói mới, số lượng trạm và tỷ số trễ lan truyền. Nhóm đánh giá hiệu năng thông qua các chỉ tiêu: thông lượng chuẩn hóa, tỷ lệ va chạm, độ trễ khung thành công, số lượt truyền lại, tỷ lệ mất gói và chỉ số công bằng.
+
+Bên cạnh đó, nhóm cài đặt và đối chiếu CSMA/CD với hai giao thức truy nhập ngẫu nhiên khác là Pure ALOHA và Slotted ALOHA nhằm làm rõ lợi ích của việc nghe kênh, ngắt khung sớm và lùi mũ nhị phân. Các kết quả được trình bày trong phạm vi của mô hình, các giả định và tham số đã lựa chọn.
+
+Nhóm xin chân thành cảm ơn giảng viên \textbf{PGS.TS. Trần Quang Vinh} đã hướng dẫn và cung cấp kiến thức trong quá trình học tập, giúp nhóm thực hiện bài tập lớn này.
+
+Dù đã nỗ lực tìm hiểu, lập trình và kiểm thử kỹ lưỡng, song do giới hạn về mặt thời gian cũng như kinh nghiệm thực tế trong mô phỏng hệ thống mạng, báo cáo và sản phẩm khó tránh khỏi những thiếu sót nhất định. Nhóm chúng em rất mong nhận được những nhận xét, đóng góp quý báu từ Thầy để hoàn thiện đề tài hơn nữa, qua đó tích lũy thêm những bài học thực tiễn giá trị cho chặng đường học tập phía trước. Chúng em xin chân thành cảm ơn!
+
+\vspace{1.0cm}
+\hfill\begin{tabular}{c}
+\textit{Hà Nội, ngày 25 tháng 12 năm 2026} \\[4pt]
+\textbf{Nhóm sinh viên thực hiện}
+\end{tabular}
+
+% ============================================================
+% PHÂN CÔNG NHIỆM VỤ (page 2)
+% ============================================================
+\clearpage
+\addcontentsline{toc}{section}{Phân công nhiệm vụ}
+\begin{center}
+\vspace*{0.2cm}
+{\fontsize{17.9}{22}\selectfont\bfseries PHÂN CÔNG NHIỆM VỤ\par}
+\end{center}
+\vspace{0.3cm}
+
+Các thành viên cùng tham gia thảo luận, sử dụng AI tạo sinh hỗ trợ rà soát, kiểm tra kết quả và hoàn thiện báo cáo. Nhiệm vụ chính của từng thành viên được phân công như sau.
+
+\begin{table}[H]
+\centering
+\caption{Phân công nhiệm vụ thực hiện}
+\small
+\begin{tabular}{|C{0.9cm}|L{4.0cm}|C{2.1cm}|L{7.6cm}|}
+\hline
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nhiệm vụ chính (Mô phỏng \& Báo cáo)} \\ \hline
+1 & Nguyễn Thái Hoàng Long & 20233508 & Tìm hiểu cơ sở lý thuyết các giao thức, cơ chế phát hiện va chạm, tín hiệu JAM và thuật toán BEB. Tổng hợp tài liệu tham khảo và viết phần lý thuyết. \\ \hline
+2 & Nguyễn Minh Quân & 20233596 & Xây dựng mô hình kênh và trạm trên OMNeT++, cài đặt các trạng thái của trạm, hoàn thiện ba lưu đồ thuật toán và kiểm thử cơ chế truy nhập. \\ \hline
+3 & Hoàng Anh Dũng & 20233344 & Thiết lập tham số cấu hình, xây dựng kịch bản mô phỏng và chuẩn hóa các chỉ tiêu đánh giá hiệu năng. \\ \hline
+4 & Nguyễn Trung Kiên & 20233475 & Chạy thí nghiệm, tổng hợp số liệu bảng và vẽ biểu đồ so sánh các giao thức; phân tích các khảo sát số trạm ($N$), tỷ số trễ ($a$), tính công bằng Jain và độ ổn định. \\ \hline
+5 & Bùi Đức Lâm & 20233486 & Rà soát báo cáo, biên tập slide và lời thuyết trình; viết phần kết luận, hạn chế, hướng phát triển; chuẩn bị demo. \\ \hline
+\multicolumn{3}{|c|}{\textbf{Cả nhóm}} & Phối hợp chạy thử, kiểm tra khả năng tái lập kết quả và rà soát toàn bộ báo cáo. \\ \hline
+\end{tabular}
+\end{table}
+
+% ============================================================
+% TOC / LOF / LOT
+% ============================================================
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ============================================================
+% SECTION 1: ĐẶT VẤN ĐỀ
+% ============================================================
+\clearpage
+\section{ĐẶT VẤN ĐỀ}
+
+\subsection{Tính cấp thiết của đề tài}
+
+Hai trạm ở hai đầu một đường cáp cùng lắng nghe và cùng thấy kênh rỗi. Nếu cả hai bắt đầu phát trước khi tín hiệu của trạm kia truyền tới, hai khung vẫn va chạm. Khoảng thời gian rất ngắn này đặt ra hai câu hỏi. Trạm phải phát trong bao lâu để kịp phát hiện va chạm? Sau khi ngừng phát, mỗi trạm nên đợi bao lâu để tránh lặp lại va chạm vừa xảy ra?
+
+Trong Ethernet chia sẻ bán song công, giao thức CSMA/CD giải quyết hai vấn đề trên bằng cách giám sát đường truyền trong lúc phát và chọn ngẫu nhiên thời điểm thử lại. Hiệu quả của cách làm này phụ thuộc vào độ dài khung, trễ lan truyền và số trạm tranh chấp. Khi lưu lượng tăng, thời gian chờ tại hàng đợi cũng có thể lớn hơn nhiều lần thời gian truyền một khung.
+
+Đề tài 03 của học phần Mạng máy tính (ET4230) khảo sát các cơ chế trên bằng mô phỏng sự kiện rời rạc. Nhóm đối chiếu CSMA/CD với Pure ALOHA và Slotted ALOHA để đánh giá lợi ích của việc nghe kênh, phát hiện va chạm sớm và thuật toán lùi nhị phân BEB.
+
+\subsection{Mục tiêu và đối tượng nghiên cứu}
+
+\subsubsection{Mục tiêu nghiên cứu}
+
+Nhóm xây dựng mô hình trên OMNeT++ 6.4.0, kiểm tra từng mốc phát, phát hiện va chạm, phát tín hiệu JAM và lùi theo thuật toán Binary Exponential Backoff (BEB). Trace sự kiện của các cấu hình 10 trạm cho phép đối chiếu thời điểm dự kiến với thời điểm chương trình ghi lại.
+
+Ở quy mô toàn mạng, nhóm đo thông lượng, tỷ lệ va chạm, độ trễ, số lượt phát lại và tỷ lệ mất gói. Các kịch bản giúp đánh giá ảnh hưởng của tải gói mới, số trạm, tỷ số trễ lan truyền, trần số mũ BEB và thời lượng mô phỏng.
+
+\subsubsection{Đối tượng và phạm vi nghiên cứu}
+
+Nhóm khảo sát Ethernet chia sẻ theo mô hình của Metcalfe và Boggs (1976). Các trạm hoạt động bán song công, dùng chung cáp hoặc bộ lặp và thuộc cùng một miền va chạm. Mô hình cơ sở có 80 trạm ($N = 80$), tốc độ 10 Mbps và khung dài 10.000 bit ($T_f = 1$ ms). Trong mỗi lượt, mọi trạm dùng cùng một giao thức. CSMA/CD nghe kênh theo quy tắc 1-persistent, ngắt sớm khung va chạm, phát JAM và lùi theo BEB, tối đa 16 lần phát cho mỗi khung. Mọi kịch bản CSMA/CD dùng JAM 32 bit ($3,2\text{ }\mu\text{s}$) và $\mathrm{IFG} = 9,6\text{ }\mu\text{s}$. Trần số mũ lùi bằng 10 với CSMA/CD và bằng 4 với hai giao thức ALOHA. Ba giao thức dùng chung bus 1 km và cùng 10 seed, nên nhận các gói đến giống hệt nhau.
+
+Trong Ethernet chuyển mạch song công toàn phần, mỗi trạm có thể phát và thu đồng thời trên liên kết riêng với cổng chuyển mạch. Theo IEEE 802.3-2018, chế độ này không dùng CSMA/CD. Vì vậy, các kết luận dưới đây chỉ áp dụng cho môi trường chia sẻ bán song công đã mô hình hóa.
+
+% ============================================================
+% SECTION 2: CƠ SỞ LÝ THUYẾT
+% ============================================================
+\clearpage
+\section{CƠ SỞ LÝ THUYẾT}
+
+\subsection{Điều khiển truy nhập môi trường}
+
+Phân lớp MAC (Medium Access Control) quy định địa chỉ nguồn, đích và cách chia sẻ đường truyền. Bài giảng \textit{LAN Polling, Aloha} (tr. 4–6) nêu hai tiêu chí đánh giá là hiệu suất và tính công bằng. Thông lượng tổng có thể cao dù vài trạm gửi được rất ít khung.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{assets/vec_2_1_1.pdf}
+\caption{Ba cách chia sẻ kênh và vị trí của ALOHA, CSMA}
+\end{figure}
+
+Ở nhánh truy nhập ngẫu nhiên, mỗi trạm tự quyết định khi nào phát. ALOHA phát mà không nghe kênh. CSMA nghe kênh trước khi phát. Với Ethernet chia sẻ, CSMA/CD còn phát hiện va chạm trong lúc phát. Wi-Fi dùng CSMA/CA để giảm nguy cơ va chạm trước khi truyền.
+
+\subsection{Pure ALOHA và Slotted ALOHA}
+
+\subsubsection{Khoảng thời gian nhạy cảm}
+
+Với khung dài $L_f$ bit và tốc độ kênh $R$, thời gian đưa khung lên cáp là $T_f = L_f/R$. Trễ lan truyền $\tau$ là thời gian một bit đi từ nguồn tới vị trí quan sát. Khi phân tích ALOHA theo Abramson (1970) và Roberts (1975), ta xét các khung dài bằng nhau và bỏ qua trễ lan truyền.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{assets/vec_2_2_1_1.pdf}
+\caption{Khoảng nhạy cảm của khung bắt đầu tại $t_0$ trong mô hình ALOHA lý tưởng}
+\end{figure}
+
+Với Pure ALOHA, một khung khác bắt đầu trong khoảng $(t_0 - T_f, t_0 + T_f)$ sẽ chồng lên khung đang xét. Hai đầu mút ứng với hai khung vừa sát nhau. Với Slotted ALOHA, mọi trạm chỉ phát ở đầu khe nên chỉ những lượt chọn cùng khe mới va chạm. Các chấm ở hàng dưới của Hình 2.2.1.1 chỉ những thời điểm được phép bắt đầu phát.
+
+Gọi $x$ là số lượt phát trung bình trong một thời gian khung, kể cả phát lại. Nếu số lượt phát cạnh tranh tuân theo phân bố Poisson, xác suất không có lượt cạnh tranh trong khoảng $T_x$ là $\exp(-x T_x / T_f)$. Thông lượng chuẩn hóa bằng tải thử phát nhân với xác suất thành công
+\begin{align}
+S_{\mathrm{Pure}}(x) &= x e^{-2x}. \\
+S_{\mathrm{Slotted}}(x) &= x e^{-x}.
+\end{align}
+
+\subsubsection{Thông lượng lý thuyết và cách xác định tải}
+
+Đạo hàm theo $x$ của (2.1) và (2.2) lần lượt là $(1 - 2x)e^{-2x}$ và $(1 - x)e^{-x}$. Hai đạo hàm đổi dấu từ dương sang âm tại $x = 0,5$ và $x = 1$. Thay vào công thức tương ứng cho
+\[
+S_{\mathrm{Pure}}^{\max} = \frac{1}{2e} \approx 0,1839, \qquad S_{\mathrm{Slotted}}^{\max} = \frac{1}{e} \approx 0,3679.
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{assets/vec_2_2_2_1.pdf}
+\caption{Thông lượng lý thuyết của hai giao thức ALOHA theo tải thử phát}
+\end{figure}
+
+Bài giảng \textit{LAN Polling, Aloha} (tr. 39–48) ký hiệu tải truy nhập là $G$, tương ứng với $x$ trên Hình 2.2.2.1. Trong tệp cấu hình, $G = N\lambda_{\mathrm{node}} T_f$ là tải gói mới của $N$ trạm, mỗi trạm sinh trung bình $\lambda_{\mathrm{node}}$ gói/s. Tải thử phát thực đo là $G_{\mathrm{attempt}} = N_{\mathrm{tx}} T_f / T$, trong đó $N_{\mathrm{tx}}$ đếm cả lượt phát lại trong cửa sổ $T$. Gói bị chặn vẫn góp vào tải gói mới thực đo, nhưng chưa có lượt phát trên kênh.
+
+\subsection{CSMA và CSMA/CD}
+
+\subsubsection{Nguyên lý CSMA và các quy tắc truy nhập}
+
+Bài giảng \textit{LAN CSMA} (tr. 3–13) phân biệt ba cách truy nhập khi kênh rỗi hoặc bận. Quy tắc phát hiện va chạm quy định cách trạm xử lý tín hiệu trong lúc phát.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|L{2.3cm}|L{4.0cm}|L{4.1cm}|L{3.9cm}|}
+\hline
+\textbf{Tình huống} & \textbf{1-persistent} & \textbf{p-persistent} & \textbf{Non-persistent} \\ \hline
+Kênh rỗi & Phát ngay. & Phát với xác suất $p$, nếu chưa phát thì chờ một khe nhỏ rồi xét lại. & Phát ngay. \\ \hline
+Kênh bận & Nghe liên tục cho tới khi rỗi. & Chờ kênh rỗi rồi áp dụng quy tắc xác suất. & Chờ ngẫu nhiên rồi nghe lại. \\ \hline
+Đánh đổi & Nhiều trạm có thể cùng phát khi kênh vừa rỗi. & $p$ nhỏ giảm tranh chấp nhưng tăng số khe bỏ trống. & Có thể bỏ lỡ khoảng kênh đã rỗi. \\ \hline
+\end{tabular}
+\caption{So sánh ba quy tắc truy nhập của CSMA}
+\end{table}
+
+CSMA thường và CSMA/CD cùng dùng 1-persistent để quyết định lúc phát. CD là cơ chế phát hiện va chạm trong lúc truyền.
+
+\subsubsection{CSMA/CD: phát hiện va chạm và tín hiệu JAM}
+
+Xét hai trạm ở hai đầu bus như trong bài giảng \textit{LAN CSMA} (tr. 14–18). A phát lúc 0. B phát lúc $\delta$ với $0 < \delta < \tau_{\max}$. Lúc B bắt đầu, tín hiệu của A chưa tới B nên cả hai đều đã nghe thấy kênh rỗi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{assets/vec_2_3_2_1.pdf}
+\caption{Đầu tín hiệu gặp nhau trên bus và thời điểm phát hiện tại từng trạm}
+\end{figure}
+
+Hai đường chéo cắt nhau tại $t = (\tau_{\max} + \delta)/2$ vì tổng quãng đường hai tín hiệu đi được lúc đó bằng chiều dài cáp. Mỗi trạm chỉ phát hiện va chạm khi đầu tín hiệu của trạm kia đến vị trí của mình. B phát hiện tại $\tau_{\max}$, còn A phát hiện tại $\tau_{\max} + \delta$, gần $2\tau_{\max}$ nếu B phát ngay trước khi nhận được tín hiệu A.
+
+Hai đoạn cam biểu diễn JAM 32 bit ($3,2\text{ }\mu\text{s}$ tại 10 Mbps), vẽ rút ngắn để dễ đọc. Trạm CSMA/CD dừng truyền dữ liệu khi phát hiện va chạm, phát JAM rồi xét số lượt còn lại và lùi theo BEB. Trạm CSMA thường không có cơ chế CD nên vẫn phát đủ khung, rồi mới lùi và thử lại. Nhóm chỉ nêu CSMA thường để so sánh về nguyên lý, không mô phỏng giao thức này.
+
+\sublead{Ví dụ với trễ một chiều $5\text{ }\mu\text{s}$}
+
+Nếu B phát sau A $2\text{ }\mu\text{s}$, hai đầu tín hiệu gặp nhau lúc $3,5\text{ }\mu\text{s}$, tại vị trí cách A 70\% chiều dài bus. B phát hiện lúc $5\text{ }\mu\text{s}$ và A phát hiện lúc $7\text{ }\mu\text{s}$. Sau JAM, B dừng phát tại $8,2\text{ }\mu\text{s}$, A dừng tại $10,2\text{ }\mu\text{s}$. Đây là các mốc suy ra từ hình học lan truyền, chưa cho biết khi nào toàn bộ bus rỗi.
+
+\subsubsection{Khung Ethernet và điều kiện phát hiện va chạm}
+
+Khung MAC Ethernet không gắn thẻ gồm hai địa chỉ, trường độ dài hoặc loại, dữ liệu kèm phần đệm nếu cần và trường kiểm tra FCS. Hình 2.3.3.1 ghi độ dài từng trường theo byte, dựa trên bài giảng \textit{LAN CSMA} (tr. 26) và IEEE 802.3-2018, mục 3.2.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{assets/vec_2_3_3_1.pdf}
+\caption{Cấu trúc khung Ethernet không gắn thẻ và phần đồng bộ đi trước khung}
+\end{figure}
+
+Chuỗi đồng bộ và dấu bắt đầu khung (SFD) chiếm 8 byte ngoài khung MAC. Trong mô phỏng, \texttt{frameDuration} là thời gian phát của toàn bộ khung, không tách riêng phần dữ liệu ứng dụng.
+
+Để A vẫn đang phát khi tín hiệu từ B đến, mô hình CSMA/CD với $N > 1$ yêu cầu
+\begin{equation}
+T_f > 2\tau_{\max} \iff L_f > 2R\tau_{\max}.
+\end{equation}
+Dấu lớn hơn nghiêm ngặt bảo đảm tín hiệu từ trạm xa nhất đến trước khi A phát xong. Với cấu hình bus tuyến tính cơ sở $L = 1\text{ km}$, tốc độ lan truyền $v = 2 \times 10^8\text{ m/s}$, ta có $\tau_{\max} = 5\text{ }\mu\text{s}$ và thời gian khứ hồi $2\tau_{\max} = 10\text{ }\mu\text{s} < T_f = 1\text{ ms}$. Với $R = 10\text{ Mbps}$, ngưỡng tối thiểu theo trễ bus là $2R\tau_{\max} = 100\text{ bit} < 10.000\text{ bit}$, đáp ứng điều kiện (2.3). Với Ethernet 10 Mbps tiêu chuẩn, IEEE 802.3-2018 quy định khung MAC tối thiểu 64 byte, tức 512 bit.
+
+\subsubsection{Tỷ số trễ lan truyền và hiệu suất tham chiếu}
+
+Đặt $a = \tau_{\max}/T_f$. Điều kiện (2.3) tương đương $a < 0,5$. Sau va chạm, thời gian từ lúc trạm bắt đầu phát tới khi hết JAM có thể gần $2\tau_{\max} + T_{\mathrm{jam}}$. Chi phí này chiếm tỷ trọng lớn hơn khi tăng độ dài đường truyền hoặc giảm độ dài khung.
+
+Trong xấp xỉ $(1 + ca)^{-1}$, hệ số $c$ phụ thuộc vào giả định về tranh chấp (xem Kurose và Ross, 2021 và Tanenbaum và Wetherall, 2011). Bài giảng \textit{LAN CSMA} (tr. 20) dùng $c = 5$ và thời gian truyền khung cực đại. Với độ dài khung cố định, nhóm dùng biểu thức
+\begin{equation}
+\eta_{\mathrm{ref}}(a) = \frac{1}{1 + 5a}, \qquad a = \frac{\tau_{\max}}{T_f}.
+\end{equation}
+Ở cấu hình cơ sở $a = 0,005$ ($\tau_{\max} = 5\text{ }\mu\text{s}$, bus 1 km), giá trị tham chiếu bằng 97,56\%, còn tại $a = 0,40$ chỉ là 33,33\%. Đây là xấp xỉ hiệu suất khi có nhiều khung sẵn sàng. Mục 4.2.1 đối chiếu xu hướng này với thông lượng thực đo tại tải gói mới cố định.
+
+\subsection{Thuật toán BEB và giới hạn số lần thử}
+
+Gọi $m$ là số lượt phát thất bại của khung hiện tại, tương ứng biến \texttt{retryCount}. Việc nghe kênh bận hoặc chờ biên khe không làm tăng $m$. Mỗi khung được phát tối đa $A_{\max} = 16$ lần, gồm lần đầu và 15 lần truyền lại. Sau một khung thành công, trạm ALOHA chuyển ngay sang khung tiếp theo, còn trạm CSMA/CD phải chờ kênh rỗi đủ một IFG.
+
+Trong CSMA/CD, sau lần va chạm thứ $m$ của cùng một khung, nếu còn lượt thử, trạm chọn đều một số nguyên $K$. Với trần số mũ $E_{\max}$, quy tắc lùi nhị phân (BEB) là
+\begin{equation}
+n = \min(m, E_{\max}), \qquad K \sim U\{0, \dots, 2^n - 1\}, \qquad T_{\text{lùi}} = K T_{\mathrm{slot}}.
+\end{equation}
+Bài giảng \textit{LAN CSMA} (tr. 19) dùng cận $0 < t_{\mathrm{bo}} \le 2^m$. Mã nguồn dùng $2^n$ giá trị từ 0. Với $K = 0$, trạm nghe lại ngay. Bộ định thời vẫn chạy khi kênh bận. Nếu $m \ge A_{\max}$, CSMA/CD loại khung khi hết JAM. Cấu hình cơ sở của CSMA/CD đặt trần $E_{\max} = \texttt{maxBackoffExp} = 10$ như Ethernet chuẩn. Mục 4.1.5 khảo sát riêng tham số này.
+
+Tệp cấu hình đặt $T_{\mathrm{slot}} = \max(512/R, 2\tau_{\max})$, bằng $51,2\text{ }\mu\text{s}$ ở cấu hình cơ sở bus 1 km. Nếu sau va chạm thứ hai trạm chọn $K = 3$, thời gian lùi là $153,6\text{ }\mu\text{s}$.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.2cm}|C{3.8cm}|C{3.2cm}|C{3.2cm}|}
+\hline
+\textbf{Va chạm $m$} & \textbf{Giá trị có thể chọn} & \textbf{Số lựa chọn} & \textbf{Xác suất trùng} \\ \hline
+1 & 0, 1 & 2 & $1/2$ \\ \hline
+2 & 0 đến 3 & 4 & $1/4$ \\ \hline
+3 & 0 đến 7 & 8 & $1/8$ \\ \hline
+4 & 0 đến 15 & 16 & $1/16$ \\ \hline
+Từ 10 trở đi & 0 đến 1.023 & 1.024 & $1/1.024$ \\ \hline
+\end{tabular}
+\caption{Cửa sổ lùi và xác suất hai trạm chọn cùng số khe khi trần số mũ bằng 10}
+\end{table}
+
+Xét hai trạm cùng lùi, rút độc lập trên cùng cửa sổ. Xác suất chọn trùng là $2^n (1/2^n)^2 = 2^{-n}$. Nếu chỉ có hai trạm và va chạm lặp lại khi chọn trùng, xác suất có thêm hai va chạm sau va chạm đầu là $(1/2)(1/4) = 1/8 = 12,5\%$. Xác suất có điều kiện này khác tỷ lệ va chạm toàn mạng. Mục 3.4.4 minh họa một va chạm và lượt phát lại sau đó.
+
+\sublead{Ba đơn vị thời gian cần phân biệt}
+
+Thời gian phát một khung, chu kỳ khe của Slotted ALOHA và đơn vị lùi BEB ở cấu hình cơ sở lần lượt bằng
+\begin{align}
+T_{\mathrm{frame}} &= T_f = 10\,000/R = 1\text{ ms}, \\
+T_{\mathrm{slot,Slotted}} &= 1,02\text{ ms}, \\
+T_{\mathrm{slot,BEB}} &= T_{\mathrm{slot}} = \max(512/R, 2\tau_{\max}) = 51,2\text{ }\mu\text{s}.
+\end{align}
+Trong đó chu kỳ khe Slotted ALOHA $1,02\text{ ms}$ gồm $T_f = 1\text{ ms}$ và khoảng bảo vệ $20\text{ }\mu\text{s}$ cho $\tau_{\max} = 5\text{ }\mu\text{s}$ và \texttt{ackTimeout} $= 15\text{ }\mu\text{s}$.
+
+Với Pure ALOHA và Slotted ALOHA trong mô hình hiện tại, sau khi hết thời gian chờ \texttt{ACK timeout} ($0,015\text{ ms}$) mà còn lượt thử (tối đa 15 lần truyền lại), trạm áp dụng thuật toán lùi mũ nhị phân BEB với trần $\texttt{maxBackoffExp} = 4$ ($K \in \{0, \dots, 2^{\min(m,4)} - 1\}$). Pure ALOHA dùng đơn vị $T_f = 1\text{ ms}$; Slotted ALOHA dùng đơn vị $1,02\text{ ms}$ và phát lại tại biên khe.
+
+\subsection{So sánh bốn giao thức truy nhập ngẫu nhiên}
+\begingroup
+\setlength{\intextsep}{2pt}
+\setlength{\parskip}{0pt}
+\linespread{0.94}\selectfont
+
+Bảng 2.5.1 phân biệt điều kiện bắt đầu phát với cách xử lý một lượt thất bại. Các hàng mô tả lùi chỉ áp dụng khi còn lượt thử. Cột CSMA thuần chỉ nêu nguyên lý, nhóm không mô phỏng giao thức này.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|L{2.55cm}|L{2.85cm}|L{2.95cm}|L{3.05cm}|L{2.75cm}|}
+\hline
+\textbf{Tiêu chí} & \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} & \textbf{CSMA thuần (1-persistent)} & \textbf{CSMA/CD} \\ \hline
+Bắt đầu phát & Ngay khi sẵn sàng & Đầu khe kế tiếp ($1,02$ ms) & Ngay khi kênh rỗi & Khi kênh đã rỗi đủ một IFG \\ \hline
+Nghe kênh (CS) & Không & Không & Có & Có \\ \hline
+Phát hiện va chạm (CD) \& JAM & Không & Không & Không & Có \\ \hline
+Xử lý khi va chạm & Phát hết khung rồi lùi & Phát hết khe rồi lùi & Phát hết khung ($T_f$) rồi lùi, không JAM & Ngắt sớm, phát JAM rồi lùi BEB \\ \hline
+Đơn vị và quy tắc lùi & Khung $T_f$, BEB ($E_{\max}=4$, ACK timeout $15\text{ }\mu\text{s}$) & Khe $1,02$ ms, BEB ($E_{\max}=4$, ACK timeout $15\text{ }\mu\text{s}$) & Tùy cách cài đặt & Khe $T_{\mathrm{slot}}$, BEB ($E_{\max}=10$, có thể lùi 0 khe) \\ \hline
+Khoảng nhạy cảm & $2T_f$ & $T_f$ & $\tau$ & $\tau$ \\ \hline
+Kênh lãng phí mỗi va chạm & $\ge T_f$ & $T_f$ & $\ge T_f$ & $\le 2\tau_{\max} + T_{\mathrm{jam}}$ \\ \hline
+Hiệu năng tải trung bình – cao & Rất thấp & Thấp & Không mô phỏng & Cao nhất trong ba giao thức đã mô phỏng \\ \hline
+\end{tabular}
+\caption{So sánh quy tắc truy nhập và xử lý va chạm giữa CSMA thuần (1-persistent) với Pure ALOHA, Slotted ALOHA và CSMA/CD}
+\end{table}
+
+\begingroup
+\vspace{-4pt}
+\sublead{Khoảng nhạy cảm trên bus có trễ}
+
+Với hai khung Pure ALOHA dài bằng nhau và độ trễ $d_{ij}$, điều kiện chồng lấn ở (3.2) mở rộng khoảng nhạy cảm thành $2(T_f + d_{ij})$. Với Slotted ALOHA, hai lượt ở hai khe kề nhau được ngăn cách bởi khoảng bảo vệ. Với hai giao thức nghe kênh, $d_{ij}$ là thời gian một chiều mà trạm $j$ chưa nghe thấy đầu tín hiệu mới của $i$. Nhiều trạm cũng có thể cùng chờ một tín hiệu kết thúc.
+
+\vspace{-4pt}
+\sublead{Thời gian phát tại nguồn và thời gian lan truyền}
+
+Khi một trạm dừng phát tại $e_i$, đuôi tín hiệu của nó còn đi tới trạm $j$ cho đến $e_i + d_{ij}$. Những trạm khác có thể vẫn đang phát. Vì thế, hàng kênh lãng phí của Bảng 2.5.1 đo thời gian tại một nguồn. Muốn xác định lúc một trạm thấy kênh rỗi phải xét mọi tín hiệu đến vị trí đó. Chương 4 so sánh số lượt va chạm với thông lượng, trễ và tổn thất thực đo.
+\endgroup
+\endgroup
+
+% ============================================================
+% SECTION 3: QUY TRÌNH THIẾT KẾ HỆ THỐNG (theo mã trong src/)
+% ============================================================
+\clearpage
+\section{QUY TRÌNH THIẾT KẾ HỆ THỐNG}
+
+\subsection{Cấu trúc mạng và công cụ mô phỏng}
+
+Dự án có ba mạng NED: \texttt{PureAlohaNetwork}, \texttt{SlottedAlohaNetwork} và \texttt{CsmaCdNetwork}. Mỗi mạng gồm một mô-đun kênh \texttt{bus} kiểu \texttt{SharedChannel} và $N$ trạm \texttt{host[0..N-1]}. Trạm của hai mạng ALOHA có kiểu \texttt{AlohaHost}, trạm của mạng CSMA/CD có kiểu \texttt{CsmaCdHost}. Mỗi trạm nối với kênh qua một cổng hai chiều \texttt{port}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[fill=tlblue, draw=tlline, line width=0.8pt] (0,0) rectangle (13,0.7);
+  \node at (6.5,0.35) {\texttt{bus: SharedChannel}};
+  \foreach \x/\n in {1.3/{host[0]}, 4.3/{host[1]}, 11.7/{host[N-1]}} {
+    \node[draw=tlline, fill=tlgray, rounded corners=2pt, minimum width=2.2cm, minimum height=0.8cm] (h) at (\x,2.3) {\texttt{\n}};
+    \draw[<->, draw=tlline, line width=0.7pt] (h.south) -- node[right, font=\footnotesize] {\texttt{port}} (\x,0.7);
+  }
+  \node at (8,2.3) {$\cdots$};
+\end{tikzpicture}
+\caption{Kết nối giữa các trạm và mô-đun kênh trong ba mạng NED}
+\end{figure}
+
+Trạm và kênh trao đổi bằng thông điệp \texttt{MacFrame}. Thông điệp này mang loại tín hiệu, mã trạm phát, mã lượt phát \texttt{txId} và thời gian phát. Có năm loại tín hiệu: \texttt{DATA\_START}, \texttt{DATA\_END}, \texttt{JAM\_START}, \texttt{JAM\_END} và \texttt{ACK}. Một lượt phát được biểu diễn bằng thời điểm bắt đầu và thời điểm kết thúc, không truyền từng bit.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|L{4.6cm}|L{10.2cm}|}
+\hline
+\textbf{Tệp trong \texttt{src/}} & \textbf{Vai trò} \\ \hline
+\texttt{SharedChannel.cc} & Xác định lượt phát chồng nhau, chuyển tín hiệu tới các trạm, gửi ACK cho ALOHA và ghi chỉ tiêu toàn mạng. \\ \hline
+\texttt{AlohaHost.cc} & Trạm Pure ALOHA khi \texttt{slotDuration} $= 0$, trạm Slotted ALOHA khi \texttt{slotDuration} $> 0$. \\ \hline
+\texttt{CsmaCdHost.cc} & Trạm CSMA/CD 1-persistent: nghe kênh, phát hiện va chạm, JAM, BEB và IFG. \\ \hline
+\texttt{MacFrame.msg} & Khai báo thông điệp và năm loại tín hiệu. \\ \hline
+Các tệp \texttt{.ned} & Khai báo mô-đun, tham số và ba mạng. \\ \hline
+\end{tabular}
+\caption{Các tệp nguồn của mô hình}
+\end{table}
+
+Tệp \texttt{simulations/omnetpp.ini} quy định mạng, tải và thời lượng của từng kịch bản. Các lượt quét tham số chạy bằng Cmdenv trên OMNeT++ 6.4.0, bản release biên dịch với Clang 20.1.5 theo chuẩn C++17. Ba cấu hình \texttt{PureAloha\_Demo}, \texttt{SlottedAloha\_Demo} và \texttt{CsmaCd\_Demo} dùng 10 trạm để quan sát bằng Qtenv và ghi trace sự kiện trong 40 ms đầu.
+
+\subsection{Mô hình kênh truyền và nguồn lưu lượng}
+
+\subsubsection{Trễ lan truyền và cách xác định va chạm}
+
+Cả ba mạng bật \texttt{useLinearBus} và dùng chung một mô hình bus. Các trạm đặt cách đều trên bus dài $L$, trạm $i$ ở vị trí $x_i = iL/(N-1)$. Với $N > 1$, trễ giữa hai trạm là
+\begin{equation}
+d_{ij} = \frac{|x_i - x_j|}{v} = \tau_{\max} \frac{|i - j|}{N - 1}, \qquad 0 \le i, j \le N - 1.
+\end{equation}
+Cấu hình cơ sở có $L = 1\text{ km}$ và $v = 2 \times 10^8\text{ m/s}$ nên $\tau_{\max} = 5\text{ }\mu\text{s}$. Với ALOHA, bộ thu ACK đặt ở giữa bus và ACK về trạm $i$ sau $2|x_i - L/2|/v$, tức từ 0 đến $5\text{ }\mu\text{s}$. Thời gian phát ACK được coi bằng 0 vì ACK rất ngắn so với khung dữ liệu.
+
+Trên cáp thật, hai lượt phát trong các khoảng $[s_i, e_i)$ và $[s_j, e_j)$ tại nguồn chồng lấn ở ít nhất một vị trí khi
+\begin{equation}
+s_i < e_j + d_{ij} \quad \text{và} \quad s_j < e_i + d_{ij}.
+\end{equation}
+\texttt{SharedChannel} dùng quy tắc đơn giản hơn: hai lượt va chạm nếu khoảng phát \textit{tại nguồn} của chúng giao nhau, tức là (3.2) với $d_{ij} = 0$. Với bus 1 km, sai khác nhỏ vì $5\text{ }\mu\text{s}$ chỉ bằng $0,5\%$ của $T_f$. Với CSMA/CD, từng trạm tự phát hiện va chạm khi tín hiệu của trạm khác đi tới, sau đúng thời gian $d_{ij}$.
+
+\sublead{Quy trình xử lý tín hiệu tại SharedChannel}
+
+\textbf{Bước 1.} Khi nhận \texttt{DATA\_START}, kênh tăng số lượt phát nếu đã qua thời gian khởi động. Nếu đang có lượt khác hoạt động, kênh đánh dấu mọi lượt đó và lượt mới là va chạm.
+
+\textbf{Bước 2.} Trong mạng CSMA/CD, kênh gửi bản sao \texttt{DATA\_START} tới từng trạm khác với trễ $d_{ij}$. Hai mạng ALOHA tắt bước này vì trạm không nghe kênh.
+
+\textbf{Bước 3.} Khi nhận \texttt{DATA\_END}, kênh xóa lượt phát khỏi danh sách hoạt động. Lượt không bị đánh dấu được tính là thành công. Với ALOHA, kênh gửi \texttt{ACK} về trạm nguồn sau tối đa $5\text{ }\mu\text{s}$. Lượt bị đánh dấu được tính là va chạm và không có ACK.
+
+\textbf{Bước 4.} \texttt{JAM\_START} chỉ đánh dấu va chạm tại kênh, không được chuyển tiếp. Khi nhận \texttt{JAM\_END}, kênh kết thúc lượt phát, tính một va chạm và báo cho các trạm khác sau $d_{ij}$. Nhờ vậy, mỗi trạm nhận đúng một tín hiệu bắt đầu và một tín hiệu kết thúc cho mỗi lượt phát của trạm khác.
+
+\subsubsection{Sinh gói và quản lý hàng đợi}
+
+Mỗi trạm sinh gói theo quá trình Poisson với khoảng đến trung bình $NT_f / G$. Khoảng đến và số khe lùi dùng hai bộ sinh số ngẫu nhiên riêng. Mọi kịch bản dùng chung 10 hạt giống (seed) từ 0 đến 9. Vì vậy, khi cùng $N$, $G$ và seed, ba giao thức nhận các gói đến giống hệt nhau, và khác biệt đo được chỉ do cách truy nhập kênh và quy tắc lùi.
+
+Khung đang phục vụ được giữ ngoài hàng đợi. Hàng đợi FIFO chứa thêm tối đa 10 khung chờ (\texttt{queueCapacity} $= 10$), nên mỗi trạm giữ nhiều nhất 11 khung. Gói đến khi hàng đợi đầy bị bỏ ngay và được tính là mất do tràn hàng đợi.
+
+\subsection{Điều khiển truy nhập tại trạm}
+
+\subsubsection{Trạng thái của trạm và quy ước xử lý}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|L{2.4cm}|L{3.6cm}|L{8.6cm}|}
+\hline
+\textbf{Mô-đun} & \textbf{Trạng thái} & \textbf{Hoạt động và chuyển tiếp} \\ \hline
+\texttt{AlohaHost} & \texttt{IDLE} & Không có khung cần gửi. \\ \cline{2-3}
+ & \texttt{WAITING\_SLOT} & Chỉ Slotted ALOHA: chờ biên khe kế tiếp rồi phát. \\ \cline{2-3}
+ & \texttt{TRANSMITTING} & Phát đủ $T_f$, không nghe kênh. \\ \cline{2-3}
+ & \texttt{WAIT\_ACK} & Chờ ACK tối đa $15\text{ }\mu\text{s}$. \\ \cline{2-3}
+ & \texttt{BACKOFF} & Hết thời gian lùi thì phát lại ngay. \\ \hline
+\texttt{CsmaCdHost} & \texttt{IDLE} & Không có khung cần gửi. \\ \cline{2-3}
+ & \texttt{WAITING\_IDLE} & Chờ \texttt{activeRxCount} về 0 rồi chuyển sang \texttt{IFG}. \\ \cline{2-3}
+ & \texttt{TRANSMITTING} & Phát dữ liệu và theo dõi tín hiệu đến. \\ \cline{2-3}
+ & \texttt{JAMMING} & Đã ngắt dữ liệu, phát JAM trong \texttt{jamDuration}. \\ \cline{2-3}
+ & \texttt{BACKOFF} & Hết thời gian lùi thì nghe lại kênh. \\ \cline{2-3}
+ & \texttt{IFG} & Kênh đã rỗi nhưng chưa đủ \texttt{ifgDuration}; đủ thì phát. \\ \hline
+\end{tabular}
+\caption{Trạng thái của hai loại trạm}
+\end{table}
+
+\sublead{Nghe kênh trong CSMA/CD}
+
+Biến \texttt{activeRxCount} đếm số lượt phát của trạm khác đang đi qua vị trí trạm. Bộ đếm tăng khi nhận \texttt{DATA\_START}, giảm khi nhận \texttt{DATA\_END} hoặc \texttt{JAM\_END}. Trạm coi kênh rỗi khi bộ đếm bằng 0. Nếu \texttt{DATA\_START} đến lúc trạm đang phát, trạm kết luận có va chạm.
+
+\sublead{Số lần phát và giới hạn thử}
+
+Biến \texttt{retryCount} bằng 0 khi bắt đầu phục vụ một khung và tăng 1 sau mỗi lượt thất bại. CSMA/CD hủy khung khi \texttt{retryCount} đạt \texttt{maxRetries} $= 16$, tức là sau va chạm thứ 16. ALOHA hủy khung khi \texttt{retryCount} vượt \texttt{maxRetries} $= 15$. Cả hai cách đều cho phép phát tối đa 16 lần, gồm lần đầu và 15 lần phát lại.
+
+\sublead{Kết thúc một khung}
+
+Trạm ALOHA biết khung thành công khi nhận ACK, sau đó phục vụ ngay khung kế tiếp. Trạm CSMA/CD coi khung thành công khi phát hết $T_f$ mà không phát hiện va chạm. Trạm nào bị hủy khung cũng chuyển sang khung kế tiếp trong hàng đợi.
+
+\sublead{Khoảng nghỉ liên khung IFG}
+
+Theo IEEE 802.3, mọi trạm CSMA/CD chỉ phát khi kênh tại vị trí của mình đã rỗi đủ $9,6\text{ }\mu\text{s}$, kể cả trạm vừa phát xong lẫn các trạm đang chờ. Nếu có tín hiệu mới đến trong hai phần ba đầu của IFG, trạm quay lại chờ kênh rỗi và tính IFG lại từ đầu. Nếu tín hiệu đến trong một phần ba cuối, trạm vẫn phát khi hết IFG và va chạm được phát hiện ngay.
+
+\sublead{Các sự kiện trùng thời điểm}
+
+Với các bản sao tín hiệu gửi tới trạm, \texttt{DATA\_START} có mức ưu tiên 0, còn tín hiệu kết thúc có mức 1. OMNeT++ xử lý mức nhỏ hơn trước, nên khi hai tín hiệu đến cùng lúc, trạm ghi nhận lượt phát mới trước khi ghi nhận lượt cũ kết thúc. Nếu tín hiệu mới đến đúng lúc trạm hết thời gian lùi, trạm vẫn phát và hai lượt va chạm.
+
+\clearpage
+\subsubsection{Lưu đồ thuật toán xử lý một khung dữ liệu}
+
+\textbf{a) Pure ALOHA}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[flow, y=0.92cm]
+  \node[fterm] (s) at (0,0) {\textbf{Bắt đầu phục vụ khung}\\\texttt{retryCount} $\leftarrow 0$};
+  \node[fbox] (tx) at (0,-1.6) {Phát đủ $T_f$ (TRANSMITTING)};
+  \node[fbox] (w) at (0,-2.8) {Chờ ACK tối đa $15\text{ }\mu$s (WAIT\_ACK)};
+  \node[fdec] (q) at (0,-4.4) {Nhận ACK?};
+  \node[fok] (ok) at (-4.8,-4.4) {Ghi thành công và độ trễ\\\textbf{Kết thúc}};
+  \node[fbox] (r) at (0,-6.0) {\texttt{retryCount} $\leftarrow$ \texttt{retryCount} $+ 1$};
+  \node[fdec] (l) at (0,-7.7) {\texttt{retryCount} $> 15$?};
+  \node[fbad] (d) at (-4.8,-7.7) {Hủy khung\\\textbf{Kết thúc}};
+  \node[fbox] (b) at (5.85,-7.7) {$n = \min(\texttt{retryCount}, 4)$\\$K \in \{0, \dots, 2^n - 1\}$\\Chờ $KT_f$ (BACKOFF)};
+  \draw[->] (s)--(tx); \draw[->] (tx)--(w); \draw[->] (w)--(q);
+  \draw[->] (q)--node[above]{Có}(ok); \draw[->] (q)--node[right]{Không}(r); \draw[->] (r)--(l);
+  \draw[->] (l)--node[above]{Có}(d); \draw[->] (l)--node[above,font=\footnotesize,inner sep=2pt]{Không}(b);
+  \draw[->] (b.north)|-(tx.east);
+\end{tikzpicture}
+\caption{Xử lý một khung theo Pure ALOHA}
+\end{figure}
+
+Trạm phát ngay mà không nghe kênh. Nếu ACK không đến trong $15\text{ }\mu\text{s}$, trạm coi lượt phát thất bại và lùi theo BEB với trần số mũ bằng 4. Khi $K = 0$, trạm phát lại ngay.
+
+\textbf{b) Slotted ALOHA}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[flow, y=0.92cm]
+  \node[fterm] (s) at (0,0) {\textbf{Bắt đầu phục vụ khung}\\\texttt{retryCount} $\leftarrow 0$};
+  \node[fbox] (wt) at (0,-1.4) {Chờ biên khe kế tiếp (WAITING\_SLOT)};
+  \node[fbox] (tx) at (0,-2.5) {Phát đủ $T_f$ (TRANSMITTING)};
+  \node[fbox] (w) at (0,-3.6) {Chờ ACK tối đa $15\text{ }\mu$s (WAIT\_ACK)};
+  \node[fdec] (q) at (0,-5.1) {Nhận ACK?};
+  \node[fok] (ok) at (-4.8,-5.1) {Ghi thành công và độ trễ\\\textbf{Kết thúc}};
+  \node[fbox] (r) at (0,-6.6) {\texttt{retryCount} $\leftarrow$ \texttt{retryCount} $+ 1$};
+  \node[fdec] (l) at (0,-8.2) {\texttt{retryCount} $> 15$?};
+  \node[fbad] (d) at (-4.8,-8.2) {Hủy khung\\\textbf{Kết thúc}};
+  \node[fbox] (b) at (5.85,-8.2) {$n = \min(\texttt{retryCount}, 4)$\\$K \in \{0, \dots, 2^n - 1\}$\\Bỏ qua $K$ khe, chờ\\biên kế tiếp (BACKOFF)};
+  \draw[->] (s)--(wt); \draw[->] (wt)--(tx); \draw[->] (tx)--(w); \draw[->] (w)--(q);
+  \draw[->] (q)--node[above]{Có}(ok); \draw[->] (q)--node[right]{Không}(r); \draw[->] (r)--(l);
+  \draw[->] (l)--node[above]{Có}(d); \draw[->] (l)--node[above,font=\footnotesize,inner sep=2pt]{Không}(b);
+  \draw[->] (b.north)|-(tx.east);
+\end{tikzpicture}
+\caption{Xử lý một khung theo Slotted ALOHA}
+\end{figure}
+
+Khe dài $1,02\text{ ms}$, đủ cho $T_f$ và thời gian chờ ACK. Trạm luôn chờ biên khe kế tiếp, kể cả khi gói đến đúng một biên khe. Sau thất bại trong khe $c$, trạm phát lại ở đầu khe $c + 1 + K$.
+
+\clearpage
+\textbf{c) CSMA/CD 1-persistent}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[flow]
+  \node[fterm] (s) at (0,0) {\textbf{Bắt đầu phục vụ khung}\\\texttt{retryCount} $\leftarrow 0$};
+  \node[fdec] (i) at (0,-1.9) {\texttt{activeRxCount} $= 0$?};
+  \node[fbox] (wt) at (-5.4,-1.9) {Chờ kênh rỗi\\(WAITING\_IDLE)};
+  \node[fbox] (g) at (0,-3.55) {Chờ kênh rỗi đủ $9,6\text{ }\mu$s (IFG)};
+  \node[fbox] (tx) at (0,-4.8) {Gửi \texttt{DATA\_START}, phát dữ liệu\\(TRANSMITTING)};
+  \node[fdec] (q) at (0,-6.6) {Có \texttt{DATA\_START}\\đến khi đang phát?};
+  \node[fok] (ok) at (-5.75,-6.6) {Phát hết $T_f$\\Ghi thành công và độ trễ\\\textbf{Kết thúc}};
+  \node[fbox] (j) at (0,-8.85) {Ngắt dữ liệu, phát JAM (JAMMING)\\Hết JAM: gửi \texttt{JAM\_END}\\\texttt{retryCount} $\leftarrow$ \texttt{retryCount} $+ 1$};
+  \node[fdec] (l) at (0,-11.05) {\texttt{retryCount} $\ge 16$?};
+  \node[fbad] (d) at (-4.9,-11.05) {Hủy khung\\\textbf{Kết thúc}};
+  \node[fbox] (b) at (5.85,-11.05) {$n = \min(\texttt{retryCount}, 10)$\\$K \in \{0, \dots, 2^n - 1\}$\\Chờ $KT_{\mathrm{slot}}$ (BACKOFF)};
+  \draw[->] (s)--(i); \draw[->] (i)--node[right]{Có}(g); \draw[->] (g)--(tx); \draw[->] (i)--node[above,font=\footnotesize,inner sep=2pt]{Không}(wt);
+  \draw[->] (wt.south)|-node[pos=0.25,left]{Kênh rỗi}(g.west);
+  \draw[->] (tx)--(q); \draw[->] (q)--node[above,font=\footnotesize,inner sep=2pt]{Không}(ok); \draw[->] (q)--node[right]{Có}(j);
+  \draw[->] (j)--(l); \draw[->] (l)--node[above]{Có}(d); \draw[->] (l)--node[above,font=\footnotesize,inner sep=2pt]{Không}(b);
+  \draw[->] (b.north)|-node[pos=0.25,right]{Hết lùi}(i.east);
+\end{tikzpicture}
+\caption{Xử lý một khung theo CSMA/CD 1-persistent}
+\end{figure}
+
+Trạm nghe kênh trước mọi lần phát, kể cả khi $K = 0$. Bộ định thời lùi vẫn chạy khi kênh bận. Nếu hết thời gian lùi mà kênh còn bận, trạm chuyển sang \texttt{WAITING\_IDLE} và chỉ phát sau khi kênh rỗi đủ một IFG. Nếu kênh đã rỗi từ lâu, bước chờ IFG bằng 0.
+
+Mã nguồn không tự kiểm tra điều kiện (2.3). Người cấu hình phải chọn $\tau_{\max} < T_f/2$. Mọi kịch bản trong báo cáo có $a \le 0,40$ nên đều thỏa điều kiện này.
+
+% ============================================================
+% SECTION 3.4: GIẢN ĐỒ THỜI GIAN
+% ============================================================
+\subsection{Giản đồ thời gian của ba giao thức MAC}
+
+Bốn giản đồ dưới đây lấy từ trace của ba cấu hình \texttt{Demo} (10 trạm, bus 1 km, trần BEB bằng 10 với CSMA/CD và 4 với ALOHA).
+
+\subsubsection{Pure ALOHA phát chồng khung}
+
+Trong \texttt{PureAloha\_Demo}, trạm 5 bắt đầu phát lúc $5,484\text{ ms}$. Trạm 8 có gói lúc $6,348\text{ ms}$ và phát ngay dù trạm 5 đang phát. Hai khung chồng nhau $0,136\text{ ms}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tl, x=3.2cm]
+  \tlaxis{0}{4.4}{1.5}{Trạm 5} \tlaxis{0}{4.4}{0}{Trạm 8}
+  \tlbox{0.084}{1.084}{1.5}{tlred}{Va chạm}
+  \tlbox{1.099}{2.099}{1.5}{tlred}{Va chạm}
+  \tlbox{2.114}{3.114}{1.5}{tlgreen}{Lùi $K = 1$}
+  \tlbox{3.114}{4.114}{1.5}{tlred}{Va chạm}
+  \tlbox{0.948}{1.948}{0}{tlred}{Va chạm}
+  \tlbox{1.963}{2.963}{0}{tlgreen}{Lùi $K = 1$}
+  \tlbox{2.963}{3.963}{0}{tlred}{Va chạm}
+  \tltop{0.084}{1.5}{5,484} \tltop{1.099}{1.5}{6,499} \tltop{2.114}{1.5}{7,514} \tltop{3.114}{1.5}{8,514} \tltop{4.114}{1.5}{9,514}
+  \tlbot{0.948}{0}{6,348} \tlbot{1.963}{0}{7,363} \tlbot{2.963}{0}{8,363} \tlbot{3.963}{0}{9,363}
+\end{tikzpicture}
+\caption{Va chạm và phát lại trong trace \texttt{PureAloha\_Demo} (ms)}
+\end{figure}
+
+Trạm 5 hết hạn chờ ACK lúc $6,499\text{ ms}$ và rút $K = 0$ nên phát lại ngay, khi trạm 8 vẫn đang phát. Sau lần này, cả hai cùng rút $K = 1$, lùi 1 ms rồi phát lại lệch nhau $0,151\text{ ms}$, nên lại va chạm. Ví dụ này cho thấy cửa sổ lùi nhỏ ở những lần đầu dễ gây va chạm lặp lại khi trạm không nghe kênh.
+
+\subsubsection{Slotted ALOHA tranh chấp tại biên khe}
+
+Trong \texttt{SlottedAloha\_Demo}, trạm 9 có gói lúc $35,332\text{ ms}$, trạm 6 có gói lúc $35,465\text{ ms}$. Cả hai chờ cùng biên khe $35 \times 1,02 = 35,700\text{ ms}$ nên va chạm. Trạm 2 có gói lúc $36,404\text{ ms}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tl, x=2.95cm]
+  \tlaxis{0}{4.75}{3}{Trạm 9} \tlaxis{0}{4.75}{1.5}{Trạm 6} \tlaxis{0}{4.75}{0}{Trạm 2}
+  \tlbox{0.132}{0.500}{3}{tlyellow}{}
+  \tlbox{0.500}{1.500}{3}{tlred}{Va chạm}
+  \tlbox{1.520}{2.520}{3}{tlred}{Va chạm}
+  \tlbox{2.540}{3.540}{3}{tlred}{Va chạm}
+  \tlbox{0.265}{0.500}{1.5}{tlyellow}{}
+  \tlbox{0.500}{1.500}{1.5}{tlred}{Va chạm}
+  \tlbox{1.515}{2.540}{1.5}{tlgreen}{Lùi $K = 1$}
+  \tlbox{2.540}{3.540}{1.5}{tlred}{Va chạm}
+  \tlbox{1.204}{1.520}{0}{tlyellow}{}
+  \tlbox{1.520}{2.520}{0}{tlred}{Va chạm}
+  \tlbox{2.535}{3.560}{0}{tlgreen}{Lùi $K = 1$}
+  \tlbox{3.560}{4.560}{0}{tlblue}{Thành công}
+  \tltop{0.500}{3}{35,70} \tltop{1.520}{3}{36,72} \tltop{2.540}{3}{37,74}
+  \tlbot{1.520}{0}{36,72} \tlbot{2.535}{0}{37,74} \tlbot{3.560}{0}{38,76} \tlbot{4.560}{0}{39,76}
+\end{tikzpicture}
+
+\vspace{4pt}
+{\footnotesize \tlkey{tlyellow}~Chờ biên khe \quad \tlkey{tlred}~Lượt phát va chạm \quad \tlkey{tlgreen}~Lùi \quad \tlkey{tlblue}~Phát thành công}
+\caption{Ba trạm tranh chấp tại các biên khe trong trace \texttt{SlottedAloha\_Demo} (ms)}
+\end{figure}
+
+Trạm 9 rút $K = 0$ hai lần liên tiếp nên phát lại ở hai khe kế tiếp, lần lượt trùng khe với trạm 2 và trạm 6. Trạm 2 rút $K = 1$, phát lại một mình ở biên $38,760\text{ ms}$ và thành công. Độ trễ của trạm 2 là $39,760 - 36,404 = 3,356\text{ ms}$. Khác với Pure ALOHA, hai khung hoặc trùng cả khe hoặc không chồng nhau.
+
+\subsubsection{CSMA/CD truyền thành công khi kênh rỗi}
+
+Trong \texttt{CsmaCd\_Demo}, trạm 4 có gói lúc $0,001\text{ ms}$. Kênh rỗi nên trạm phát ngay và kết thúc lúc $1,001\text{ ms}$. Gói thứ hai đến khi trạm đang phát và nằm trong hàng đợi.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tl, x=5.9cm]
+  \tlaxis{0}{2.2}{0}{Trạm 4}
+  \tlbox{0.05}{1.05}{0}{tlblue}{Khung thứ nhất (1 ms)}
+  \tlbox{1.05}{1.0596}{0}{tlpurple}{}
+  \tlbox{1.0596}{2.0596}{0}{tlblue}{Khung thứ hai (1 ms)}
+  \tltop{0.05}{0}{0,0010} \tltop{1.05}{0}{1,0010} \tlbot{1.0596}{0}{1,0106} \tlbot{2.0596}{0}{2,0106}
+\end{tikzpicture}
+\caption{Hai khung liên tiếp cách nhau một IFG trong trace \texttt{CsmaCd\_Demo} (ms)}
+\end{figure}
+
+Độ trễ của khung thứ nhất là 1 ms, đúng bằng $T_f$. Hai khung cách nhau $9,6\text{ }\mu\text{s}$, là vạch tím rất hẹp trong hình.
+
+\subsubsection{CSMA/CD phát hiện va chạm, phát JAM và truyền lại}
+
+Trong lúc trạm 4 phát khung thứ hai, trạm 5 và trạm 8 đều có gói và cùng chờ kênh rỗi. Hình 3.4.4.1 lấy gốc thời gian là lúc trạm 4 phát xong ($2,010595\text{ ms}$ trong trace). Trễ giữa trạm 5 và trạm 8 là $5 \times 3/9 = 1,67\text{ }\mu\text{s}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tl, x=0.185cm]
+  \tlaxis{0}{75}{1.5}{Trạm 5} \tlaxis{0}{75}{0}{Trạm 8}
+  \tlbox{0}{0.56}{1.5}{tlyellow}{}
+  \tlbox{0.56}{10.16}{1.5}{tlpurple}{IFG}
+  \tlbox{10.16}{13.49}{1.5}{tlblue}{}
+  \tlbox{13.49}{16.69}{1.5}{tlred}{}
+  \tlbox{16.69}{67.89}{1.5}{tlgreen}{Lùi $K = 1$ ($51,2\text{ }\mu$s)}
+  \tlbox{67.89}{73}{1.5}{tlyellow}{}
+  \tlbox{0}{2.22}{0}{tlyellow}{}
+  \tlbox{2.22}{11.82}{0}{tlpurple}{IFG}
+  \tlbox{11.82}{15.02}{0}{tlred}{}
+  \tlbox{15.02}{18.36}{0}{tlyellow}{}
+  \tlbox{18.36}{27.96}{0}{tlpurple}{IFG}
+  \tlbox{27.96}{73}{0}{tlblue}{Phát lại, thành công lúc 1.027,96}
+  \tltop{0.56}{1.5}{0,56} \tltop{10.16}{1.5}{10,16} \tltop{16.69}{1.5}{16,69} \tltop{67.89}{1.5}{67,89}
+  \tlbot{2.22}{0}{2,22} \tlbot{11.82}{0}{11,82} \tlbot{18.36}{0}{18,36} \tlbot{27.96}{0}{27,96}
+\end{tikzpicture}
+
+\vspace{4pt}
+{\footnotesize \tlkey{tlblue}~Phát dữ liệu \quad \tlkey{tlred}~JAM \quad \tlkey{tlgreen}~Lùi \quad \tlkey{tlyellow}~Chờ kênh rỗi \quad \tlkey{tlpurple}~IFG}
+\caption{Một va chạm CSMA/CD và lượt phát lại trong trace \texttt{CsmaCd\_Demo} ($\mu$s)}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.0cm}|C{1.6cm}|L{10.8cm}|}
+\hline
+\textbf{$t$ ($\mu$s)} & \textbf{Trạm} & \textbf{Sự kiện} \\ \hline
+0,56 & 5 & Thấy kênh rỗi, bắt đầu chờ IFG. \\ \hline
+2,22 & 8 & Thấy kênh rỗi muộn hơn vì ở xa trạm 4 hơn, bắt đầu chờ IFG. \\ \hline
+10,16 & 5 & Hết IFG, bắt đầu phát. \\ \hline
+11,82 & 8 & Hết IFG và phát đúng lúc tín hiệu của trạm 5 tới; va chạm được phát hiện ngay, phát JAM đến 15,02. \\ \hline
+13,49 & 5 & Tín hiệu của trạm 8 tới, ngắt dữ liệu và phát JAM đến 16,69. \\ \hline
+15,02 & 8 & Rút $K = 0$, nghe lại ngay nhưng tín hiệu của trạm 5 chưa dứt. \\ \hline
+18,36 & 8 & Kênh rỗi, chờ IFG rồi phát lại từ 27,96 đến 1.027,96. \\ \hline
+67,89 & 5 & Hết lùi một khe nhưng trạm 8 đang phát nên phải chờ kênh rỗi. \\ \hline
+\end{tabular}
+\caption{Các mốc sự kiện của va chạm CSMA/CD trong Hình 3.4.4.1}
+\end{table}
+
+Cả hai trạm chờ cùng một tín hiệu kết thúc nên gần như chắc chắn va chạm sau IFG. Tuy vậy, va chạm chỉ làm mất khoảng $18\text{ }\mu\text{s}$ kênh, trong khi một va chạm ALOHA làm hỏng cả khung 1 ms. Trạm 5 hết lùi sau $67,89\text{ }\mu\text{s}$ nhưng phải chờ trạm 8 phát xong. Như vậy, số khe lùi chỉ quy định thời điểm nghe lại kênh, chưa quyết định thời điểm phát.
+
+% ============================================================
+% SECTION 3.5: THIẾT KẾ THÍ NGHIỆM VÀ CHỈ TIÊU ĐÁNH GIÁ
+% ============================================================
+\clearpage
+\subsection{Thiết kế thí nghiệm và chỉ tiêu đánh giá}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{|L{2.9cm}|L{3.85cm}|L{2.8cm}|L{4.9cm}|}
+\hline
+\textbf{Đại lượng} & \textbf{Tham số} & \textbf{Giá trị} & \textbf{Ý nghĩa} \\ \hline
+Tốc độ kênh & Quy đổi & 10 Mbps & Mã nguồn chạy theo thời gian; 1 ms tương ứng 10.000 bit \\ \hline
+Tốc độ lan truyền & \texttt{propagationSpeed} & $2 \times 10^8$ m/s & Dùng cho bus chung của cả ba giao thức \\ \hline
+Độ dài khung & \texttt{frameDuration} & 1 ms & Thời gian phát một khung $T_f$ \\ \hline
+Độ dài JAM & \texttt{jamDuration} & 3,2 $\mu$s & CSMA/CD, 32 bit, mọi kịch bản \\ \hline
+Khoảng nghỉ liên khung & \texttt{ifgDuration} & 9,6 $\mu$s & CSMA/CD, 96 bit, mọi kịch bản; mọi trạm đều phải chờ \\ \hline
+Khe lùi BEB & \texttt{slotTime} & 51,2 $\mu$s & CSMA/CD; đặt trong cấu hình theo $\max(51,2\text{ }\mu\text{s}, 2\tau_{\max})$ \\ \hline
+Trễ cực đại / chiều dài bus & \texttt{propDelay} / \texttt{busLength} & 5 $\mu$s / 1 km & Cả ba giao thức, $a = 0,005$; CompareA và TheoryRefA thay đổi $a$ \\ \hline
+Khe Slotted ALOHA & \texttt{slotDuration} & 1,02 ms & Gồm $T_f = 1$ ms và khoảng bảo vệ 20 $\mu$s \\ \hline
+Chờ xác nhận ALOHA & \texttt{ackTimeout} & 15 $\mu$s & Pure và Slotted ALOHA; lớn hơn trễ ACK tối đa 5 $\mu$s \\ \hline
+Số trạm & \texttt{numHosts} & 80 & Demo: 10; CompareN: 5, 10, 20, 40 \\ \hline
+Giới hạn thử & \texttt{maxRetries} & 16 / 15 & Cả ba đều phát tối đa 16 lần mỗi khung (CSMA/CD đếm va chạm, ALOHA đếm lần phát lại) \\ \hline
+Trần số mũ BEB & \texttt{maxBackoffExp} & 10 / 4 & CSMA/CD: 10; Pure và Slotted ALOHA: 4; CompareBEB: 2, 4, 5, 8 \\ \hline
+Hàng đợi & \texttt{queueCapacity} & 10 khung chờ & Chưa kể khung đang phục vụ \\ \hline
+Thời lượng & Chạy / khởi động & 6 s / 1 s & Đo trong 5 s (TheoryRefA: 20 s / 2 s; Stability: 20 s / 2 s và 100 s / 10 s) \\ \hline
+\end{tabular}
+\caption{Các tham số của mô hình mô phỏng}
+\end{table}
+
+Tải gói mới $G$ trong Main, CompareN, CompareA và CompareBEB dùng chung một lưới 24 mức: 0,03; 0,05; 0,08; 0,10; 0,125; 0,15; 0,175; 0,20; 0,225; 0,25; 0,28; 0,32; 0,40; 0,50; 0,60; 0,70; 0,80; 0,90; 0,95; 1,0; 1,2; 1,5; 3,0 và 5,0. Mỗi bộ tham số chạy với 10 seed.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|L{4.0cm}|L{7.2cm}|C{1.6cm}|C{1.8cm}|}
+\hline
+\textbf{Cấu hình} & \textbf{Các tham số thay đổi} & \textbf{Số bộ} & \textbf{Số lượt} \\ \hline
+\texttt{PureAloha\_Main}, \texttt{SlottedAloha\_Main}, \texttt{CsmaCd\_Main} & $N = 80$, 24 mức $G$, đo 5 s. & 72 & 720 \\ \hline
+\texttt{*\_CompareN} (ba giao thức) & $N \in \{5; 10; 20; 40\}$, 24 mức $G$, đo 5 s. Đường $N = 80$ lấy từ \texttt{*\_Main}. & 288 & 2.880 \\ \hline
+\texttt{CsmaCd\_CompareA} & $a \in \{0,05; 0,15; 0,25; 0,40\}$, $N = 80$, 24 mức $G$, đo 5 s. Đường $a = 0,005$ lấy từ \texttt{CsmaCd\_Main}. & 96 & 960 \\ \hline
+\texttt{CsmaCd\_CompareBEB} & Trần $E_{\max} \in \{2; 4; 5; 8\}$, $N = 80$, 24 mức $G$, đo 5 s. Đường $E_{\max} = 10$ lấy từ \texttt{CsmaCd\_Main}. & 96 & 960 \\ \hline
+\texttt{CsmaCd\_TheoryRefA} & $a \in \{0,01; 0,05; 0,10; 0,15; 0,25; 0,40\}$, $N = 80$, $G = 1$, đo 18 s. & 6 & 60 \\ \hline
+\texttt{CsmaCd\_Stability} & $N = 80$, $G \in \{0,1; 0,6; 1,5\}$, đo 18 s và 90 s. & 6 & 60 \\ \hline
+\textbf{Tổng} & & \textbf{564} & \textbf{5.640} \\ \hline
+\end{tabular}
+\caption{Các kịch bản mô phỏng (10 seed cho mỗi bộ tham số)}
+\end{table}
+
+Kết quả được tổng hợp theo trung bình và độ lệch chuẩn mẫu (SD) giữa 10 seed. Do mọi kịch bản dùng chung 10 seed, các điểm trên cùng một đường không độc lập hoàn toàn với nhau: cả đường có thể cùng lệch nhẹ về một phía.
+
+\sublead{Cách tính chỉ tiêu}
+
+Chương trình dùng hai cách chọn khung. Các chỉ tiêu trên kênh ($S$, tỷ lệ va chạm, tải thử phát, chỉ số Jain) tính theo \textit{lượt phát bắt đầu} trong cửa sổ đo $T$. Các chỉ tiêu theo gói (độ trễ, tỷ lệ mất) chỉ tính \textit{gói sinh ra} trong cửa sổ đó.
+
+Với các gói sinh trong cửa sổ đo, gọi $N_{\mathrm{gen}}$ là số gói sinh, $N_{\mathrm{succ}}$ là số gói thành công, $N_{\mathrm{blk}}$ là số gói mất do tràn hàng đợi, $N_{\mathrm{drop}}$ là số gói bị hủy do hết lượt thử và $Q_{\mathrm{rem}}$ là số gói còn trong hệ thống khi kết thúc. Ta có
+\begin{equation}
+N_{\mathrm{gen}} = N_{\mathrm{succ}} + N_{\mathrm{blk}} + N_{\mathrm{drop}} + Q_{\mathrm{rem}}.
+\end{equation}
+Với các lượt phát bắt đầu trong cửa sổ đo, gọi $N_{\mathrm{tx}}$ là tổng số lượt, $N_{\mathrm{ok}}$ là số lượt thành công và $N_{\mathrm{coll}}$ là số lượt va chạm. $D_{\mathrm{sum}}$ là tổng độ trễ của $N_{\mathrm{succ}}$ gói, $N_{\mathrm{retx}}$ là số lần trạm quyết định phát lại trong cửa sổ đo.
+\begin{align}
+S &= N_{\mathrm{ok}} T_f / T, \qquad R_{\mathrm{bps}} = N_{\mathrm{ok}} L_f / T. \\
+P_{\mathrm{coll}} &= N_{\mathrm{coll}} / N_{\mathrm{tx}}, \qquad D_{\mathrm{mean}} = D_{\mathrm{sum}} / N_{\mathrm{succ}}. \\
+P_{\mathrm{loss}} &= \frac{N_{\mathrm{blk}} + N_{\mathrm{drop}}}{N_{\mathrm{succ}} + N_{\mathrm{blk}} + N_{\mathrm{drop}}}. \\
+P_{\mathrm{retx}} &= N_{\mathrm{retx}} / N_{\mathrm{tx}}, \qquad G_{\mathrm{attempt}} = N_{\mathrm{tx}} T_f / T.
+\end{align}
+Khi quá tải, $N_{\mathrm{ok}}$ có thể lớn hơn $N_{\mathrm{succ}}$ vì trạm còn phát những gói sinh trong thời gian khởi động. Một va chạm vật lý thường làm hỏng ít nhất hai lượt phát, và mỗi lượt được đếm riêng trong $N_{\mathrm{coll}}$. Trễ tính từ lúc sinh gói đến lúc phát xong khung thành công, giống nhau ở cả ba giao thức. Gói còn tồn cuối cửa sổ chưa tính là mất.
+
+% ============================================================
+% SECTION 4: ĐÁNH GIÁ VÀ THỬ NGHIỆM
+% ============================================================
+\clearpage
+\section{ĐÁNH GIÁ VÀ THỬ NGHIỆM}
+
+\subsection{Kết quả hoạt động của hệ thống}
+
+\subsubsection{So sánh ba giao thức theo tải gói mới}
+
+Ba kịch bản \texttt{*\_Main} dùng $N = 80$ trạm, bus 1 km, hàng đợi 10 khung mỗi trạm và tối đa 16 lần phát cho mỗi khung. Trần BEB bằng 10 với CSMA/CD và bằng 4 với hai giao thức ALOHA. Mỗi mức tải chạy 10 seed, đo trong 5 s. Ba giao thức nhận cùng các gói đến và dùng chung lưới 24 mức $G$. Các bảng dưới đây trích 9 mức đại diện.
+
+Mỗi ô số liệu ghi trung bình $\pm$ độ lệch chuẩn mẫu (SD) giữa các seed. Trên các đồ thị đường của Chương 4, dải màu nhạt là $\pm$ SD (Hình 4.1.6.1 dùng thanh dọc). Đường nối đi qua mọi mức tải đã chạy, nhưng chỉ một số điểm có ký hiệu để dễ nhìn. Trừ Hình 4.1.1.1, trục $G$ của các đồ thị theo tải dùng thang logarit để tách rõ vùng tải nhẹ.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.4cm}|C{3.6cm}|C{3.6cm}|C{3.6cm}|}
+\hline
+\textbf{$G$} & \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} & \textbf{CSMA/CD} \\ \hline
+0,05 & 0,0500 $\pm$ 0,0024 & 0,0501 $\pm$ 0,0024 & 0,0501 $\pm$ 0,0024 \\ \hline
+0,125 & 0,1177 $\pm$ 0,0077 & 0,1249 $\pm$ 0,0043 & 0,1249 $\pm$ 0,0043 \\ \hline
+0,20 & 0,0075 $\pm$ 0,0025 & 0,2004 $\pm$ 0,0052 & 0,2005 $\pm$ 0,0051 \\ \hline
+0,25 & 0,0017 $\pm$ 0,0006 & 0,2494 $\pm$ 0,0074 & 0,2517 $\pm$ 0,0050 \\ \hline
+0,32 & 0,0002 $\pm$ 0,0002 & 0,0348 $\pm$ 0,0165 & 0,3229 $\pm$ 0,0046 \\ \hline
+0,60 & 0,0000 $\pm$ 0,0000 & 0,0005 $\pm$ 0,0002 & 0,5981 $\pm$ 0,0103 \\ \hline
+0,90 & 0,0000 $\pm$ 0,0000 & 0,0000 $\pm$ 0,0001 & 0,8751 $\pm$ 0,0048 \\ \hline
+1,50 & 0,0000 $\pm$ 0,0000 & 0,0001 $\pm$ 0,0001 & 0,9423 $\pm$ 0,0007 \\ \hline
+5,00 & 0,0000 $\pm$ 0,0000 & 0,0000 $\pm$ 0,0001 & 0,9475 $\pm$ 0,0003 \\ \hline
+\end{tabular}
+\caption{Thông lượng chuẩn hóa $S$ của ba giao thức}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics{assets/fig_4_1_1_1.pdf}
+\caption{Thông lượng của ba giao thức theo tải gói mới}
+\end{figure}
+
+Đến $G = 0,10$, cả ba giao thức đều đạt thông lượng bám sát tải gói mới. Pure ALOHA đạt đỉnh $S = 0,1177$ tại $G = 0,125$ rồi sụp xuống $0,0075$ tại $G = 0,20$. Slotted ALOHA chịu tải gấp khoảng hai lần: đỉnh $S = 0,2494$ tại $G = 0,25$, sau đó còn $0,0348$ tại $G = 0,32$ và gần bằng 0 từ $G = 0,60$.
+
+CSMA/CD tiếp tục bám sát tải đến khoảng $G = 0,80$ ($S = 0,7977$), đạt $0,9423$ tại $G = 1,50$ và giữ $0,9475$ tại $G = 5,00$. Với IFG $9,6\text{ }\mu\text{s}$, mức tối đa khi không có va chạm là $1/(1 + 0,0096) \approx 0,990$.
+
+Slotted ALOHA dao động mạnh ở vùng chuyển tiếp: tại $G = 0,28$, $S = 0,2268 \pm 0,0542$. Một số lượt chạy vẫn hoạt động bình thường, số khác đã sụp trong cửa sổ đo.
+
+\sublead{Va chạm và độ trễ của khung thành công}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.4cm}|C{3.6cm}|C{3.6cm}|C{3.6cm}|}
+\hline
+\textbf{$G$} & \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} & \textbf{CSMA/CD} \\ \hline
+0,05 & 22,79 $\pm$ 8,30 & 8,42 $\pm$ 3,33 & 0,39 $\pm$ 0,75 \\ \hline
+0,125 & 68,17 $\pm$ 10,59 & 22,09 $\pm$ 3,70 & 2,58 $\pm$ 1,27 \\ \hline
+0,20 & 99,74 $\pm$ 0,09 & 36,82 $\pm$ 3,23 & 6,93 $\pm$ 1,19 \\ \hline
+0,25 & 99,94 $\pm$ 0,02 & 54,56 $\pm$ 9,11 & 10,17 $\pm$ 1,84 \\ \hline
+0,32 & 99,98 $\pm$ 0,01 & 99,25 $\pm$ 0,41 & 16,31 $\pm$ 1,96 \\ \hline
+0,60 & 99,98 $\pm$ 0,00 & 99,97 $\pm$ 0,01 & 46,74 $\pm$ 2,08 \\ \hline
+0,90 & 99,98 $\pm$ 0,00 & 99,98 $\pm$ 0,00 & 75,77 $\pm$ 1,21 \\ \hline
+1,50 & 99,98 $\pm$ 0,01 & 99,98 $\pm$ 0,01 & 88,97 $\pm$ 0,06 \\ \hline
+5,00 & 99,98 $\pm$ 0,01 & 99,98 $\pm$ 0,01 & 89,48 $\pm$ 0,04 \\ \hline
+\end{tabular}
+\caption{Tỷ lệ lượt phát va chạm (\%) của ba giao thức}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.4cm}|C{3.6cm}|C{3.6cm}|C{3.6cm}|}
+\hline
+\textbf{$G$} & \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} & \textbf{CSMA/CD} \\ \hline
+0,05 & 2,03 $\pm$ 0,57 & 1,70 $\pm$ 0,12 & 1,03 $\pm$ 0,01 \\ \hline
+0,125 & 9,22 $\pm$ 2,30 & 2,27 $\pm$ 0,22 & 1,08 $\pm$ 0,01 \\ \hline
+0,20 & 64,04 $\pm$ 11,41 & 3,48 $\pm$ 0,36 & 1,13 $\pm$ 0,01 \\ \hline
+0,25 & 75,33 $\pm$ 23,67$^{\dagger}$ & 6,75 $\pm$ 2,22 & 1,17 $\pm$ 0,02 \\ \hline
+0,32 & --- & 86,91 $\pm$ 17,94 & 1,25 $\pm$ 0,02 \\ \hline
+0,60 & --- & 297,68 $\pm$ 144,35$^{\dagger}$ & 2,15 $\pm$ 0,15 \\ \hline
+0,90 & --- & --- & 23,44 $\pm$ 3,53 \\ \hline
+1,50 & --- & --- & 319,16 $\pm$ 5,94 \\ \hline
+5,00 & --- & --- & 555,81 $\pm$ 5,45 \\ \hline
+\end{tabular}
+\caption{Độ trễ của khung thành công (ms) của ba giao thức}
+\end{table}
+
+{\small $^{\dagger}$ Giá trị dựa trên dưới 100 khung thành công trong cả 10 seed (83 khung với Pure ALOHA tại $G = 0,25$, 24 khung với Slotted ALOHA tại $G = 0,60$), chỉ để tham khảo và không được vẽ trên Hình 4.1.1.2(b). Dấu ``---'' là các mức có dưới 10 khung thành công.\par}
+
+\begin{figure}[H]
+\centering
+\includegraphics{assets/fig_4_1_1_2.pdf}
+\caption{Va chạm và trễ của ba giao thức theo tải gói mới}
+\end{figure}
+
+Tại $G = 0,32$, Pure và Slotted ALOHA đã bão hòa va chạm ($99,98\%$ và $99,25\%$), trong khi CSMA/CD ở mức $16,31\%$ với độ trễ trung bình $1,25\text{ ms}$. Ở tải lớn, tỷ lệ va chạm của CSMA/CD cũng rất cao, tới $89,48\%$ tại $G = 5,00$, nhưng thông lượng vẫn trên $0,94$. Lý do là mỗi va chạm chỉ làm mất vài chục micro giây kênh, còn một va chạm ALOHA làm hỏng cả khung 1 ms.
+
+Độ trễ của CSMA/CD tăng nhanh khi tải gần dung lượng kênh: từ $2,15\text{ ms}$ tại $G = 0,60$ lên $23,44\text{ ms}$ tại $G = 0,90$ và $555,81\text{ ms}$ tại $G = 5,00$. Độ trễ chỉ tính các khung đã đến đích, trong khi $82,71\%$ số gói bị mất tại $G = 5,00$. Vì vậy, độ trễ khi quá tải phải được đọc cùng tỷ lệ mất gói.
+
+\sublead{Số lượt truyền lại và tỷ lệ mất gói}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.4cm}|C{3.6cm}|C{3.6cm}|C{3.6cm}|}
+\hline
+\textbf{$G$} & \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} & \textbf{CSMA/CD} \\ \hline
+0,05 & 77,8 $\pm$ 38,0 & 23,4 $\pm$ 10,7 & 1,0 $\pm$ 1,9 \\ \hline
+0,125 & 1.411,5 $\pm$ 611,1 & 179,2 $\pm$ 39,8 & 16,6 $\pm$ 8,4 \\ \hline
+0,20 & 14.706,9 $\pm$ 488,6 & 588,6 $\pm$ 85,1 & 74,9 $\pm$ 14,7 \\ \hline
+0,25 & 18.842,7 $\pm$ 360,2 & 1.607,8 $\pm$ 689,8 & 143,1 $\pm$ 29,1 \\ \hline
+0,32 & 24.243,3 $\pm$ 352,7 & 22.661,3 $\pm$ 1.086,3 & 315,9 $\pm$ 47,3 \\ \hline
+0,60 & 43.962,6 $\pm$ 504,7 & 43.724,2 $\pm$ 523,1 & 2.635,6 $\pm$ 257,2 \\ \hline
+0,90 & 52.998,0 $\pm$ 229,6 & 52.137,6 $\pm$ 194,0 & 13.600,0 $\pm$ 946,9 \\ \hline
+1,50 & 53.715,3 $\pm$ 118,2 & 52.794,0 $\pm$ 111,0 & 36.373,8 $\pm$ 228,8 \\ \hline
+5,00 & 53.707,5 $\pm$ 135,3 & 52.771,1 $\pm$ 131,6 & 38.495,6 $\pm$ 174,1 \\ \hline
+\end{tabular}
+\caption{Số lượt truyền lại trong 5 s của ba giao thức}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.4cm}|C{3.6cm}|C{3.6cm}|C{3.6cm}|}
+\hline
+\textbf{$G$} & \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} & \textbf{CSMA/CD} \\ \hline
+0,05 & 0,00 $\pm$ 0,00 & 0,00 $\pm$ 0,00 & 0,00 $\pm$ 0,00 \\ \hline
+0,125 & 4,90 $\pm$ 5,21 & 0,00 $\pm$ 0,00 & 0,00 $\pm$ 0,00 \\ \hline
+0,20 & 96,18 $\pm$ 1,36 & 0,00 $\pm$ 0,00 & 0,00 $\pm$ 0,00 \\ \hline
+0,25 & 99,32 $\pm$ 0,23 & 0,95 $\pm$ 1,91 & 0,00 $\pm$ 0,00 \\ \hline
+0,32 & 99,94 $\pm$ 0,06 & 89,11 $\pm$ 5,03 & 0,00 $\pm$ 0,00 \\ \hline
+0,60 & 100,00 $\pm$ 0,00 & 99,91 $\pm$ 0,03 & 0,00 $\pm$ 0,00 \\ \hline
+0,90 & 100,00 $\pm$ 0,00 & 100,00 $\pm$ 0,01 & 2,86 $\pm$ 0,70 \\ \hline
+1,50 & 100,00 $\pm$ 0,00 & 100,00 $\pm$ 0,01 & 36,18 $\pm$ 0,57 \\ \hline
+5,00 & 100,00 $\pm$ 0,00 & 100,00 $\pm$ 0,00 & 82,71 $\pm$ 0,10 \\ \hline
+\end{tabular}
+\caption{Tỷ lệ mất gói trong cửa sổ đo (\%) của ba giao thức}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics{assets/fig_4_1_1_3.pdf}
+\caption{Truyền lại và mất gói của ba giao thức theo tải gói mới}
+\end{figure}
+
+Tại $G = 0,60$, Pure và Slotted ALOHA truyền lại khoảng 44.000 lượt trong 5 s mà vẫn mất gần như toàn bộ gói. CSMA/CD chỉ truyền lại 2.635,6 lượt và gần như không mất gói.
+
+Khi quá tải, số lượt truyền lại của cả ba giao thức đều bão hòa. Tại $G = 5,00$, CSMA/CD truyền lại 38.495,6 lượt, thấp hơn 53.707,5 lượt của Pure ALOHA và 52.771,1 lượt của Slotted ALOHA. Lượt va chạm của CSMA/CD kết thúc sớm, còn mỗi lượt của ALOHA luôn chiếm trọn 1 ms. Hai số lượt gần nhau vì thế ứng với phần kênh bị lãng phí rất khác nhau.
+
+\sublead{Thông lượng bit, tải thử phát và tỷ phần truyền lại}
+
+Từ (3.4), thông lượng tính bằng Mbps bằng $10S$. Theo (3.7), tải thử phát và tỷ phần truyền lại cùng dựa trên số lượt bắt đầu phát trong cửa sổ đo.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.4cm}|C{3.6cm}|C{3.6cm}|C{3.6cm}|}
+\hline
+\textbf{$G$} & \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} & \textbf{CSMA/CD} \\ \hline
+0,05 & 0,500 $\pm$ 0,024 & 0,501 $\pm$ 0,024 & 0,501 $\pm$ 0,024 \\ \hline
+0,125 & 1,177 $\pm$ 0,077 & 1,249 $\pm$ 0,043 & 1,249 $\pm$ 0,043 \\ \hline
+0,20 & 0,075 $\pm$ 0,025 & 2,004 $\pm$ 0,052 & 2,005 $\pm$ 0,051 \\ \hline
+0,25 & 0,017 $\pm$ 0,006 & 2,494 $\pm$ 0,074 & 2,517 $\pm$ 0,050 \\ \hline
+0,32 & 0,002 $\pm$ 0,002 & 0,348 $\pm$ 0,165 & 3,229 $\pm$ 0,046 \\ \hline
+0,60 & 0,000 $\pm$ 0,000 & 0,005 $\pm$ 0,002 & 5,981 $\pm$ 0,103 \\ \hline
+0,90 & 0,000 $\pm$ 0,000 & 0,000 $\pm$ 0,001 & 8,751 $\pm$ 0,048 \\ \hline
+1,50 & 0,000 $\pm$ 0,000 & 0,001 $\pm$ 0,001 & 9,423 $\pm$ 0,007 \\ \hline
+5,00 & 0,000 $\pm$ 0,000 & 0,000 $\pm$ 0,001 & 9,475 $\pm$ 0,003 \\ \hline
+\end{tabular}
+\caption{Thông lượng theo bit (Mbps) của ba giao thức}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.4cm}|C{3.6cm}|C{3.6cm}|C{3.6cm}|}
+\hline
+\textbf{$G$} & \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} & \textbf{CSMA/CD} \\ \hline
+0,05 & 0,0656 $\pm$ 0,0086 & 0,0548 $\pm$ 0,0034 & 0,0503 $\pm$ 0,0024 \\ \hline
+0,125 & 0,4065 $\pm$ 0,1233 & 0,1607 $\pm$ 0,0103 & 0,1282 $\pm$ 0,0046 \\ \hline
+0,20 & 3,1410 $\pm$ 0,1024 & 0,3182 $\pm$ 0,0198 & 0,2156 $\pm$ 0,0069 \\ \hline
+0,25 & 4,0206 $\pm$ 0,0766 & 0,5734 $\pm$ 0,1379 & 0,2804 $\pm$ 0,0081 \\ \hline
+0,32 & 5,1719 $\pm$ 0,0754 & 4,8534 $\pm$ 0,2191 & 0,3861 $\pm$ 0,0120 \\ \hline
+0,60 & 9,3789 $\pm$ 0,1076 & 9,3284 $\pm$ 0,1113 & 1,1253 $\pm$ 0,0609 \\ \hline
+0,90 & 11,3056 $\pm$ 0,0495 & 11,1222 $\pm$ 0,0412 & 3,6215 $\pm$ 0,2001 \\ \hline
+1,50 & 11,4593 $\pm$ 0,0247 & 11,2631 $\pm$ 0,0232 & 8,5418 $\pm$ 0,0498 \\ \hline
+5,00 & 11,4585 $\pm$ 0,0293 & 11,2576 $\pm$ 0,0271 & 9,0123 $\pm$ 0,0365 \\ \hline
+\end{tabular}
+\caption{Tải thử phát thực đo $G_{\mathrm{attempt}}$ của ba giao thức}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.4cm}|C{3.6cm}|C{3.6cm}|C{3.6cm}|}
+\hline
+\textbf{$G$} & \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} & \textbf{CSMA/CD} \\ \hline
+0,05 & 22,79 $\pm$ 8,30 & 8,42 $\pm$ 3,33 & 0,39 $\pm$ 0,75 \\ \hline
+0,125 & 66,93 $\pm$ 9,45 & 22,12 $\pm$ 3,66 & 2,58 $\pm$ 1,27 \\ \hline
+0,20 & 93,64 $\pm$ 0,07 & 36,83 $\pm$ 3,25 & 6,93 $\pm$ 1,19 \\ \hline
+0,25 & 93,73 $\pm$ 0,03 & 54,26 $\pm$ 8,61 & 10,17 $\pm$ 1,84 \\ \hline
+0,32 & 93,75 $\pm$ 0,02 & 93,37 $\pm$ 0,30 & 16,31 $\pm$ 1,96 \\ \hline
+0,60 & 93,75 $\pm$ 0,01 & 93,74 $\pm$ 0,01 & 46,74 $\pm$ 2,08 \\ \hline
+0,90 & 93,76 $\pm$ 0,01 & 93,75 $\pm$ 0,01 & 75,05 $\pm$ 1,07 \\ \hline
+1,50 & 93,75 $\pm$ 0,01 & 93,75 $\pm$ 0,01 & 85,17 $\pm$ 0,05 \\ \hline
+5,00 & 93,74 $\pm$ 0,01 & 93,75 $\pm$ 0,01 & 85,43 $\pm$ 0,05 \\ \hline
+\end{tabular}
+\caption{Tỷ phần truyền lại trong tổng số lượt bắt đầu phát (\%) của ba giao thức}
+\end{table}
+
+Tại $G = 5,00$, tỷ phần truyền lại của hai giao thức ALOHA xấp xỉ $15/16 = 93,75\%$, tức hầu hết khung dùng hết 16 lần phát. Với CSMA/CD, tỷ phần này là $85,43\%$. $G_{\mathrm{attempt}}$ quy đổi mỗi lượt thử theo thời gian của cả khung, kể cả khi lượt đó bị ngắt sớm. Vì vậy, đại lượng này có thể lớn hơn 1.
+
+% ============================================================
+% 4.1.2 Phân tích tải thử phát và tổn thất khi quá tải
+% ============================================================
+\subsubsection{Phân tích tải thử phát và tổn thất khi quá tải}
+
+\sublead{Vì sao ALOHA sụp khi tải tăng?}
+
+Tại $G = 5,00$, mỗi lượt chạy Pure ALOHA có trung bình 57.292,3 lượt bắt đầu phát trong 5 s, nên
+\[
+G_{\mathrm{attempt}} = \frac{57\,292,3 \times 0,001}{5} \approx 11,4585.
+\]
+Thay $x = 11,4585$ vào (2.1) cho $S$ cỡ $10^{-9}$. Trong mô phỏng cũng không có khung nào thành công ở mức tải này.
+
+Với trần 4, cửa sổ lùi rộng nhất chỉ là 16 khung, trong khi có tới 80 trạm. Khi mọi trạm đều có khung chờ, dù tất cả đã lùi ở cửa sổ rộng nhất, trung bình vẫn có nhiều trạm phát trong cùng một thời gian khung. Va chạm sinh thêm lượt phát lại, lượt phát lại lại gây va chạm, và mạng không tự thoát khỏi trạng thái này. Ở $G = 0,25$, Pure ALOHA đã có $G_{\mathrm{attempt}} = 4,02$, trong khi Slotted ALOHA mới ở mức $0,57$.
+
+\sublead{Vì sao thông lượng cao vẫn đi kèm mất gói?}
+
+Tại $G = 5,00$, thông lượng CSMA/CD đạt $9,475\text{ Mbps}$. Tải gói mới danh định tương ứng 50 Mbps trên đường truyền 10 Mbps. Ngay cả khi dùng hết dung lượng, trong dài hạn hệ thống có bộ đệm hữu hạn chỉ có thể phục vụ tối đa một phần năm lượng đến. Cận dưới của tỷ lệ mất theo dung lượng là $1 - 1/G = 80\%$.
+
+Tỷ lệ mất trong Bảng 4.1.1.5 chỉ tính các gói sinh trong cửa sổ đo. Từ (3.3) và (3.6) ta có
+\begin{equation}
+P_{\mathrm{loss}} = 1 - \frac{N_{\mathrm{succ}}}{N_{\mathrm{gen}} - Q_{\mathrm{rem}}}.
+\end{equation}
+Với \texttt{CsmaCd\_Main} tại $G = 5,00$, khi kết thúc còn trung bình 822,2 gói trong hệ thống, nên $P_{\mathrm{loss}} = 1 - 4.189,9/(25.053,6 - 822,2) = 82,71\%$. Giá trị này cao hơn $1 - S/G = 81,05\%$ vì trong 4.737,6 khung thành công dùng để tính $S$ có khoảng 548 gói sinh từ thời gian khởi động.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|L{2.8cm}|C{2.0cm}|C{2.0cm}|C{1.9cm}|C{2.2cm}|C{1.8cm}|}
+\hline
+\textbf{Giao thức} & \textbf{Sinh mới} & \textbf{Chặn} & \textbf{Hết lượt} & \textbf{Thành công} & \textbf{Mất} \\ \hline
+Pure ALOHA & 25.053,6 & 21.472,1 & 2.713,3 & 0,0 & 100,00\% \\ \hline
+Slotted ALOHA & 25.053,6 & 21.536,0 & 2.648,4 & 0,1 & 100,00\% \\ \hline
+CSMA/CD & 25.053,6 & 18.488,5 & 1.553,0 & 4.189,9 & 82,71\% \\ \hline
+\end{tabular}
+\caption{Số khung sinh trong cửa sổ đo 5 s và tỷ lệ mất ở $G = 5,00$ (trung bình)}
+\end{table}
+
+Hàng đợi đầy là nguyên nhân chính gây mất gói ở cả ba giao thức khi quá tải nặng, chiếm khoảng $92\%$ số gói mất của CSMA/CD và $89\%$ của ALOHA. Phần còn lại là khung bị hủy do hết 16 lần phát. Với CSMA/CD, tỷ lệ giữa hai nguyên nhân phụ thuộc mạnh vào trần BEB, như mục 4.1.5 cho thấy.
+
+% ============================================================
+% 4.1.3 Ảnh hưởng của số trạm
+% ============================================================
+\subsubsection{Ảnh hưởng của số trạm}
+
+Ba kịch bản \texttt{*\_CompareN} với $N \in \{5; 10; 20; 40\}$, cùng đường $N = 80$ của \texttt{*\_Main}, giữ nguyên tải tổng $G$, bus 1 km và trần BEB của từng giao thức. Mỗi trạm có hàng đợi riêng chứa 10 khung chờ.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|C{3.1cm}|C{2.60cm}|C{2.95cm}|C{2.90cm}|C{3.35cm}|}
+\hline
+\textbf{Tải và số trạm} & \textbf{Thông lượng $S$} & \textbf{Va chạm} & \textbf{Trễ (ms)} & \textbf{Phát lại (mất gói)} \\ \hline
+G = 0,40, N = 5 & 0,4025 $\pm$ 0,0034 & 22,06\% $\pm$ 2,39\% & 1,39 $\pm$ 0,03 & 572 (0,00\%) \\ \hline
+G = 0,40, N = 10 & 0,4024 $\pm$ 0,0034 & 24,06\% $\pm$ 1,71\% & 1,39 $\pm$ 0,03 & 639 (0,00\%) \\ \hline
+G = 0,40, N = 20 & 0,4027 $\pm$ 0,0036 & 24,51\% $\pm$ 1,63\% & 1,38 $\pm$ 0,02 & 655 (0,00\%) \\ \hline
+G = 0,40, N = 40 & 0,4021 $\pm$ 0,0047 & 24,03\% $\pm$ 2,31\% & 1,37 $\pm$ 0,04 & 639 (0,00\%) \\ \hline
+G = 0,40, N = 80 & 0,4020 $\pm$ 0,0045 & 24,66\% $\pm$ 1,70\% & 1,37 $\pm$ 0,03 & 659 (0,00\%) \\ \hline
+G = 0,95, N = 5 & 0,8162 $\pm$ 0,0079 & 61,15\% $\pm$ 0,64\% & 19,71 $\pm$ 1,12 & 6.424 (14,36\%) \\ \hline
+G = 0,95, N = 10 & 0,8440 $\pm$ 0,0055 & 67,05\% $\pm$ 0,46\% & 33,13 $\pm$ 2,10 & 8.570 (11,46\%) \\ \hline
+G = 0,95, N = 20 & 0,8773 $\pm$ 0,0061 & 72,82\% $\pm$ 0,33\% & 54,70 $\pm$ 3,25 & 11.659 (7,80\%) \\ \hline
+G = 0,95, N = 40 & 0,8937 $\pm$ 0,0040 & 77,94\% $\pm$ 0,60\% & 60,24 $\pm$ 5,61 & 15.570 (5,79\%) \\ \hline
+G = 0,95, N = 80 & 0,8938 $\pm$ 0,0038 & 79,61\% $\pm$ 0,81\% & 37,34 $\pm$ 4,18 & 17.198 (5,91\%) \\ \hline
+G = 5,00, N = 5 & 0,9707 $\pm$ 0,0029 & 39,99\% $\pm$ 0,52\% & 45,42 $\pm$ 0,36 & 3.142 (80,77\%) \\ \hline
+G = 5,00, N = 10 & 0,9357 $\pm$ 0,0029 & 63,15\% $\pm$ 0,35\% & 94,47 $\pm$ 0,99 & 7.865 (81,61\%) \\ \hline
+G = 5,00, N = 20 & 0,9380 $\pm$ 0,0019 & 74,39\% $\pm$ 0,20\% & 178,43 $\pm$ 1,46 & 13.259 (81,84\%) \\ \hline
+G = 5,00, N = 40 & 0,9448 $\pm$ 0,0006 & 82,81\% $\pm$ 0,10\% & 322,59 $\pm$ 1,51 & 21.912 (82,11\%) \\ \hline
+G = 5,00, N = 80 & 0,9475 $\pm$ 0,0003 & 89,48\% $\pm$ 0,04\% & 555,81 $\pm$ 5,45 & 38.496 (82,71\%) \\ \hline
+\end{tabular}
+\caption{Hiệu năng CSMA/CD theo số trạm khi tỷ số trễ bằng 0,005 (cửa sổ 5 s)}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics{assets/fig_4_1_3_1.pdf}
+\caption{Thông lượng, va chạm, độ trễ và số lượt phát lại của CSMA/CD theo số trạm}
+\end{figure}
+
+Tại $G = 0,40$, thông lượng của CSMA/CD gần như không phụ thuộc vào số trạm. Tại $G = 0,95$, tăng từ 5 lên 80 trạm làm $S$ tăng từ $0,8162$ lên $0,8938$ dù tỷ lệ va chạm cũng tăng từ $61,15\%$ lên $79,61\%$ và số lượt phát lại tăng gần 2,7 lần. Cùng lúc, tỷ lệ mất gói giảm từ $14,36\%$ xuống $5,91\%$. Mỗi trạm có 10 chỗ chờ nên tổng bộ đệm tăng từ 50 lên 800 khung; với 5 trạm, gần như toàn bộ gói mất là do hàng đợi đầy. Cần giữ cố định tổng bộ đệm trong một thí nghiệm riêng để tách ảnh hưởng của hai yếu tố này.
+
+Tại $G = 5,00$, thông lượng nằm trong khoảng $0,9357$ đến $0,9707$ và cao nhất ở mạng 5 trạm. Tỷ lệ va chạm của mạng này giảm từ $61,15\%$ tại $G = 0,95$ xuống $39,99\%$. Một cách giải thích là trạm vừa thành công bắt đầu khung mới với \texttt{retryCount} bằng 0, còn các trạm vừa va chạm có thể đang lùi rất lâu do trần 10. Trạm đó vì vậy có thể phát liên tiếp nhiều khung mà ít bị tranh chấp. Nhóm chưa đo riêng độ dài các chuỗi phát này. Độ trễ trung bình tăng từ $45,42$ lên $555,81\text{ ms}$ khi số trạm tăng từ 5 lên 80.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{1.6cm}|C{1.95cm}|C{1.95cm}|C{1.95cm}|C{1.95cm}|C{1.95cm}|C{1.95cm}|}
+\hline
+\textbf{Số trạm} & \multicolumn{3}{c|}{\textbf{Pure ALOHA}} & \multicolumn{3}{c|}{\textbf{Slotted ALOHA}} \\ \cline{2-7}
+ & $G = 0,20$ & $G = 0,60$ & $G = 5,00$ & $G = 0,20$ & $G = 0,60$ & $G = 5,00$ \\ \hline
+5 & 0,1991 & 0,2465 & 0,2530 & 0,2003 & 0,4247 & 0,4325 \\ \hline
+10 & 0,0925 & 0,0902 & 0,0919 & 0,2004 & 0,2841 & 0,2830 \\ \hline
+20 & 0,0107 & 0,0083 & 0,0079 & 0,2004 & 0,1269 & 0,1290 \\ \hline
+40 & 0,0071 & 0,0000 & 0,0001 & 0,2005 & 0,0138 & 0,0140 \\ \hline
+80 & 0,0075 & 0,0000 & 0,0000 & 0,2004 & 0,0005 & 0,0000 \\ \hline
+\end{tabular}
+\caption{Thông lượng $S$ của hai giao thức ALOHA theo số trạm (trung bình 10 seed)}
+\end{table}
+
+Hai giao thức ALOHA phụ thuộc mạnh vào số trạm. Tại $G = 5,00$, Pure ALOHA đạt $0,2530$ với 5 trạm nhưng gần bằng 0 từ 40 trạm. Slotted ALOHA giảm từ $0,4325$ với 5 trạm xuống $0,0140$ với 40 trạm và gần bằng 0 với 80 trạm. Khi số trạm nhỏ hơn cửa sổ 16 khe, BEB còn đủ sức giãn các lượt phát. Khi số trạm lớn hơn nhiều, cửa sổ này không đủ.
+
+Với 5 trạm, cả hai giao thức còn vượt cực đại lý thuyết ($0,1839$ và $0,3679$). Công thức lý thuyết giả định rất nhiều trạm phát độc lập. Ở đây, một trạm vừa thành công được phát tiếp ngay khung kế tiếp trong lúc các trạm khác đang lùi, nên có thể giữ kênh nhiều khung liên tiếp. Đây là cách giải thích từ quy tắc mô hình; nhóm chưa kiểm chứng bằng số đo riêng.
+
+% ============================================================
+% 4.1.4 Ảnh hưởng của trễ lan truyền
+% ============================================================
+\subsubsection{Ảnh hưởng của trễ lan truyền}
+
+Trong \texttt{CsmaCd\_CompareA}, 80 trạm dùng khung dài 1 ms và $a \in \{0,05; 0,15; 0,25; 0,40\}$. Đường $a = 0,005$ lấy từ \texttt{CsmaCd\_Main}. Trễ một chiều cực đại tăng từ $5\text{ }\mu\text{s}$ lên $400\text{ }\mu\text{s}$, tương ứng bus dài từ 1 km lên 80 km. Các bus dài chỉ dùng để khảo sát $a$, không mô tả một mạng Ethernet thực tế.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|C{3.1cm}|C{2.60cm}|C{2.95cm}|C{2.90cm}|C{3.35cm}|}
+\hline
+\textbf{Tải và tỷ số trễ} & \textbf{Thông lượng $S$} & \textbf{Va chạm} & \textbf{Trễ (ms)} & \textbf{Phát lại (mất gói)} \\ \hline
+G = 0,40, a = 0,005 & 0,4020 $\pm$ 0,0045 & 24,66\% $\pm$ 1,70\% & 1,37 $\pm$ 0,03 & 659 (0,00\%) \\ \hline
+G = 0,40, a = 0,05 & 0,4020 $\pm$ 0,0045 & 27,40\% $\pm$ 1,35\% & 1,46 $\pm$ 0,04 & 760 (0,00\%) \\ \hline
+G = 0,40, a = 0,15 & 0,4020 $\pm$ 0,0044 & 31,88\% $\pm$ 1,60\% & 1,78 $\pm$ 0,12 & 943 (0,00\%) \\ \hline
+G = 0,40, a = 0,25 & 0,4021 $\pm$ 0,0046 & 36,58\% $\pm$ 2,08\% & 2,37 $\pm$ 0,24 & 1.164 (0,00\%) \\ \hline
+G = 0,40, a = 0,40 & 0,4023 $\pm$ 0,0045 & 44,39\% $\pm$ 2,32\% & 6,14 $\pm$ 3,67 & 1.612 (0,00\%) \\ \hline
+G = 0,95, a = 0,005 & 0,8938 $\pm$ 0,0038 & 79,61\% $\pm$ 0,81\% & 37,34 $\pm$ 4,18 & 17.198 (5,91\%) \\ \hline
+G = 0,95, a = 0,05 & 0,8365 $\pm$ 0,0031 & 82,24\% $\pm$ 0,28\% & 177,74 $\pm$ 12,32 & 19.040 (9,71\%) \\ \hline
+G = 0,95, a = 0,15 & 0,7122 $\pm$ 0,0016 & 77,39\% $\pm$ 0,38\% & 404,93 $\pm$ 18,10 & 12.105 (23,00\%) \\ \hline
+G = 0,95, a = 0,25 & 0,6350 $\pm$ 0,0049 & 75,20\% $\pm$ 0,38\% & 463,66 $\pm$ 21,78 & 9.595 (32,83\%) \\ \hline
+G = 0,95, a = 0,40 & 0,5633 $\pm$ 0,0057 & 72,64\% $\pm$ 0,51\% & 477,15 $\pm$ 33,02 & 7.464 (42,48\%) \\ \hline
+G = 5,00, a = 0,005 & 0,9475 $\pm$ 0,0003 & 89,48\% $\pm$ 0,04\% & 555,81 $\pm$ 5,45 & 38.496 (82,71\%) \\ \hline
+G = 5,00, a = 0,05 & 0,8603 $\pm$ 0,0016 & 86,05\% $\pm$ 0,07\% & 699,89 $\pm$ 7,64 & 25.759 (84,92\%) \\ \hline
+G = 5,00, a = 0,15 & 0,7246 $\pm$ 0,0037 & 79,49\% $\pm$ 0,23\% & 812,66 $\pm$ 29,95 & 13.870 (88,11\%) \\ \hline
+G = 5,00, a = 0,25 & 0,6577 $\pm$ 0,0052 & 76,16\% $\pm$ 0,31\% & 741,46 $\pm$ 44,31 & 10.427 (89,59\%) \\ \hline
+G = 5,00, a = 0,40 & 0,5900 $\pm$ 0,0080 & 72,76\% $\pm$ 0,47\% & 652,48 $\pm$ 36,04 & 7.849 (90,99\%) \\ \hline
+\end{tabular}
+\caption{Hiệu năng CSMA/CD theo tỷ số trễ lan truyền với 80 trạm (cửa sổ 5 s)}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics{assets/fig_4_1_4_1.pdf}
+\caption{Hiệu năng CSMA/CD theo tỷ số giữa trễ lan truyền và thời gian khung}
+\end{figure}
+
+Tại $G = 0,40$, thông lượng không đổi, chỉ có độ trễ tăng từ $1,37$ lên $6,14\text{ ms}$. Tại $G = 0,95$, khi $a$ tăng từ $0,005$ lên $0,40$, thông lượng giảm $37,0\%$ (từ $0,8938$ xuống $0,5633$), trễ tăng từ $37,34$ lên $477,15\text{ ms}$ và tỷ lệ mất gói tăng từ $5,91\%$ lên $42,48\%$.
+
+Mỗi đường thông lượng tăng theo tải rồi bão hòa ở một mức riêng. Tại $G = 5,00$, mức này giảm dần từ $0,9475$ với $a = 0,005$ xuống $0,8603$; $0,7246$; $0,6577$ và $0,5900$ với $a = 0,05$; $0,15$; $0,25$ và $0,40$. Trạm ở xa phát hiện kênh bận muộn hơn, và mỗi va chạm chiếm kênh lâu hơn.
+
+Tỷ lệ va chạm lại giảm khi $a$ lớn: tại $G = 5,00$, từ $89,48\%$ xuống $72,76\%$, cùng với số lượt phát lại giảm từ 38.496 xuống 7.849. Với $a = 0,40$, khe lùi dài $800\text{ }\mu\text{s}$, gấp 15,6 lần mức $51,2\text{ }\mu\text{s}$, nên các trạm thử lại thưa hơn. Tỷ lệ va chạm thấp hơn ở đây không có nghĩa là mạng phục vụ tốt hơn.
+
+% ============================================================
+% 4.1.5 Ảnh hưởng của trần số mũ BEB
+% ============================================================
+\subsubsection{Ảnh hưởng của trần số mũ BEB}
+
+Trần $E_{\max}$ quyết định cửa sổ lùi rộng nhất. Kịch bản \texttt{CsmaCd\_CompareBEB} thay $E_{\max} \in \{2; 4; 5; 8\}$, tương ứng cửa sổ 4, 16, 32 và 256 khe, còn giữ nguyên $N = 80$, bus 1 km và giới hạn 16 lần phát. Đường $E_{\max} = 10$ (1.024 khe) lấy từ \texttt{CsmaCd\_Main}, cũng là giá trị của Ethernet chuẩn.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|C{3.1cm}|C{2.60cm}|C{2.95cm}|C{2.90cm}|C{3.35cm}|}
+\hline
+\textbf{Tải và trần BEB} & \textbf{Thông lượng $S$} & \textbf{Va chạm} & \textbf{Trễ (ms)} & \textbf{Phát lại (mất gói)} \\ \hline
+G = 0,95, $E_{\max}$ = 2 & 0,8772 $\pm$ 0,0055 & 83,56\% $\pm$ 0,62\% & 3,56 $\pm$ 0,10 & 21.952 (7,91\%) \\ \hline
+G = 0,95, $E_{\max}$ = 4 & 0,8666 $\pm$ 0,0060 & 81,33\% $\pm$ 0,51\% & 3,34 $\pm$ 0,06 & 18.462 (9,02\%) \\ \hline
+G = 0,95, $E_{\max}$ = 5 & 0,8749 $\pm$ 0,0054 & 80,80\% $\pm$ 0,63\% & 3,84 $\pm$ 0,08 & 18.046 (8,16\%) \\ \hline
+G = 0,95, $E_{\max}$ = 8 & 0,8913 $\pm$ 0,0050 & 79,77\% $\pm$ 0,71\% & 9,93 $\pm$ 0,48 & 17.293 (6,39\%) \\ \hline
+G = 0,95, $E_{\max}$ = 10 & 0,8938 $\pm$ 0,0038 & 79,61\% $\pm$ 0,81\% & 37,34 $\pm$ 4,18 & 17.198 (5,91\%) \\ \hline
+G = 1,50, $E_{\max}$ = 2 & 0,9313 $\pm$ 0,0005 & 94,09\% $\pm$ 0,09\% & 5,25 $\pm$ 0,07 & 71.312 (37,84\%) \\ \hline
+G = 1,50, $E_{\max}$ = 4 & 0,9342 $\pm$ 0,0011 & 93,05\% $\pm$ 0,12\% & 4,79 $\pm$ 0,08 & 59.756 (37,62\%) \\ \hline
+G = 1,50, $E_{\max}$ = 5 & 0,9385 $\pm$ 0,0004 & 93,00\% $\pm$ 0,12\% & 6,26 $\pm$ 0,12 & 59.581 (37,33\%) \\ \hline
+G = 1,50, $E_{\max}$ = 8 & 0,9413 $\pm$ 0,0008 & 92,74\% $\pm$ 0,10\% & 46,35 $\pm$ 1,08 & 57.358 (36,98\%) \\ \hline
+G = 1,50, $E_{\max}$ = 10 & 0,9423 $\pm$ 0,0007 & 88,97\% $\pm$ 0,06\% & 319,16 $\pm$ 5,94 & 36.374 (36,18\%) \\ \hline
+G = 5,00, $E_{\max}$ = 2 & 0,8058 $\pm$ 0,0012 & 98,90\% $\pm$ 0,01\% & 4,46 $\pm$ 0,05 & 341.013 (83,91\%) \\ \hline
+G = 5,00, $E_{\max}$ = 4 & 0,9107 $\pm$ 0,0008 & 98,68\% $\pm$ 0,01\% & 19,53 $\pm$ 0,34 & 320.126 (81,81\%) \\ \hline
+G = 5,00, $E_{\max}$ = 5 & 0,9054 $\pm$ 0,0009 & 98,67\% $\pm$ 0,01\% & 58,45 $\pm$ 1,12 & 316.988 (81,88\%) \\ \hline
+G = 5,00, $E_{\max}$ = 8 & 0,9440 $\pm$ 0,0003 & 95,58\% $\pm$ 0,01\% & 374,75 $\pm$ 1,63 & 96.773 (81,99\%) \\ \hline
+G = 5,00, $E_{\max}$ = 10 & 0,9475 $\pm$ 0,0003 & 89,48\% $\pm$ 0,04\% & 555,81 $\pm$ 5,45 & 38.496 (82,71\%) \\ \hline
+\end{tabular}
+\caption{Hiệu năng CSMA/CD theo trần số mũ BEB với 80 trạm (cửa sổ 5 s)}
+\end{table}
+
+Đến khoảng $G = 0,50$, năm đường gần như trùng nhau vì ít khung va chạm đủ nhiều lần để chạm trần. Khác biệt chỉ rõ khi mạng quá tải.
+
+Tại $G = 5,00$, tăng trần từ 2 lên 10 làm thông lượng tăng từ $0,8058$ lên $0,9475$, số lượt phát lại giảm từ 341.013 xuống 38.496 và tỷ lệ va chạm giảm từ $98,90\%$ xuống $89,48\%$. Đổi lại, trễ trung bình tăng từ $4,46$ lên $555,81\text{ ms}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics{assets/fig_4_1_5_1.pdf}
+\caption{Thông lượng, va chạm, độ trễ và số lượt phát lại của CSMA/CD theo trần BEB}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{1.6cm}|C{3.0cm}|C{3.4cm}|C{3.0cm}|C{2.4cm}|}
+\hline
+\textbf{$E_{\max}$} & \textbf{Hủy do hết lượt} & \textbf{Chặn do đầy hàng đợi} & \textbf{Tỷ lệ mất} & \textbf{Jain $J$} \\ \hline
+2 & 20.996,3 & 0,0 & 83,91\% & 0,9627 \\ \hline
+4 & 20.376,9 & 14,0 & 81,81\% & 0,9781 \\ \hline
+5 & 19.656,3 & 579,8 & 81,88\% & 0,9768 \\ \hline
+8 & 4.936,9 & 14.932,0 & 81,99\% & 0,9767 \\ \hline
+10 & 1.553,0 & 18.488,5 & 82,71\% & 0,9557 \\ \hline
+\end{tabular}
+\caption{Nguyên nhân mất gói và chỉ số Jain theo trần BEB tại $G = 5,00$ (trung bình 10 seed)}
+\end{table}
+
+Tỷ lệ mất gói gần như không đổi ($81,8\%$ đến $83,9\%$) vì bị chặn dưới bởi dung lượng kênh, nhưng nguyên nhân mất thay đổi hẳn. Với trần thấp, khung dùng hết 16 lần thử rất nhanh rồi bị hủy, nên những khung thành công có trễ ngắn. Với trần cao, khung được giữ lại lâu hơn, hàng đợi đầy và gói mới bị chặn. Trễ thấp ở trần 2 vì thế không có nghĩa là mạng phục vụ tốt hơn.
+
+Thông lượng không tăng đều theo trần. Tại $G = 5,00$, trần 4 cho $0,9107$, nhỉnh hơn $0,9054$ của trần 5. Tại $G = 0,95$, trần 2 cho $0,8772$, cao hơn $0,8666$ của trần 4. Các chênh lệch này nhỏ và nhóm chưa tách được nguyên nhân.
+
+Trần 10 của cấu hình chính cho thông lượng cao nhất trong năm mức tại cả ba tải trong Bảng 4.1.5.1, nhưng độ trễ khi quá tải cũng lớn nhất. So với trần 5 tại $G = 5,00$, thông lượng cao hơn $4,6\%$ còn độ trễ của khung thành công dài hơn khoảng 9,5 lần. Kết luận này chỉ áp dụng cho CSMA/CD với 80 trạm.
+
+% ============================================================
+% 4.1.6 Kiểm tra độ ổn định theo thời lượng mô phỏng
+% ============================================================
+\subsubsection{Kiểm tra độ ổn định theo thời lượng mô phỏng}
+
+Kịch bản \texttt{CsmaCd\_Stability} đối chiếu lượt chạy 20 s, bỏ 2 s đầu, với lượt chạy 100 s, bỏ 10 s đầu, mỗi cấu hình 10 seed. Thay đổi tương đối được tính theo giá trị trung bình của cửa sổ 18 s.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{1.1cm}|L{3.2cm}|C{3.4cm}|C{3.4cm}|C{2.9cm}|}
+\hline
+\textbf{$G$} & \textbf{Chỉ tiêu} & \textbf{Đo 18 s} & \textbf{Đo 90 s} & \textbf{Thay đổi} \\ \hline
+0,1 & Thông lượng $S$ & 0,1008 $\pm$ 0,0017 & 0,1001 $\pm$ 0,0006 & $-$0,70\% \\ \hline
+0,1 & Tỷ lệ va chạm & 1,550\% $\pm$ 0,551\% & 1,752\% $\pm$ 0,298\% & +13,04\% \\ \hline
+0,1 & Độ trễ TB (ms) & 1,056 $\pm$ 0,006 & 1,057 $\pm$ 0,003 & +0,11\% \\ \hline
+0,1 & Tỷ lệ mất gói & 0,000\% $\pm$ 0,000\% & 0,000\% $\pm$ 0,000\% & Không xác định \\ \hline
+0,6 & Thông lượng $S$ & 0,5999 $\pm$ 0,0044 & 0,6005 $\pm$ 0,0027 & +0,09\% \\ \hline
+0,6 & Tỷ lệ va chạm & 47,325\% $\pm$ 1,030\% & 47,588\% $\pm$ 0,550\% & +0,56\% \\ \hline
+0,6 & Độ trễ TB (ms) & 2,221 $\pm$ 0,115 & 2,244 $\pm$ 0,044 & +1,01\% \\ \hline
+0,6 & Tỷ lệ mất gói & 0,001\% $\pm$ 0,003\% & 0,001\% $\pm$ 0,001\% & +39,29\% \\ \hline
+1,5 & Thông lượng $S$ & 0,9428 $\pm$ 0,0006 & 0,9428 $\pm$ 0,0002 & +0,00\% \\ \hline
+1,5 & Tỷ lệ va chạm & 89,004\% $\pm$ 0,025\% & 89,007\% $\pm$ 0,018\% & +0,00\% \\ \hline
+1,5 & Độ trễ TB (ms) & 341,458 $\pm$ 2,685 & 344,582 $\pm$ 2,252 & +0,91\% \\ \hline
+1,5 & Tỷ lệ mất gói & 37,251\% $\pm$ 0,276\% & 37,175\% $\pm$ 0,142\% & $-$0,20\% \\ \hline
+\end{tabular}
+\caption{Đối chiếu cửa sổ đo 18 s và 90 s ở ba mức tải gói mới}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics{assets/fig_4_1_6_1.pdf}
+\caption{So sánh bốn chỉ tiêu khi kéo dài thời lượng chạy từ 20 s lên 100 s}
+\end{figure}
+
+Thông lượng thay đổi không quá $0,70\%$ và độ trễ không quá $1,01\%$ ở cả ba mức tải. Hai mức thay đổi tương đối lớn nhất đều xuất phát từ giá trị ban đầu nhỏ: tại $G = 0,1$, tỷ lệ va chạm tăng từ $1,550\%$ lên $1,752\%$; tại $G = 0,6$, tỷ lệ mất gói ở cả hai cửa sổ chỉ khoảng $0,001\%$.
+
+Cửa sổ 5 s của kịch bản chính ngắn hơn. Tại $G = 1,5$, \texttt{CsmaCd\_Main} đo được $S = 0,9423$, gần bằng $0,9428$ ở cả hai cửa sổ dài. Độ trễ đo trong 5 s là $319,16\text{ ms}$, thấp hơn khoảng $7\%$ so với $344,58\text{ ms}$ khi đo 90 s, còn tỷ lệ mất gói là $36,18\%$ so với $37,17\%$. Do đó, khi quá tải, độ trễ trong 5 s hơi thấp hơn mức ổn định và chủ yếu dùng để so sánh các cấu hình có cùng cửa sổ đo. Phép kiểm tra này chỉ thực hiện với CSMA/CD ở trần 10, chưa bao gồm ALOHA và các trần BEB khác.
+
+% ============================================================
+% 4.2 Nhận xét về ưu điểm và hạn chế
+% ============================================================
+\subsection{Nhận xét về ưu điểm và hạn chế}
+
+\subsubsection{Đối chiếu lý thuyết với mô phỏng}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{|L{2.3cm}|L{3.1cm}|L{3.5cm}|L{5.1cm}|}
+\hline
+\textbf{Đại lượng} & \textbf{Mốc lý thuyết} & \textbf{Mô phỏng} & \textbf{Điều kiện so sánh} \\ \hline
+Pure ALOHA & $S_{\max} = 0,1839$ tại $x = 0,5$ & $S = 0,1177$ tại $G = 0,125$ & $G_{\mathrm{attempt}} = 0,4065$ tại điểm đo này (ACK + BEB). \\ \hline
+Slotted ALOHA & $S_{\max} = 0,3679$ tại $x = 1$ & $S = 0,2494$ tại $G = 0,25$ & $G_{\mathrm{attempt}} = 0,5734$, khe dài 1,02 ms (ACK + BEB). \\ \hline
+CSMA/CD & $S \le 0,990$ (do IFG) & $S = 0,9475$ tại $G = 5,00$ & Bus 1 km ($a = 0,005$), JAM 3,2 $\mu$s, IFG 9,6 $\mu$s. \\ \hline
+Mất gói CSMA/CD & Ít nhất 80\% khi $G = 5$ trong dài hạn & 82,71\% trong cửa sổ 5 s & Tính cả tràn hàng đợi và hủy do hết lượt. \\ \hline
+\end{tabular}
+\caption{Các mốc lý thuyết và giá trị quan sát trên lưới tải ($N = 80$)}
+\end{table}
+
+Hai giá trị ALOHA ở cột mô phỏng là trung bình cao nhất trong 24 mức tải gói mới đã chạy. Lưới tải thay đổi $G$, trong khi các cực đại giải tích phụ thuộc tải thử phát $x$. Mạng 80 trạm sụp trước khi $G_{\mathrm{attempt}}$ ổn định ở mức tối ưu. Do đó, khoảng cách giữa hai cột không thể dùng làm sai số của chương trình.
+
+\sublead{Hiệu suất tham chiếu và kết quả TheoryRefA}
+
+Với $N = 80$ và $G = 1$, sáu điểm tròn biểu diễn các giá trị trung bình ứng với $a = 0,01$; $0,05$; $0,10$; $0,15$; $0,25$; $0,40$. Đường nét đứt biểu diễn hiệu suất xấp xỉ theo (2.4).
+
+\begin{figure}[H]
+\centering
+\includegraphics{assets/fig_4_2_1_1.pdf}
+\caption{Hiệu suất tham chiếu và thông lượng CSMA/CD theo tỷ số trễ lan truyền}
+\end{figure}
+
+Hai đường cùng giảm nhưng mô phỏng giảm chậm hơn. Tại $a = 0,01$, mô phỏng đạt $90,19\%$, thấp hơn $95,24\%$ của công thức. Từ $a = 0,05$, mô phỏng cao hơn và khoảng cách tăng dần, từ $4,14$ điểm phần trăm lên $23,33$ điểm tại $a = 0,40$ ($56,66\%$ so với $33,33\%$). $\eta_{\mathrm{ref}}$ chỉ là một xấp xỉ với hệ số tranh chấp cố định, không phải cận trên bắt buộc của $S$.
+
+Trong mô phỏng, $G$ cố định ở 1 nên tải vừa bằng dung lượng, khoảng cách giữa từng cặp trạm khác nhau, cửa sổ lùi mở rộng sau mỗi va chạm (đến 1.024 khe) và hàng đợi hữu hạn. Cửa sổ rộng làm giảm tranh chấp, nên hệ số $c = 5$ có thể quá lớn với các cấu hình này. Khi $2\tau_{\max} > 51,2\text{ }\mu\text{s}$, chính độ dài khe lùi cũng tăng theo $\tau_{\max}$. Những chi tiết này không xuất hiện riêng trong (2.4).
+
+Từ $a = 0,01$ đến $0,40$, tỷ lệ lượt phát va chạm giảm từ $82,67\%$ xuống $72,97\%$, còn trễ trung bình tăng từ $60,50$ lên $774,94\text{ ms}$. Khe lùi dài hơn làm giảm số cơ hội thử phát trong cùng cửa sổ đo.
+
+\subsubsection{Tính công bằng giữa các trạm}
+
+Gọi $x_i$ là số khung thành công của trạm $i$ trong cửa sổ đo. Khi có ít nhất một khung thành công, nhóm tính chỉ số công bằng theo công thức của Jain, Chiu và Hawe (1984)
+\begin{equation}
+J = \frac{\left(\sum_{i=0}^{N-1} x_i\right)^2}{N \sum_{i=0}^{N-1} x_i^2}, \qquad \frac{1}{N} \le J \le 1.
+\end{equation}
+Do các khung dài bằng nhau, $J$ cũng đo mức đồng đều của thông lượng. Khi mọi trạm truyền thành công số khung bằng nhau, $J = 1$. Nhóm tính $J$ từng lượt từ bộ đếm \texttt{hostSuccess} của kênh, sau đó lấy trung bình và độ lệch chuẩn mẫu trên 10 seed cho mỗi $a$.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|C{2.0cm}|C{3.2cm}|C{3.2cm}|C{4.6cm}|}
+\hline
+\textbf{$a$} & \textbf{Xấp xỉ $\eta_{\mathrm{ref}}$} & \textbf{Trung bình $S$} & \textbf{Chỉ số $J$ (trung bình $\pm$ SD)} \\ \hline
+0,01 & 95,24\% & 90,19\% & 0,9951 $\pm$ 0,0006 \\ \hline
+0,05 & 80,00\% & 84,14\% & 0,9928 $\pm$ 0,0010 \\ \hline
+0,10 & 66,67\% & 76,70\% & 0,9846 $\pm$ 0,0021 \\ \hline
+0,15 & 57,14\% & 71,45\% & 0,9804 $\pm$ 0,0021 \\ \hline
+0,25 & 44,44\% & 64,18\% & 0,9649 $\pm$ 0,0044 \\ \hline
+0,40 & 33,33\% & 56,66\% & 0,9344 $\pm$ 0,0079 \\ \hline
+\end{tabular}
+\caption{Hiệu suất, thông lượng và chỉ số Jain của \texttt{CsmaCd\_TheoryRefA} ($N = 80$, $G = 1$, $T = 18$ s, 10 seed)}
+\end{table}
+
+Khi $a$ tăng từ $0,01$ lên $0,40$, chỉ số công bằng trung bình giảm đều từ $0,9951$ xuống $0,9344$. Chẳng hạn, ở lượt chạy \texttt{r0}, số khung thành công ít nhất và nhiều nhất trong 80 trạm lần lượt là 172 và 233 tại $a = 0,01$, là 108 và 203 tại $a = 0,15$, so với 57 và 223 tại $a = 0,40$. Chỉ số này đo mức đồng đều trong cả cửa sổ, chưa mô tả các đợt một trạm phải chờ kéo dài.
+
+\sublead{Ưu điểm của thiết kế thí nghiệm}
+
+Ba giao thức dùng cùng số trạm, bus, thời gian khung, dung lượng hàng đợi và giới hạn 16 lần phát. Với cùng seed, chúng nhận các gói đến giống hệt nhau; nhóm đã kiểm tra số gói sinh ra bằng nhau ở mọi cặp kịch bản cùng $N$, $G$ và seed. Mỗi điểm đo đều dùng 10 seed. Các trace sự kiện ở mục 3.4 cho phép kiểm tra từng mốc phát, chờ IFG, JAM, hết hạn chờ ACK và lùi.
+
+\subsubsection{Giới hạn của mô hình}
+
+\textbf{Kênh vật lý.} Kênh ALOHA coi hai khung đều hỏng nếu khoảng phát tại nguồn giao nhau, chưa xét phần đuôi tín hiệu còn trên cáp. Mô hình bỏ qua địa chỉ đích, hiệu ứng thu bắt, lỗi bit do nhiễu và phân bố độ dài khung. Phần đồng bộ (preamble) và SFD chưa được tách riêng.
+
+\textbf{Trần BEB.} CSMA/CD dùng trần 10, còn ALOHA dùng trần 4, nên chênh lệch giữa hai nhóm có cả phần do trần khác nhau. Tuy vậy, CSMA/CD với cùng trần 4 vẫn đạt $S = 0,9107$ tại $G = 5,00$ (Bảng 4.1.5.1), nên thứ tự giữa các giao thức không đổi. Nhóm chưa khảo sát trần khác cho ALOHA, và kết quả ALOHA với 80 trạm có thể thay đổi nếu tăng trần.
+
+\textbf{Phản hồi và lưu lượng.} ACK của ALOHA có trễ lan truyền nhưng thời gian phát bằng 0, không chiếm kênh và không bị va chạm. Giả định này có lợi cho ALOHA. Mô hình cũng chưa xét lưu lượng theo cụm hay tác động của điều khiển tắc nghẽn TCP.
+
+\textbf{Seed dùng chung.} Các mức tải và kịch bản dùng cùng 10 seed. Cách này giúp so sánh giao thức công bằng hơn nhưng làm các điểm trên một đường có tương quan với nhau.
+
+\textbf{Độ trễ và công bằng.} Trễ trung bình chỉ tính các khung đã thành công, nên có thể thấp khi mạng hủy nhiều khung. Cần thêm số đo theo cửa sổ ngắn để đánh giá khả năng một trạm giành kênh liên tiếp.
+
+% ============================================================
+% 4.3 Từ va chạm trên bus đến giới hạn của phép so sánh
+% ============================================================
+\subsection{Từ va chạm trên bus đến giới hạn của phép so sánh}
+
+\sublead{Một va chạm ở gần giới hạn phát hiện}
+
+Giả sử hai trạm A và B ở hai đầu bus. A bắt đầu phát tại $t = 0$. B phát ngay trước khi tín hiệu của A tới B. Đây là tình huống minh họa với $\tau = 5\text{ }\mu\text{s}$ và $\varepsilon = 0,1\text{ }\mu\text{s}$, không phải một lượt đo ngẫu nhiên. Theo Hình 2.3.2.1, hai đầu tín hiệu gặp nhau lúc $4,95\text{ }\mu\text{s}$. B phát hiện tại $5\text{ }\mu\text{s}$ và A phát hiện tại $9,9\text{ }\mu\text{s}$.
+
+Tín hiệu của B quay về A sau $2\tau - \varepsilon$. Vì vậy cần $T_f > 2\tau_{\max}$ để A còn đang phát khi tín hiệu này đến. Mọi cấu hình trong báo cáo đều thỏa điều kiện này.
+
+\sublead{CSMA 1-persistent và vai trò của phát hiện va chạm}
+
+Cả hai cách đều nghe kênh và phát khi kênh đã rỗi đủ một IFG. Xét hai trạm ở hai đầu bus có trễ $5\text{ }\mu\text{s}$ và phát cùng lúc. Về nguyên lý, trạm CSMA 1-persistent không có CD phát hết khung trong $1\,000\text{ }\mu\text{s}$. Trạm CSMA/CD với JAM 32 bit dừng sau $5 + 3,2 = 8,2\text{ }\mu\text{s}$, tức bớt phát khoảng $991,8\text{ }\mu\text{s}$ trong lần thử hỏng này (xem \textit{LAN CSMA}, tr. 4–5, 16–18). Đây là phép tính theo cơ chế, không phải số liệu mô phỏng.
+
+\sublead{Từ số khe đến thời gian thực}
+
+Trong ví dụ ở mục 3.4.4, trạm 5 rút $K = 1$ và lùi $51,2\text{ }\mu\text{s}$. Trạm hết lùi lúc $67,89\text{ }\mu\text{s}$ nhưng phải chờ đến sau $1.027,96\text{ }\mu\text{s}$ vì trạm 8 đang phát. Thời gian chờ thực tế có thể dài hơn nhiều so với $KT_{\mathrm{slot}}$.
+
+\sublead{Diễn giải khảo sát theo $a$}
+
+Với $T_f = 1\text{ ms}$, sáu giá trị $a = 0,01; 0,05; 0,10; 0,15; 0,25; 0,40$ cho khe lùi tương ứng $51,2$; $100$; $200$; $300$; $500$ và $800\text{ }\mu\text{s}$. Cả sáu đều thỏa điều kiện phát hiện. Từ $a > 0,0256$, cấu hình kéo dài khe theo thời gian khứ hồi. Cách chọn này duy trì khe ít nhất bằng thời gian khứ hồi nhưng không mô tả một Ethernet chuẩn với khe cố định. Khi $a$ tăng, cả thời gian để phát hiện va chạm và chi phí mỗi khe lùi cùng tăng. Vì vậy, tại $G = 1$, tỷ lệ va chạm giảm từ $82,67\%$ xuống $72,97\%$ nhưng thông lượng vẫn giảm từ $0,9019$ xuống $0,5666$.
+
+\sublead{Vì sao CSMA/CD va chạm gần 90\% mà thông lượng vẫn trên 0,94?}
+
+Ở $G = 5,00$, mỗi lượt chạy CSMA/CD có trung bình 45.061,5 lượt bắt đầu phát nhưng chỉ 4.737,6 khung thành công, tức khoảng 8,5 lượt va chạm cho mỗi khung thành công. Các lượt này không nối tiếp nhau: khi kênh vừa rỗi, nhiều trạm cùng hết IFG và phát gần như đồng thời, nên một đợt tranh chấp gồm nhiều lượt va chạm chồng lên nhau. Mỗi đợt chỉ kéo dài cỡ $18\text{ }\mu\text{s}$ như ví dụ ở mục 3.4.4. Phần kênh không dùng để phát khung thành công vì thế chỉ khoảng $5,3\%$. Với ALOHA, mỗi lượt va chạm chiếm trọn 1 ms, nên hơn 56.000 lượt phát trong 5 s làm nghẽn hoàn toàn kênh.
+
+\sublead{Đối chiếu một lượt CSMA/CD với dữ liệu gốc}
+
+Tệp \texttt{CsmaCd\_TheoryRefA-a=0.15,slot=0.30-r0.sca} ứng với $N = 80$, $G = 1$, $a = 0,15$ và cửa sổ đo 18 s ghi nhận 57.998 lượt phát, 12.857 khung thành công và 45.140 lượt va chạm. Lượt còn lại chưa kết thúc khi hết cửa sổ. Theo (3.4), $S = 12\,857 \times 0,001 / 18 \approx 0,7143$, đồng thời chỉ số Jain đạt $0,9809$ (min/max khung thành công theo trạm là 108/203). Trung bình trên cả 10 seed là $S = 71,45\%$ và $J = 0,9804 \pm 0,0021$, như dòng $a = 0,15$ trong Bảng 4.2.2.1.
+
+% ============================================================
+% SECTION 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% ============================================================
+\clearpage
+\section{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\subsection{Kết luận}
+
+Mô hình OMNeT++ cho thấy vì sao hai trạm cùng nghe thấy kênh rỗi vẫn có thể va chạm. Trong thời gian tín hiệu đi từ đầu này sang đầu kia của bus, trạm ở xa chưa biết kênh đã có người phát. Khi hai trạm cùng chọn một số khe lùi, va chạm có thể lặp lại. Ví dụ ở mục 3.4.4 còn cho thấy thời điểm hết lùi và thời điểm phát lại có thể cách nhau gần một thời gian khung.
+
+Khi ba giao thức dùng chung bus 1 km và cùng các gói đến ($N = 80$, đo 5 s), Pure ALOHA đạt đỉnh $S = 0,1177$ tại $G = 0,125$ và Slotted ALOHA đạt đỉnh $S = 0,2494$ tại $G = 0,25$. Sau đỉnh, cả hai sụp nhanh do va chạm lặp lại. CSMA/CD đạt $0,9423$ tại $G = 1,50$ và giữ $0,9475$ tại $G = 5,00$ nhờ nghe kênh, ngắt sớm khung va chạm và lùi BEB.
+
+Tại $G = 5,00$, tỷ lệ va chạm của CSMA/CD vẫn tới $89,48\%$, nhưng mỗi va chạm chỉ tốn vài chục micro giây nên thông lượng cao. CSMA/CD mất $82,71\%$ số gói, gần cận dưới $80\%$ do dung lượng kênh, với độ trễ $555,81\text{ ms}$. Hai giao thức ALOHA phát lại hơn 52.700 lượt và mất gần như $100\%$.
+
+Tại $G = 0,95$, tăng số trạm từ 5 lên 80 làm thông lượng CSMA/CD tăng từ $0,8162$ lên $0,8938$, trong khi tỷ lệ va chạm cũng tăng từ $61,15\%$ lên $79,61\%$. Trễ lan truyền ảnh hưởng mạnh hơn: khi $a$ tăng từ $0,005$ lên $0,40$, thông lượng giảm $37,0\%$ (còn $0,5633$) và trễ trung bình tăng từ $37,34$ lên $477,15\text{ ms}$.
+
+Trần BEB chỉ có tác dụng rõ khi quá tải. Tại $G = 5,00$, tăng trần từ 2 lên 10 đưa thông lượng CSMA/CD từ $0,8058$ lên $0,9475$ nhưng làm trễ tăng từ $4,46$ lên $555,81\text{ ms}$. Trần thấp làm mất gói do hết lượt thử, trần cao làm mất gói do đầy hàng đợi.
+
+Trong \texttt{CsmaCd\_TheoryRefA} ($N = 80$, $G = 1$, $T = 18$ s), thông lượng giảm theo tỷ số trễ, cùng chiều với xấp xỉ $1/(1 + 5a)$ của bài giảng nhưng chậm hơn. Khi $a$ tăng từ $0,01$ lên $0,40$, chỉ số Jain trung bình giảm từ $0,9951$ xuống $0,9344$. Kéo dài thời gian đo từ 18 lên 90 giây làm thông lượng trung bình thay đổi không quá $0,70\%$.
+
+\textbf{Chọn điểm vận hành.} Với CSMA/CD ($N = 80$, bus 1 km, trần 10), khi $G$ tăng từ $0,60$ lên $0,80$ rồi $0,95$, thông lượng lần lượt là $0,5981$, $0,7977$ và $0,8938$, trễ là $2,15$, $8,07$ và $37,34\text{ ms}$, còn tỷ lệ mất gói là $0,00\%$, $0,32\%$ và $5,91\%$. Nếu cần giữ mất gói dưới $1\%$, $G = 0,80$ cho thông lượng cao nhất trong lưới đo. Ngưỡng $1\%$ chỉ minh họa cách lựa chọn theo yêu cầu ứng dụng.
+
+\subsection{Hướng phát triển của đề tài}
+
+\textbf{Đo tính công bằng trong ngắn hạn.} Nhóm có thể ghi số khung thành công theo từng trạm và theo từng khoảng thời gian ngắn. Kết hợp phân vị 95 của độ trễ với thông lượng mỗi trạm sẽ giúp phát hiện trường hợp một trạm phải chờ lâu trong khi toàn mạng vẫn đạt thông lượng cao.
+
+\textbf{Tách ảnh hưởng của hàng đợi và số trạm.} Có thể chạy lại \texttt{CompareN} với cùng tổng số vị trí đệm cho toàn mạng, rồi đối chiếu với cấu hình hiện tại là 10 khung chờ mỗi trạm. Phép so sánh này sẽ giúp giải thích vì sao thông lượng tăng đồng thời với tỷ lệ va chạm khi số trạm tăng.
+
+\textbf{Khảo sát trần BEB cho ALOHA.} Báo cáo mới so sánh trần BEB với CSMA/CD. Có thể làm tương tự với Pure và Slotted ALOHA để xem trần cao hơn 4 có giúp mạng 80 trạm không sụp khi quá tải hay không.
+
+\textbf{Kiểm tra vùng chuyển tiếp.} Với Pure ALOHA, có thể ghi khoảng cách giữa các lần phát và so sánh theo tải thử phát thực đo. Với CSMA/CD, có thể thay đổi độ dài khung và trễ lan truyền riêng rẽ, tăng số seed và kiểm tra ảnh hưởng của thời gian khởi động.
+
+% ============================================================
+% TÀI LIỆU THAM KHẢO
+% ============================================================
+\clearpage
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+{\normalfont\fontsize{17.28}{21}\selectfont\bfseries Tài liệu tham khảo\par}
+\vspace{8pt}
+
+\begin{enumerate}
+\item IEEE Computer Society, \textit{IEEE Standard for Ethernet}, IEEE Std 802.3-2018 (Revision of IEEE Std 802.3-2015), Clause 3 (mục 3.2) và Clause 4 (MAC), IEEE, New York, 2018.
+\item N. Abramson, ``The ALOHA System — Another Alternative for Computer Communications,'' \textit{Proceedings of the Fall Joint Computer Conference (AFIPS '70)}, Houston, 1970, tr. 281–285.
+\item L. G. Roberts, ``ALOHA Packet System with and without Slots and Capture,'' \textit{ACM SIGCOMM Computer Communication Review}, tập 5, số 2, tr. 28–42, 1975.
+\item R. M. Metcalfe và D. R. Boggs, ``Ethernet: Distributed Packet Switching for Local Computer Networks,'' \textit{Communications of the ACM}, tập 19, số 7, tr. 395–404, 1976.
+\item J. F. Kurose và K. W. Ross, \textit{Computer Networking: A Top-Down Approach}, ấn bản thứ 8, Chương 6, The Link Layer and LANs, Pearson, 2021.
+\item A. S. Tanenbaum và D. J. Wetherall, \textit{Computer Networks}, ấn bản thứ 5, Chương 4, The Medium Access Control Sublayer, Pearson, 2011.
+\item A. Varga và OpenSim Ltd., \textit{OMNeT++ Simulation Manual}, bản đi kèm OMNeT++ 6.4.0, 2026, mục 4.1.3, ``Events and Event Execution Order in OMNeT++''.
+\item Học phần Mạng máy tính (ET4230), Chương 2. Mạng cục bộ, bài giảng \textit{02-3 LAN Polling, Aloha}, tr. 4–6, 17, 34–48 theo thứ tự trang PDF.
+\item Học phần Mạng máy tính (ET4230), Chương 2. Mạng cục bộ, bài giảng \textit{02-4 LAN CSMA}, tr. 3–20, 26, 29–31, 36–41 và 54 theo thứ tự trang PDF.
+\item R. Jain, D. Chiu và W. Hawe, \textit{A Quantitative Measure of Fairness and Discrimination for Resource Allocation in Shared Computer Systems}, DEC Research Report TR-301, 1984. \url{https://www.cse.wustl.edu/~jain/papers/fairness.htm}
+\end{enumerate}
+
+\sublead{Nguồn số liệu thực nghiệm}
+
+Nhóm tổng hợp các bảng và biểu đồ từ bộ kết quả của Đề 03, học phần ET4230, học kỳ 20261. Các tệp chính đang lưu trong dự án OMNeT++ hiện tại gồm:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{|L{6.3cm}|L{8.3cm}|}
+\hline
+\textbf{Tệp dữ liệu} & \textbf{Nội dung} \\ \hline
+\texttt{simulations/results\_beb10\_4/ *.sca} & 5.640 tệp kết quả gốc OMNeT++ 6.4.0 của các kịch bản ở Bảng 3.5.2 và 3 tệp Demo. \\ \hline
+\texttt{simulations/results\_beb10\_4/ *\_Demo\_trace.csv} & Trace sự kiện của ba cấu hình Demo, dùng cho mục 3.4. \\ \hline
+\texttt{figures/beb10\_4\_summary.csv} & Trung bình và SD của 552 bộ tham số Main, CompareN, CompareA và CompareBEB. \\ \hline
+\texttt{figures/beb10\_4\_stability.csv} & Số liệu đối chiếu 18 s và 90 s dùng cho Bảng 4.1.6.1. \\ \hline
+\texttt{figures/beb10\_4\_theory.csv} & Số liệu \texttt{CsmaCd\_TheoryRefA} dùng cho Bảng 4.2.2.1. \\ \hline
+\texttt{simulations/omnetpp.ini} & Cấu hình của toàn bộ 13 kịch bản. \\ \hline
+\texttt{scripts/run\_all.ps1}, \texttt{summarize\_results.py}, \texttt{plot\_report\_figures.py} & Tập lệnh biên dịch và chạy mô phỏng, tổng hợp CSV, vẽ đồ thị Chương 4. \\ \hline
+\end{tabular}
+\end{table}
+
+% ============================================================
+% SECTION 6: PHỤ LỤC (Appendix A verbatim)
+% ============================================================
+\clearpage
+\section{PHỤ LỤC}
+
+\noindent{\fontsize{17.28}{21}\selectfont\bfseries Phụ lục A: Mã nguồn chương trình\par}
+\addcontentsline{toc}{subsection}{Phụ lục A: Mã nguồn chương trình}
+\vspace{6pt}
+
+Phụ lục trích các tệp trong thư mục \texttt{src/} và \texttt{simulations/omnetpp.ini} đã dùng để tạo số liệu Chương 4. Các đoạn chỉ phục vụ hiển thị Qtenv và phần khai báo lớp trong tệp \texttt{.h} được lược bỏ. Bản đầy đủ nằm trong thư mục dự án.
+
+\sublead{Tái lập kết quả trên Windows}
+
+Cần OMNeT++ 6.4.0 và Python 3 có Matplotlib, NumPy. Đường dẫn OMNeT++ được khai báo ở đầu tệp \texttt{scripts/run\_all.ps1} (hai biến \texttt{\$OmnetRootWin} và \texttt{\$OmnetRootMsys}), cần sửa theo máy đang dùng. Ba lệnh sau lần lượt biên dịch và chạy toàn bộ 13 cấu hình, tổng hợp số liệu, rồi vẽ các đồ thị của Chương 4:
+\begin{verbatim}
+powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
+python scripts/summarize_results.py
+python scripts/plot_report_figures.py
+\end{verbatim}
+Kết quả nằm trong \texttt{simulations/results\_beb10\_4}. Nếu thư mục này đã có tệp \texttt{.sca}, tập lệnh dừng lại và không ghi đè. Tập lệnh chạy tuần tự nên mất nhiều giờ. Nhóm đã chạy 6 tiến trình song song, hết khoảng 30 phút. Có thể chạy riêng một cấu hình trong cửa sổ dòng lệnh của OMNeT++, tại thư mục gốc dự án:
+\begin{verbatim}
+./csmacd_aloha.exe -u Cmdenv -n src:simulations \
+    -f simulations/omnetpp.ini -c CsmaCd_CompareBEB
+\end{verbatim}
+Để xem trực quan, thay \texttt{-u Cmdenv} bằng \texttt{-u Qtenv} và chọn một trong ba cấu hình \texttt{PureAloha\_Demo}, \texttt{SlottedAloha\_Demo}, \texttt{CsmaCd\_Demo}.
+
+\subsubsection*{A.1. Khai báo mạng, kênh, trạm và thông điệp}
+\lstinputlisting[language=NED, caption={Mạng CSMA/CD trong CsmaCdNetwork.ned}]{code/CsmaCdNetwork.ned}
+\lstinputlisting[language=NED, caption={Mô-đun kênh trong SharedChannel.ned}]{code/SharedChannel.ned}
+\lstinputlisting[language=NED, caption={Trạm CSMA/CD trong CsmaCdHost.ned}]{code/CsmaCdHost.ned}
+\lstinputlisting[language=NED, caption={Trạm ALOHA trong AlohaHost.ned}]{code/AlohaHost.ned}
+\lstinputlisting[language=C++, caption={Thông điệp và loại tín hiệu trong MacFrame.msg}]{code/MacFrame.msg}
+
+\subsubsection*{A.2. Trạm CSMA/CD}
+\lstinputlisting[language=C++, linerange={21-294}, caption={Nghe kênh, phát hiện va chạm, JAM và BEB trong CsmaCdHost.cc}]{code/CsmaCdHost.cc}
+
+\subsubsection*{A.3. Kênh dùng chung}
+\lstinputlisting[language=C++, linerange={10-335}, caption={Xử lý lượt phát và ghi chỉ tiêu trong SharedChannel.cc}]{code/SharedChannel.cc}
+
+\subsubsection*{A.4. Trạm Pure ALOHA và Slotted ALOHA}
+\lstinputlisting[language=C++, linerange={23-239}, caption={Phát, chờ ACK và lùi trong AlohaHost.cc}]{code/AlohaHost.cc}
+
+\subsubsection*{A.5. Tham số các kịch bản chính}
+\lstinputlisting[language=OMNeTINI, linerange={1-21,87-145,205-292}, caption={Cấu hình chung, Main, CompareA, CompareBEB, TheoryRefA và Stability trong omnetpp.ini}]{code/omnetpp.ini}
+
+% ============================================================
+% PHỤ LỤC B
+% ============================================================
+\clearpage
+\noindent{\fontsize{17.28}{21}\selectfont\bfseries Phụ lục B: Công cụ hỗ trợ\par}
+\addcontentsline{toc}{subsection}{Phụ lục B: Công cụ hỗ trợ}
+\vspace{8pt}
+
+\subsubsection*{B.1. Khai báo sử dụng công cụ hỗ trợ}
+
+Nhóm sử dụng Google Gemini và Google Antigravity để hỗ trợ rà soát điều kiện biên, viết tập lệnh kiểm thử, Việt hóa biểu đồ và trình bày báo cáo. ChatGPT (Codex) hỗ trợ đối chiếu số liệu đã lưu với mã nguồn, hiệu chỉnh diễn giải thống kê, dựng sơ đồ trạng thái, giản đồ thời gian và dàn trang LaTeX. Claude (Claude Code) hỗ trợ sửa mã và cấu hình để đồng bộ tham số ba giao thức, chạy mô phỏng, tổng hợp số liệu, vẽ đồ thị và cập nhật nội dung báo cáo theo kết quả mới.
+
+Nhóm sử dụng ba tệp \texttt{beb10\_4\_*.csv} trong thư mục \texttt{figures/}, tổng hợp từ các tệp \texttt{.sca} của OMNeT++ 6.4.0, để lập các bảng kết quả. Các giản đồ thời gian ở mục 3.4 lấy từ trace của ba cấu hình Demo. Chỉ số công bằng Jain tại Bảng 4.2.2.1 được tính từ bộ đếm số khung thành công từng trạm trong 60 lượt chạy \texttt{CsmaCd\_TheoryRefA} ($N = 80$, $G = 1$, $T = 18$ s, 10 seed mỗi giá trị $a$). Nhóm chịu trách nhiệm kiểm tra mã nguồn, số liệu và các kết luận trước khi nộp.
+
+\end{document}

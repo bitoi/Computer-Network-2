@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 
 namespace csmacd_aloha {
 
@@ -42,6 +43,7 @@ void AlohaHost::initialize()
     currentTxId = -1;
     retryCount = 0;
     txQueue.clear();
+    queueLen = 0;
     retransmissions = 0;
     droppedFrames = 0;
     queueDrops = 0;
@@ -55,11 +57,13 @@ void AlohaHost::initialize()
 
     WATCH(isSlotted);
     WATCH(retryCount);
+    WATCH(queueLen);
+    WATCH_LIST(txQueue);
     WATCH(retransmissions);
     WATCH(droppedFrames);
     WATCH(queueDrops);
 
-    scheduleAt(simTime() + exponential(meanIA), txTriggerEvent);
+    scheduleAt(simTime() + exponential(meanIA, ARRIVAL_RNG), txTriggerEvent);
 }
 
 simtime_t AlohaHost::nextSlotBoundary(simtime_t t) const
@@ -91,6 +95,7 @@ void AlohaHost::finishCurrentFrame()
     if (!txQueue.empty()) {
         simtime_t nextGen = txQueue.front();
         txQueue.pop_front();
+        queueLen = static_cast<int>(txQueue.size());
         beginServingFrame(nextGen);
     }
     else {
@@ -120,7 +125,7 @@ void AlohaHost::startTransmission()
 void AlohaHost::handleMessage(cMessage *msg)
 {
     if (msg == txTriggerEvent) {
-        scheduleAt(simTime() + exponential(meanIA), txTriggerEvent);
+        scheduleAt(simTime() + exponential(meanIA, ARRIVAL_RNG), txTriggerEvent);
         simtime_t now = simTime();
         if (bus) {
             bus->recordFrameGenerated(now);
@@ -134,6 +139,7 @@ void AlohaHost::handleMessage(cMessage *msg)
         }
         else if (static_cast<int>(txQueue.size()) < queueCapacity) {
             txQueue.push_back(now);
+            queueLen = static_cast<int>(txQueue.size());
             if (bus) {
                 bus->recordTrace(getIndex(), "ENQUEUE", -1, static_cast<double>(txQueue.size()));
             }
@@ -144,12 +150,16 @@ void AlohaHost::handleMessage(cMessage *msg)
                 bus->recordQueueOverflowDrop(now);
                 bus->recordTrace(getIndex(), "QUEUE_DROP", -1, static_cast<double>(txQueue.size()));
             }
+            if (hasGUI()) {
+                bubble("Queue FULL! Dropped");
+            }
         }
     }
     else if (msg == slotTxEvent) {
         startTransmission();
     }
     else if (msg == endTxEvent) {
+        lastTxEndTime = simTime();
         MacFrame *frame = new MacFrame("DATA_END");
         frame->setSignalType(DATA_END);
         frame->setSrcId(getIndex());
@@ -224,7 +234,8 @@ void AlohaHost::handleMessage(cMessage *msg)
         if (frame->getSignalType() == ACK && state == WAIT_ACK && frame->getTxId() == currentTxId) {
             cancelEvent(ackTimeoutEvent);
             if (bus) {
-                bus->recordFrameSuccessDelay(frameGenTime, (simTime() - frameGenTime).dbl());
+                // Delay ends when the successful transmission ends (same definition as CSMA/CD), not when the ACK arrives
+                bus->recordFrameSuccessDelay(frameGenTime, (lastTxEndTime - frameGenTime).dbl());
                 bus->recordTrace(getIndex(), "ACK_RX", currentTxId);
             }
             if (hasGUI()) {
@@ -245,32 +256,53 @@ void AlohaHost::finish()
 
 void AlohaHost::refreshDisplay() const
 {
+    const char *stateLabel = "IDLE";
+    const char *iconColor = "";
+    const char *textColor = "#555555";
     switch (state) {
         case IDLE:
-            getDisplayString().setTagArg("i", 1, "");
-            getDisplayString().setTagArg("t", 0, "");
+            stateLabel = "IDLE";
+            iconColor = "";
+            textColor = "#555555";
             break;
         case WAITING_SLOT:
-            getDisplayString().setTagArg("i", 1, "#8e44ad");
-            getDisplayString().setTagArg("t", 0, "WAIT_SLOT");
-            getDisplayString().setTagArg("t", 2, "#8e44ad");
+            stateLabel = "WAIT_SLOT";
+            iconColor = "#8e44ad";
+            textColor = "#8e44ad";
             break;
         case TRANSMITTING:
-            getDisplayString().setTagArg("i", 1, "yellow");
-            getDisplayString().setTagArg("t", 0, "TX");
-            getDisplayString().setTagArg("t", 2, "#808000");
+            stateLabel = "TX";
+            iconColor = "yellow";
+            textColor = "#808000";
             break;
         case WAIT_ACK:
-            getDisplayString().setTagArg("i", 1, "cyan");
-            getDisplayString().setTagArg("t", 0, "WAIT_ACK");
-            getDisplayString().setTagArg("t", 2, "#008080");
+            stateLabel = "WAIT_ACK";
+            iconColor = "cyan";
+            textColor = "#008080";
             break;
         case BACKOFF:
-            getDisplayString().setTagArg("i", 1, "orange");
-            getDisplayString().setTagArg("t", 0, "BACKOFF");
-            getDisplayString().setTagArg("t", 2, "#b35900");
+            stateLabel = "BACKOFF";
+            iconColor = "orange";
+            textColor = "#b35900";
             break;
     }
+
+    int len = static_cast<int>(txQueue.size());
+    bool queueFull = (len >= queueCapacity);
+    char label[64];
+    if (queueFull) {
+        std::snprintf(label, sizeof(label), "%s\nq=%d/%d FULL", stateLabel, len, queueCapacity);
+    }
+    else {
+        std::snprintf(label, sizeof(label), "%s\nq=%d/%d", stateLabel, len, queueCapacity);
+    }
+
+    cDisplayString &ds = getDisplayString();
+    ds.setTagArg("i", 1, iconColor);
+    ds.setTagArg("i2", 0, queueFull ? "status/excl" : "");
+    ds.setTagArg("t", 0, label);
+    ds.setTagArg("t", 1, "t");
+    ds.setTagArg("t", 2, queueFull ? "#8e44ad" : textColor);
 }
 
 } // namespace csmacd_aloha

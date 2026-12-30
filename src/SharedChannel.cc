@@ -31,6 +31,7 @@ void SharedChannel::initialize()
     }
 
     int n = gateSize("port");
+    hostSuccess.assign(n, 0);
     if (useLinearBus) {
         if (propagationSpeed <= 0) {
             throw cRuntimeError("propagationSpeed must be positive (got %g)", propagationSpeed);
@@ -206,6 +207,7 @@ void SharedChannel::handleMessage(cMessage *msg)
         if (!collided) {
             if (counted) {
                 totalSuccess++;
+                hostSuccess[senderIdx]++;
             }
             if (sendAck) {
                 MacFrame *ack = new MacFrame("ACK");
@@ -283,8 +285,24 @@ void SharedChannel::finish()
         ? ((double)totalMaxRetryDrops / completedFrames)
         : 0.0;
 
+    double jainSum = 0.0, jainSumSq = 0.0;
+    long hostMin = hostSuccess.empty() ? 0 : hostSuccess[0];
+    long hostMax = hostSuccess.empty() ? 0 : hostSuccess[0];
+    for (long c : hostSuccess) {
+        jainSum += static_cast<double>(c);
+        jainSumSq += static_cast<double>(c) * static_cast<double>(c);
+        if (c < hostMin) hostMin = c;
+        if (c > hostMax) hostMax = c;
+    }
+    double jainFairness = (jainSumSq > 0.0 && !hostSuccess.empty())
+        ? ((jainSum * jainSum) / (static_cast<double>(hostSuccess.size()) * jainSumSq))
+        : 0.0;
+
     recordScalar("targetG", targetG);
     recordScalar("numHosts", gateSize("port"));
+    recordScalar("jainFairness", jainFairness);
+    recordScalar("hostSuccessMin", hostMin);
+    recordScalar("hostSuccessMax", hostMax);
     recordScalar("measuredG", measuredG);
     recordScalar("throughputS", throughputS);
     recordScalar("collisionRate", collRate);
